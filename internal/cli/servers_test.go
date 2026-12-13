@@ -5,8 +5,11 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"sync/atomic"
 	"testing"
+
+	"github.com/dekka-cloud/dekka-cli/internal/api"
 )
 
 const (
@@ -181,4 +184,111 @@ func TestSSHRefusesAnAddressThatCouldBeReadAsAnOption(t *testing.T) {
 		t.Fatal("expected an error")
 	}
 	contains(t, h.err.String(), "won't use")
+}
+
+const checkoutURL = "https://checkout.example.com/abc123"
+
+// prepaidServerJSON is a server paid for a month ahead. Awaiting, it waits for its first month and
+// answers with the checkout to pay at, as a create in such an organisation does.
+func prepaidServerJSON(state string, awaiting bool) string {
+	extra := `"billing":{"awaiting_payment":false,"paid_through":"2027-01-10T09:00:00Z","monthly_price_minor":23900,"payment_due":false,` +
+		`"pays_manually":true,"stopped_for_payment_at":null,"delete_after":null},` +
+		`"public_ports":[{"port":80,"host":"102.68.83.72","public_port":20080}],"domains":[{"hostname":"erp.example.com","port":80}],`
+	if awaiting {
+		extra = `"billing":{"awaiting_payment":true,"paid_through":null,"monthly_price_minor":23900,"payment_due":true,` +
+			`"pays_manually":false,"stopped_for_payment_at":null,"delete_after":null},"checkout_url":"` + checkoutURL + `",`
+	}
+	v := serverJSON(state, "", false)
+	return strings.Replace(v, `"created_at"`, extra+`"created_at"`, 1)
+}
+
+func TestCreateInAnOrganisationThatPaysAheadPrintsTheCheckoutAndDoesNotWait(t *testing.T) {
+	f := newFakeAPI(t).withProject()
+	f.json("GET /v1/orgs/"+orgID+"/ssh-keys", 200, keysJSON)
+	f.json("POST /v1/projects/"+projectID+"/servers", 201, prepaidServerJSON("provisioning", true))
+	var polls atomic.Int32
+	f.mux.HandleFunc("GET /v1/servers/"+serverID, func(w http.ResponseWriter, _ *http.Request) {
+		polls.Add(1)
+		writeJSON(w, 200, prepaidServerJSON("provisioning", true))
+	})
+	h := newHarness(t, f)
+
+	code := h.run("servers", "create", "web-1", "-p", "shop", "--size", "server-seed-kvm-v4", "--image", "kvm-ubuntu-24.04",
+		"--ssh-key", "laptop", "--port", "80", "--port", "443", "--domain", "erp.example.com:443", "--wait")
+	if code == 0 {
+		t.Fatal("expected --wait to stop with an error while the server waits for its payment")
+	}
+	if polls.Load() != 0 {
+		t.Fatalf("polled the server %d times", polls.Load())
+	}
+	contains(t, h.out.String(), "Pay for web-1's first month at "+checkoutURL, "starts once it's paid for")
+	contains(t, h.err.String(), "--wait stopped")
+	body := decode[map[string]any](t, f.body("POST /v1/projects/"+projectID+"/servers"))
+	if !reflect.DeepEqual(body["public_ports"], []any{80.0, 443.0}) {
+		t.Fatalf("create sent public_ports %v", body["public_ports"])
+	}
+	if !reflect.DeepEqual(body["domains"], []any{map[string]any{"hostname": "erp.example.com", "port": 443.0}}) {
+		t.Fatalf("create sent domains %v", body["domains"])
+	}
+
+	h = newHarness(t, f)
+	if code := h.run("servers", "create", "web-1", "-p", "shop", "--size", "server-seed-kvm-v4", "--image", "kvm-ubuntu-24.04",
+		"--ssh-key", "laptop"); code != 0 {
+		t.Fatalf("exit %d: %s", code, h.err)
+	}
+	contains(t, h.out.String(), checkoutURL)
+}
+
+func TestDomainsNeedAPublishedPort(t *testing.T) {
+	got, err := serverDomains([]string{"erp.example.com"}, []int{8080})
+	if err != nil || !reflect.DeepEqual(got, []api.ServerDomain{{Hostname: "erp.example.com", Port: 8080}}) {
+		t.Fatalf("one port: %v, %v", got, err)
+	}
+	for _, c := range []struct {
+		domain string
+		ports  []int
+		want   string
+	}{
+		{"erp.example.com", []int{80, 443}, "say which port"},
+		{"erp.example.com:8080", []int{80}, "--port 8080"},
+		{"erp.example.com:http", []int{80}, "isn't a domain and port"},
+		{":80", []int{80}, "no domain"},
+	} {
+		if _, err := serverDomains([]string{c.domain}, c.ports); err == nil || !strings.Contains(err.Error(), c.want) {
+			t.Errorf("%s with ports %v: %v, want %q", c.domain, c.ports, err, c.want)
+		}
+	}
+}
+
+func TestPayPrintsTheCheckout(t *testing.T) {
+	f := newFakeAPI(t).withProject()
+	f.json("GET /v1/projects/"+projectID+"/servers", 200, "["+prepaidServerJSON("running", false)+"]")
+	f.json("POST /v1/servers/"+serverID+"/checkout", 200,
+		strings.Replace(prepaidServerJSON("running", false), `"created_at"`, `"checkout_url":"`+checkoutURL+`","created_at"`, 1))
+	h := newHarness(t, f)
+	if code := h.run("servers", "pay", "web-1"); code != 0 {
+		t.Fatalf("exit %d: %s", code, h.err)
+	}
+	contains(t, h.out.String(), "Pay for web-1's next month at "+checkoutURL)
+}
+
+func TestShowGivesAPrepaidServersMonthPortsAndDomains(t *testing.T) {
+	f := newFakeAPI(t).withProject()
+	f.json("GET /v1/projects/"+projectID+"/servers", 200, "["+prepaidServerJSON("running", false)+"]")
+	f.json("GET /v1/resources/"+serverID, 200, serverResource)
+	h := newHarness(t, f)
+	if code := h.run("servers", "show", "web-1"); code != 0 {
+		t.Fatalf("exit %d: %s", code, h.err)
+	}
+	contains(t, h.out.String(), "GHS 239.00", "Paid through", "80 at 102.68.83.72:20080", "erp.example.com to port 80")
+}
+
+func TestListShowsAServerWaitingForPayment(t *testing.T) {
+	f := newFakeAPI(t).withProject()
+	f.json("GET /v1/projects/"+projectID+"/servers", 200, "["+prepaidServerJSON("provisioning", true)+"]")
+	h := newHarness(t, f)
+	if code := h.run("servers", "list"); code != 0 {
+		t.Fatalf("exit %d: %s", code, h.err)
+	}
+	contains(t, h.out.String(), "waiting for payment")
 }

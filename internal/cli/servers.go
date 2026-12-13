@@ -29,11 +29,13 @@ func (a *App) serversCmd() *cobra.Command {
 		Use:     "servers",
 		Aliases: []string{"server", "vm"},
 		Short:   "Work with virtual servers",
-		Long: "servers creates and looks after Linux virtual servers with root over SSH. A server is billed by the hour\n" +
-			"for as long as it exists, including while it's stopped. dekka servers sizes lists what you can create.",
+		Long: "servers creates and looks after Linux virtual servers with root over SSH. A server is paid for a month at\n" +
+			"a time, before it's made, and costs the same running or stopped because a stopped server keeps its disk\n" +
+			"and reserved capacity. Servers made before 3 December 2026, and servers in an organisation on a plan Dekka\n" +
+			"set, are billed by the hour instead. dekka servers sizes lists what you can create.",
 	}
 	cmd.AddCommand(
-		a.serversListCmd(), a.serversSizesCmd(), a.serversCreateCmd(), a.serversShowCmd(), a.serversSSHCmd(),
+		a.serversListCmd(), a.serversSizesCmd(), a.serversCreateCmd(), a.serversPayCmd(), a.serversShowCmd(), a.serversSSHCmd(),
 		a.serverActionCmd("start", "Start a stopped server"),
 		a.serverActionCmd("stop", "Stop a server, keeping its disk"),
 		a.serverActionCmd("reboot", "Reboot a server"),
@@ -190,18 +192,26 @@ func (a *App) serversSizesCmd() *cobra.Command {
 func (a *App) serversCreateCmd() *cobra.Command {
 	var sc scope
 	var size, image, hostname, userData string
-	var keys []string
+	var keys, domains []string
+	var ports []int
 	var wait bool
 	cmd := &cobra.Command{
 		Use:   "create <name>",
 		Short: "Create a server",
 		Long: "create makes a Linux server with root over SSH, installing the SSH keys you name with --ssh-key, which\n" +
-			"dekka ssh-keys list shows. It's billed by the hour from now on. With --wait it returns once the server is\n" +
-			"running and prints the command that reaches it.",
+			"dekka ssh-keys list shows. Repeat --port to let the internet reach ports besides SSH, and --domain to have\n" +
+			"the server answer on a domain at one of them, as in --port 80 --domain erp.example.com:80.\n\n" +
+			"When your organisation pays for servers a month ahead, create prints the checkout for the first month and\n" +
+			"the server is made once it's paid for, and dekka servers pay prints the checkout again. Otherwise the server\n" +
+			"is made at once, and with --wait create returns once it's running and prints the command that reaches it.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if len(keys) == 0 {
 				return errors.New("name at least one SSH key with --ssh-key; dekka ssh-keys list shows them")
+			}
+			named, err := serverDomains(domains, ports)
+			if err != nil {
+				return err
 			}
 			s, err := a.session()
 			if err != nil {
@@ -227,6 +237,12 @@ func (a *App) serversCreateCmd() *cobra.Command {
 			}
 			if hostname != "" {
 				body.Hostname = &hostname
+			}
+			if len(ports) > 0 {
+				body.PublicPorts = &ports
+			}
+			if len(named) > 0 {
+				body.Domains = &named
 			}
 			if userData != "" {
 				data, err := os.ReadFile(userData) //nolint:gosec // the person names this file to send it
@@ -254,9 +270,85 @@ func (a *App) serversCreateCmd() *cobra.Command {
 	cmd.Flags().StringArrayVar(&keys, "ssh-key", nil, "SSH key name or id to install for root; repeat for more")
 	cmd.Flags().StringVar(&hostname, "hostname", "", "hostname, which defaults to the name")
 	cmd.Flags().StringVar(&userData, "user-data", "", "file of cloud-init user data for the first boot")
+	cmd.Flags().IntSliceVar(&ports, "port", nil, "TCP port besides SSH for the internet to reach, such as 80; repeat for more")
+	cmd.Flags().StringArrayVar(&domains, "domain", nil, "domain to answer on, as host:port with a port from --port; repeat for more")
 	cmd.Flags().BoolVarP(&wait, "wait", "w", false, "wait until the server is running")
 	_ = cmd.MarkFlagRequired("size")
 	_ = cmd.MarkFlagRequired("image")
+	return cmd
+}
+
+// serverDomains turns --domain values into domains, each reaching a port --port publishes. A domain
+// without a port reaches the only port when there is one.
+func serverDomains(values []string, ports []int) ([]api.ServerDomain, error) {
+	out := make([]api.ServerDomain, 0, len(values))
+	for _, value := range values {
+		host, port := value, 0
+		if i := strings.LastIndex(value, ":"); i >= 0 {
+			n, err := strconv.Atoi(value[i+1:])
+			if err != nil {
+				return nil, fmt.Errorf("%q isn't a domain and port such as erp.example.com:80", value)
+			}
+			host, port = value[:i], n
+		} else if len(ports) == 1 {
+			port = ports[0]
+		} else {
+			return nil, fmt.Errorf("say which port %s reaches, as in %s:80", value, value)
+		}
+		if host == "" {
+			return nil, fmt.Errorf("%q has no domain before its port", value)
+		}
+		published := false
+		for _, p := range ports {
+			published = published || p == port
+		}
+		if !published {
+			return nil, fmt.Errorf("%s reaches port %d, so publish that port with --port %d", host, port, port)
+		}
+		out = append(out, api.ServerDomain{Hostname: host, Port: port})
+	}
+	return out, nil
+}
+
+func (a *App) serversPayCmd() *cobra.Command {
+	var sc scope
+	cmd := &cobra.Command{
+		Use:   "pay <server>",
+		Short: "Print the checkout that pays for a server's first or next month",
+		Long: "pay starts a checkout for what a server paid for a month ahead owes, which is its first month while it\n" +
+			"waits to be made, or its next month when you pay each month by hand or a month has ended unpaid. Open the\n" +
+			"address it prints to pay. A server stopped for an unpaid month starts again once it's paid for.",
+		Args: cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			s, err := a.session()
+			if err != nil {
+				return err
+			}
+			ctx := cmd.Context()
+			v, err := s.server(ctx, args[0], sc)
+			if err != nil {
+				return err
+			}
+			r, err := s.api.PayForServerWithResponse(ctx, v.Id)
+			if err != nil {
+				return err
+			}
+			out, err := result(r.HTTPResponse, r.Body, r.JSON200)
+			if err != nil {
+				return err
+			}
+			if a.json() {
+				return a.printJSON(out)
+			}
+			if awaitingPayment(*out) {
+				fmt.Fprintln(a.Out, paymentLine(*out))
+			} else {
+				fmt.Fprintf(a.Out, "Pay for %s's next month at %s\n", out.Name, str(out.CheckoutUrl))
+			}
+			return nil
+		},
+	}
+	sc.flags(cmd)
 	return cmd
 }
 
@@ -279,6 +371,14 @@ func (a *App) serversShowCmd() *cobra.Command {
 				return a.printJSON(v.ServerOut)
 			}
 			ssh, _ := s.sshCommand(cmd.Context(), v.ServerOut)
+			perMonth := fmt.Sprintf("GHS %.2f", float64(v.HourlyPriceMinor)*730/100)
+			paidThrough := ""
+			if b := v.Billing; b != nil {
+				perMonth = fmt.Sprintf("GHS %.2f", float64(b.MonthlyPriceMinor)/100)
+				if b.PaidThrough != nil {
+					paidThrough = when(*b.PaidThrough)
+				}
+			}
 			return a.fields([][2]string{
 				{"Name", v.Name},
 				{"State", serverState(v.ServerOut)},
@@ -289,7 +389,10 @@ func (a *App) serversShowCmd() *cobra.Command {
 				{"IPv6", str(v.Ipv6)},
 				{"Private IPv4", str(v.PrivateIpv4)},
 				{"SSH", ssh},
-				{"Per month", fmt.Sprintf("GHS %.2f", float64(v.HourlyPriceMinor)*730/100)},
+				{"Ports", publishedPorts(v.ServerOut)},
+				{"Domains", serverDomainList(v.ServerOut)},
+				{"Per month", perMonth},
+				{"Paid through", paidThrough},
 				{"Reason", str(v.StatusReason)},
 				{"ID", v.Id.String()},
 			})
@@ -475,7 +578,11 @@ func (a *App) serversDeleteCmd() *cobra.Command {
 			if a.json() {
 				return a.printJSON(out)
 			}
-			fmt.Fprintf(a.Out, "Deleting %s. Billing stops at the end of this hour.\n", out.Name)
+			if out.Billing != nil {
+				fmt.Fprintf(a.Out, "Deleting %s, and its billing stops.\n", out.Name)
+			} else {
+				fmt.Fprintf(a.Out, "Deleting %s. Billing stops at the end of this hour.\n", out.Name)
+			}
 			return nil
 		},
 	}
@@ -615,8 +722,22 @@ func (a *App) snapshots(list api.SnapshotsOut) error {
 	return a.table([]string{"ID", "Name", "Taken", "Size", ""}, rows)
 }
 
-// finish prints a server after a change, waiting for it to settle first when asked.
+// finish prints a server after a change, waiting for it to settle first when asked. A change that
+// waits on a payment prints where to pay instead, since there is nothing to wait for until then.
 func (a *App) finish(ctx context.Context, s *session, v api.ServerOut, wait bool) error {
+	if line := paymentLine(v); line != "" {
+		if a.json() {
+			if err := a.printJSON(v); err != nil {
+				return err
+			}
+		} else {
+			fmt.Fprintln(a.Out, line)
+		}
+		if wait {
+			return fmt.Errorf("%s waits for that payment, so --wait stopped here", v.Name)
+		}
+		return nil
+	}
 	if wait {
 		var err error
 		if v, err = a.waitFor(ctx, s, v); err != nil {
@@ -642,7 +763,7 @@ func (a *App) waitFor(ctx context.Context, s *session, v api.ServerOut) (api.Ser
 	}
 	last := ""
 	for {
-		if settled[v.State] && !busy(v) {
+		if (settled[v.State] && !busy(v)) || awaitingPayment(v) {
 			return v, nil
 		}
 		if state := serverState(v); state != last {
@@ -670,7 +791,58 @@ func busy(v api.ServerOut) bool {
 	return v.ActiveOperation != nil
 }
 
+// awaitingPayment is whether a server waits for its first month to be paid for before it's made.
+func awaitingPayment(v api.ServerOut) bool {
+	return v.Billing != nil && v.Billing.AwaitingPayment
+}
+
+// paymentLine says where to pay when a server, or a resize of it, waits on a payment, and is empty otherwise.
+func paymentLine(v api.ServerOut) string {
+	url := str(v.CheckoutUrl)
+	switch {
+	case awaitingPayment(v) && url != "":
+		return fmt.Sprintf("Pay for %s's first month at %s and the server starts once it's paid for.", v.Name, url)
+	case awaitingPayment(v):
+		return fmt.Sprintf("%s starts once its first month is paid for, and dekka servers pay %s prints the checkout.", v.Name, v.Name)
+	case url != "":
+		return fmt.Sprintf("Pay the difference for the larger size at %s and the resize starts once it's paid for.", url)
+	}
+	return ""
+}
+
+func publishedPorts(v api.ServerOut) string {
+	if v.PublicPorts == nil {
+		return ""
+	}
+	parts := make([]string, 0, len(*v.PublicPorts))
+	for _, p := range *v.PublicPorts {
+		if p.Host != nil && p.PublicPort != nil {
+			parts = append(parts, fmt.Sprintf("%d at %s:%d", p.Port, *p.Host, *p.PublicPort))
+		} else {
+			parts = append(parts, strconv.Itoa(p.Port))
+		}
+	}
+	return strings.Join(parts, ", ")
+}
+
+func serverDomainList(v api.ServerOut) string {
+	if v.Domains == nil {
+		return ""
+	}
+	parts := make([]string, 0, len(*v.Domains))
+	for _, d := range *v.Domains {
+		parts = append(parts, fmt.Sprintf("%s to port %d", d.Hostname, d.Port))
+	}
+	return strings.Join(parts, ", ")
+}
+
 func serverState(v api.ServerOut) string {
+	switch {
+	case awaitingPayment(v):
+		return "waiting for payment"
+	case v.State == api.ServerStateStopped && v.Billing != nil && v.Billing.StoppedForPaymentAt != nil:
+		return "stopped for an unpaid month"
+	}
 	if v.PendingSizeId != nil {
 		return fmt.Sprintf("%s, resizing to %s", v.State, *v.PendingSizeId)
 	}
