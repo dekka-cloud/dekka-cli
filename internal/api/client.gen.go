@@ -226,6 +226,27 @@ func (e BackupTarget) Valid() bool {
 	}
 }
 
+// Defines values for BlockSourceInDuration.
+const (
+	Day       BlockSourceInDuration = "day"
+	Permanent BlockSourceInDuration = "permanent"
+	Week      BlockSourceInDuration = "week"
+)
+
+// Valid indicates whether the value is a known member of the BlockSourceInDuration enum.
+func (e BlockSourceInDuration) Valid() bool {
+	switch e {
+	case Day:
+		return true
+	case Permanent:
+		return true
+	case Week:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BlueprintInFormat.
 const (
 	BlueprintInFormatJson BlueprintInFormat = "json"
@@ -241,6 +262,129 @@ func (e BlueprintInFormat) Valid() bool {
 	case BlueprintInFormatToml:
 		return true
 	case BlueprintInFormatYaml:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BucketImportOutPhase.
+const (
+	BucketImportOutPhaseCancelled BucketImportOutPhase = "cancelled"
+	BucketImportOutPhaseCopied    BucketImportOutPhase = "copied"
+	BucketImportOutPhaseCopying   BucketImportOutPhase = "copying"
+	BucketImportOutPhaseDone      BucketImportOutPhase = "done"
+	BucketImportOutPhaseFailed    BucketImportOutPhase = "failed"
+	BucketImportOutPhaseFinishing BucketImportOutPhase = "finishing"
+	BucketImportOutPhaseStarting  BucketImportOutPhase = "starting"
+	BucketImportOutPhaseSyncing   BucketImportOutPhase = "syncing"
+)
+
+// Valid indicates whether the value is a known member of the BucketImportOutPhase enum.
+func (e BucketImportOutPhase) Valid() bool {
+	switch e {
+	case BucketImportOutPhaseCancelled:
+		return true
+	case BucketImportOutPhaseCopied:
+		return true
+	case BucketImportOutPhaseCopying:
+		return true
+	case BucketImportOutPhaseDone:
+		return true
+	case BucketImportOutPhaseFailed:
+		return true
+	case BucketImportOutPhaseFinishing:
+		return true
+	case BucketImportOutPhaseStarting:
+		return true
+	case BucketImportOutPhaseSyncing:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BucketKeyCreatedOutAccess.
+const (
+	BucketKeyCreatedOutAccessRead      BucketKeyCreatedOutAccess = "read"
+	BucketKeyCreatedOutAccessReadWrite BucketKeyCreatedOutAccess = "read_write"
+)
+
+// Valid indicates whether the value is a known member of the BucketKeyCreatedOutAccess enum.
+func (e BucketKeyCreatedOutAccess) Valid() bool {
+	switch e {
+	case BucketKeyCreatedOutAccessRead:
+		return true
+	case BucketKeyCreatedOutAccessReadWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BucketKeyInAccess.
+const (
+	BucketKeyInAccessRead      BucketKeyInAccess = "read"
+	BucketKeyInAccessReadWrite BucketKeyInAccess = "read_write"
+)
+
+// Valid indicates whether the value is a known member of the BucketKeyInAccess enum.
+func (e BucketKeyInAccess) Valid() bool {
+	switch e {
+	case BucketKeyInAccessRead:
+		return true
+	case BucketKeyInAccessReadWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BucketKeyOutAccess.
+const (
+	BucketKeyOutAccessRead      BucketKeyOutAccess = "read"
+	BucketKeyOutAccessReadWrite BucketKeyOutAccess = "read_write"
+)
+
+// Valid indicates whether the value is a known member of the BucketKeyOutAccess enum.
+func (e BucketKeyOutAccess) Valid() bool {
+	switch e {
+	case BucketKeyOutAccessRead:
+		return true
+	case BucketKeyOutAccessReadWrite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CancelReason.
+const (
+	CancelReasonFinished       CancelReason = "finished"
+	CancelReasonHardToUse      CancelReason = "hard_to_use"
+	CancelReasonMissingFeature CancelReason = "missing_feature"
+	CancelReasonMoving         CancelReason = "moving"
+	CancelReasonOther          CancelReason = "other"
+	CancelReasonTooExpensive   CancelReason = "too_expensive"
+	CancelReasonUnreliable     CancelReason = "unreliable"
+)
+
+// Valid indicates whether the value is a known member of the CancelReason enum.
+func (e CancelReason) Valid() bool {
+	switch e {
+	case CancelReasonFinished:
+		return true
+	case CancelReasonHardToUse:
+		return true
+	case CancelReasonMissingFeature:
+		return true
+	case CancelReasonMoving:
+		return true
+	case CancelReasonOther:
+		return true
+	case CancelReasonTooExpensive:
+		return true
+	case CancelReasonUnreliable:
 		return true
 	default:
 		return false
@@ -526,6 +670,33 @@ func (e ConnectionStatus) Valid() bool {
 	}
 }
 
+// Defines values for CorsRuleAllowedMethods.
+const (
+	CorsRuleAllowedMethodsDELETE CorsRuleAllowedMethods = "DELETE"
+	CorsRuleAllowedMethodsGET    CorsRuleAllowedMethods = "GET"
+	CorsRuleAllowedMethodsHEAD   CorsRuleAllowedMethods = "HEAD"
+	CorsRuleAllowedMethodsPOST   CorsRuleAllowedMethods = "POST"
+	CorsRuleAllowedMethodsPUT    CorsRuleAllowedMethods = "PUT"
+)
+
+// Valid indicates whether the value is a known member of the CorsRuleAllowedMethods enum.
+func (e CorsRuleAllowedMethods) Valid() bool {
+	switch e {
+	case CorsRuleAllowedMethodsDELETE:
+		return true
+	case CorsRuleAllowedMethodsGET:
+		return true
+	case CorsRuleAllowedMethodsHEAD:
+		return true
+	case CorsRuleAllowedMethodsPOST:
+		return true
+	case CorsRuleAllowedMethodsPUT:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateApiKeyRequestScopes.
 const (
 	CreateApiKeyRequestScopesAdmin CreateApiKeyRequestScopes = "admin"
@@ -592,6 +763,102 @@ func (e CreateServerRequestRuntimeProfile) Valid() bool {
 	}
 }
 
+// Defines values for CreateVeilRequestEnforcement.
+const (
+	CreateVeilRequestEnforcementClosed CreateVeilRequestEnforcement = "closed"
+	CreateVeilRequestEnforcementOpen   CreateVeilRequestEnforcement = "open"
+)
+
+// Valid indicates whether the value is a known member of the CreateVeilRequestEnforcement enum.
+func (e CreateVeilRequestEnforcement) Valid() bool {
+	switch e {
+	case CreateVeilRequestEnforcementClosed:
+		return true
+	case CreateVeilRequestEnforcementOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateVeilRequestJournalDays.
+const (
+	CreateVeilRequestJournalDaysN0  CreateVeilRequestJournalDays = 0
+	CreateVeilRequestJournalDaysN30 CreateVeilRequestJournalDays = 30
+	CreateVeilRequestJournalDaysN7  CreateVeilRequestJournalDays = 7
+	CreateVeilRequestJournalDaysN90 CreateVeilRequestJournalDays = 90
+)
+
+// Valid indicates whether the value is a known member of the CreateVeilRequestJournalDays enum.
+func (e CreateVeilRequestJournalDays) Valid() bool {
+	switch e {
+	case CreateVeilRequestJournalDaysN0:
+		return true
+	case CreateVeilRequestJournalDaysN30:
+		return true
+	case CreateVeilRequestJournalDaysN7:
+		return true
+	case CreateVeilRequestJournalDaysN90:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateVeilRequestSize.
+const (
+	CreateVeilRequestSizeDeep CreateVeilRequestSize = "deep"
+	CreateVeilRequestSizeNano CreateVeilRequestSize = "nano"
+)
+
+// Valid indicates whether the value is a known member of the CreateVeilRequestSize enum.
+func (e CreateVeilRequestSize) Valid() bool {
+	switch e {
+	case CreateVeilRequestSizeDeep:
+		return true
+	case CreateVeilRequestSizeNano:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreatedVeilOutEnforcement.
+const (
+	CreatedVeilOutEnforcementClosed CreatedVeilOutEnforcement = "closed"
+	CreatedVeilOutEnforcementOpen   CreatedVeilOutEnforcement = "open"
+)
+
+// Valid indicates whether the value is a known member of the CreatedVeilOutEnforcement enum.
+func (e CreatedVeilOutEnforcement) Valid() bool {
+	switch e {
+	case CreatedVeilOutEnforcementClosed:
+		return true
+	case CreatedVeilOutEnforcementOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreatedVeilOutSize.
+const (
+	CreatedVeilOutSizeDeep CreatedVeilOutSize = "deep"
+	CreatedVeilOutSizeNano CreatedVeilOutSize = "nano"
+)
+
+// Valid indicates whether the value is a known member of the CreatedVeilOutSize enum.
+func (e CreatedVeilOutSize) Valid() bool {
+	switch e {
+	case CreatedVeilOutSizeDeep:
+		return true
+	case CreatedVeilOutSizeNano:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DailyCountName.
 const (
 	DailyCountNamePageview         DailyCountName = "pageview"
@@ -612,28 +879,28 @@ func (e DailyCountName) Valid() bool {
 
 // Defines values for DataCategory.
 const (
-	Backup             DataCategory = "backup"
-	ExternalProcessing DataCategory = "external_processing"
-	Logs               DataCategory = "logs"
-	Metrics            DataCategory = "metrics"
-	PrimaryData        DataCategory = "primary_data"
-	Workload           DataCategory = "workload"
+	DataCategoryBackup             DataCategory = "backup"
+	DataCategoryExternalProcessing DataCategory = "external_processing"
+	DataCategoryLogs               DataCategory = "logs"
+	DataCategoryMetrics            DataCategory = "metrics"
+	DataCategoryPrimaryData        DataCategory = "primary_data"
+	DataCategoryWorkload           DataCategory = "workload"
 )
 
 // Valid indicates whether the value is a known member of the DataCategory enum.
 func (e DataCategory) Valid() bool {
 	switch e {
-	case Backup:
+	case DataCategoryBackup:
 		return true
-	case ExternalProcessing:
+	case DataCategoryExternalProcessing:
 		return true
-	case Logs:
+	case DataCategoryLogs:
 		return true
-	case Metrics:
+	case DataCategoryMetrics:
 		return true
-	case PrimaryData:
+	case DataCategoryPrimaryData:
 		return true
-	case Workload:
+	case DataCategoryWorkload:
 		return true
 	default:
 		return false
@@ -642,16 +909,16 @@ func (e DataCategory) Valid() bool {
 
 // Defines values for DataLocationSource.
 const (
-	Config DataLocationSource = "config"
-	Engine DataLocationSource = "engine"
+	DataLocationSourceConfig DataLocationSource = "config"
+	DataLocationSourceEngine DataLocationSource = "engine"
 )
 
 // Valid indicates whether the value is a known member of the DataLocationSource enum.
 func (e DataLocationSource) Valid() bool {
 	switch e {
-	case Config:
+	case DataLocationSourceConfig:
 		return true
-	case Engine:
+	case DataLocationSourceEngine:
 		return true
 	default:
 		return false
@@ -753,6 +1020,7 @@ func (e DeploymentTrigger) Valid() bool {
 
 // Defines values for DnsRecordOutType.
 const (
+	A     DnsRecordOutType = "A"
 	CNAME DnsRecordOutType = "CNAME"
 	TXT   DnsRecordOutType = "TXT"
 )
@@ -760,6 +1028,8 @@ const (
 // Valid indicates whether the value is a known member of the DnsRecordOutType enum.
 func (e DnsRecordOutType) Valid() bool {
 	switch e {
+	case A:
+		return true
 	case CNAME:
 		return true
 	case TXT:
@@ -904,18 +1174,90 @@ func (e EstimateLineOutAction) Valid() bool {
 	}
 }
 
+// Defines values for FinishOnboardingRequestFirstDeploy.
+const (
+	FinishOnboardingRequestFirstDeployAiAgent  FinishOnboardingRequestFirstDeploy = "ai_agent"
+	FinishOnboardingRequestFirstDeployApi      FinishOnboardingRequestFirstDeploy = "api"
+	FinishOnboardingRequestFirstDeployDatabase FinishOnboardingRequestFirstDeploy = "database"
+	FinishOnboardingRequestFirstDeployOther    FinishOnboardingRequestFirstDeploy = "other"
+	FinishOnboardingRequestFirstDeployServer   FinishOnboardingRequestFirstDeploy = "server"
+	FinishOnboardingRequestFirstDeployStorage  FinishOnboardingRequestFirstDeploy = "storage"
+	FinishOnboardingRequestFirstDeployWebApp   FinishOnboardingRequestFirstDeploy = "web_app"
+	FinishOnboardingRequestFirstDeployWorker   FinishOnboardingRequestFirstDeploy = "worker"
+)
+
+// Valid indicates whether the value is a known member of the FinishOnboardingRequestFirstDeploy enum.
+func (e FinishOnboardingRequestFirstDeploy) Valid() bool {
+	switch e {
+	case FinishOnboardingRequestFirstDeployAiAgent:
+		return true
+	case FinishOnboardingRequestFirstDeployApi:
+		return true
+	case FinishOnboardingRequestFirstDeployDatabase:
+		return true
+	case FinishOnboardingRequestFirstDeployOther:
+		return true
+	case FinishOnboardingRequestFirstDeployServer:
+		return true
+	case FinishOnboardingRequestFirstDeployStorage:
+		return true
+	case FinishOnboardingRequestFirstDeployWebApp:
+		return true
+	case FinishOnboardingRequestFirstDeployWorker:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FinishOnboardingRequestHeardFrom.
+const (
+	FinishOnboardingRequestHeardFromAiAssistant FinishOnboardingRequestHeardFrom = "ai_assistant"
+	FinishOnboardingRequestHeardFromEvent       FinishOnboardingRequestHeardFrom = "event"
+	FinishOnboardingRequestHeardFromFriend      FinishOnboardingRequestHeardFrom = "friend"
+	FinishOnboardingRequestHeardFromGithub      FinishOnboardingRequestHeardFrom = "github"
+	FinishOnboardingRequestHeardFromLinkedin    FinishOnboardingRequestHeardFrom = "linkedin"
+	FinishOnboardingRequestHeardFromOther       FinishOnboardingRequestHeardFrom = "other"
+	FinishOnboardingRequestHeardFromSearch      FinishOnboardingRequestHeardFrom = "search"
+	FinishOnboardingRequestHeardFromX           FinishOnboardingRequestHeardFrom = "x"
+)
+
+// Valid indicates whether the value is a known member of the FinishOnboardingRequestHeardFrom enum.
+func (e FinishOnboardingRequestHeardFrom) Valid() bool {
+	switch e {
+	case FinishOnboardingRequestHeardFromAiAssistant:
+		return true
+	case FinishOnboardingRequestHeardFromEvent:
+		return true
+	case FinishOnboardingRequestHeardFromFriend:
+		return true
+	case FinishOnboardingRequestHeardFromGithub:
+		return true
+	case FinishOnboardingRequestHeardFromLinkedin:
+		return true
+	case FinishOnboardingRequestHeardFromOther:
+		return true
+	case FinishOnboardingRequestHeardFromSearch:
+		return true
+	case FinishOnboardingRequestHeardFromX:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FirewallRuleAction.
 const (
-	Allow FirewallRuleAction = "allow"
-	Deny  FirewallRuleAction = "deny"
+	FirewallRuleActionAllow FirewallRuleAction = "allow"
+	FirewallRuleActionDeny  FirewallRuleAction = "deny"
 )
 
 // Valid indicates whether the value is a known member of the FirewallRuleAction enum.
 func (e FirewallRuleAction) Valid() bool {
 	switch e {
-	case Allow:
+	case FirewallRuleActionAllow:
 		return true
-	case Deny:
+	case FirewallRuleActionDeny:
 		return true
 	default:
 		return false
@@ -943,6 +1285,24 @@ func (e FirewallRuleProtocol) Valid() bool {
 	}
 }
 
+// Defines values for ForecastOutWarning.
+const (
+	Credit     ForecastOutWarning = "credit"
+	LastPeriod ForecastOutWarning = "last_period"
+)
+
+// Valid indicates whether the value is a known member of the ForecastOutWarning enum.
+func (e ForecastOutWarning) Valid() bool {
+	switch e {
+	case Credit:
+		return true
+	case LastPeriod:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GitHubSourceProvider.
 const (
 	GitHubSourceProviderGithub GitHubSourceProvider = "github"
@@ -952,6 +1312,21 @@ const (
 func (e GitHubSourceProvider) Valid() bool {
 	switch e {
 	case GitHubSourceProviderGithub:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GitSourceProvider.
+const (
+	Git GitSourceProvider = "git"
+)
+
+// Valid indicates whether the value is a known member of the GitSourceProvider enum.
+func (e GitSourceProvider) Valid() bool {
+	switch e {
+	case Git:
 		return true
 	default:
 		return false
@@ -1096,6 +1471,207 @@ func (e ImageSourceProvider) Valid() bool {
 	}
 }
 
+// Defines values for ImportInPlatform.
+const (
+	ImportInPlatformAws          ImportInPlatform = "aws"
+	ImportInPlatformDigitalocean ImportInPlatform = "digitalocean"
+	ImportInPlatformFly          ImportInPlatform = "fly"
+	ImportInPlatformHeroku       ImportInPlatform = "heroku"
+	ImportInPlatformNetlify      ImportInPlatform = "netlify"
+	ImportInPlatformRailway      ImportInPlatform = "railway"
+	ImportInPlatformRender       ImportInPlatform = "render"
+	ImportInPlatformVercel       ImportInPlatform = "vercel"
+)
+
+// Valid indicates whether the value is a known member of the ImportInPlatform enum.
+func (e ImportInPlatform) Valid() bool {
+	switch e {
+	case ImportInPlatformAws:
+		return true
+	case ImportInPlatformDigitalocean:
+		return true
+	case ImportInPlatformFly:
+		return true
+	case ImportInPlatformHeroku:
+		return true
+	case ImportInPlatformNetlify:
+		return true
+	case ImportInPlatformRailway:
+		return true
+	case ImportInPlatformRender:
+		return true
+	case ImportInPlatformVercel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportOutMethod.
+const (
+	Dump        ImportOutMethod = "dump"
+	Replication ImportOutMethod = "replication"
+)
+
+// Valid indicates whether the value is a known member of the ImportOutMethod enum.
+func (e ImportOutMethod) Valid() bool {
+	switch e {
+	case Dump:
+		return true
+	case Replication:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportOutPhase.
+const (
+	ImportOutPhaseCancelled ImportOutPhase = "cancelled"
+	ImportOutPhaseChecking  ImportOutPhase = "checking"
+	ImportOutPhaseCopied    ImportOutPhase = "copied"
+	ImportOutPhaseCopying   ImportOutPhase = "copying"
+	ImportOutPhaseDone      ImportOutPhase = "done"
+	ImportOutPhaseFailed    ImportOutPhase = "failed"
+	ImportOutPhaseFinishing ImportOutPhase = "finishing"
+	ImportOutPhaseStarting  ImportOutPhase = "starting"
+	ImportOutPhaseStreaming ImportOutPhase = "streaming"
+)
+
+// Valid indicates whether the value is a known member of the ImportOutPhase enum.
+func (e ImportOutPhase) Valid() bool {
+	switch e {
+	case ImportOutPhaseCancelled:
+		return true
+	case ImportOutPhaseChecking:
+		return true
+	case ImportOutPhaseCopied:
+		return true
+	case ImportOutPhaseCopying:
+		return true
+	case ImportOutPhaseDone:
+		return true
+	case ImportOutPhaseFailed:
+		return true
+	case ImportOutPhaseFinishing:
+		return true
+	case ImportOutPhaseStarting:
+		return true
+	case ImportOutPhaseStreaming:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportPlanRequestPlatform.
+const (
+	ImportPlanRequestPlatformAws          ImportPlanRequestPlatform = "aws"
+	ImportPlanRequestPlatformDigitalocean ImportPlanRequestPlatform = "digitalocean"
+	ImportPlanRequestPlatformFly          ImportPlanRequestPlatform = "fly"
+	ImportPlanRequestPlatformHeroku       ImportPlanRequestPlatform = "heroku"
+	ImportPlanRequestPlatformNetlify      ImportPlanRequestPlatform = "netlify"
+	ImportPlanRequestPlatformRailway      ImportPlanRequestPlatform = "railway"
+	ImportPlanRequestPlatformRender       ImportPlanRequestPlatform = "render"
+	ImportPlanRequestPlatformVercel       ImportPlanRequestPlatform = "vercel"
+)
+
+// Valid indicates whether the value is a known member of the ImportPlanRequestPlatform enum.
+func (e ImportPlanRequestPlatform) Valid() bool {
+	switch e {
+	case ImportPlanRequestPlatformAws:
+		return true
+	case ImportPlanRequestPlatformDigitalocean:
+		return true
+	case ImportPlanRequestPlatformFly:
+		return true
+	case ImportPlanRequestPlatformHeroku:
+		return true
+	case ImportPlanRequestPlatformNetlify:
+		return true
+	case ImportPlanRequestPlatformRailway:
+		return true
+	case ImportPlanRequestPlatformRender:
+		return true
+	case ImportPlanRequestPlatformVercel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportReadRequestPlatform.
+const (
+	ImportReadRequestPlatformAws          ImportReadRequestPlatform = "aws"
+	ImportReadRequestPlatformDigitalocean ImportReadRequestPlatform = "digitalocean"
+	ImportReadRequestPlatformFly          ImportReadRequestPlatform = "fly"
+	ImportReadRequestPlatformHeroku       ImportReadRequestPlatform = "heroku"
+	ImportReadRequestPlatformNetlify      ImportReadRequestPlatform = "netlify"
+	ImportReadRequestPlatformRailway      ImportReadRequestPlatform = "railway"
+	ImportReadRequestPlatformRender       ImportReadRequestPlatform = "render"
+	ImportReadRequestPlatformVercel       ImportReadRequestPlatform = "vercel"
+)
+
+// Valid indicates whether the value is a known member of the ImportReadRequestPlatform enum.
+func (e ImportReadRequestPlatform) Valid() bool {
+	switch e {
+	case ImportReadRequestPlatformAws:
+		return true
+	case ImportReadRequestPlatformDigitalocean:
+		return true
+	case ImportReadRequestPlatformFly:
+		return true
+	case ImportReadRequestPlatformHeroku:
+		return true
+	case ImportReadRequestPlatformNetlify:
+		return true
+	case ImportReadRequestPlatformRailway:
+		return true
+	case ImportReadRequestPlatformRender:
+		return true
+	case ImportReadRequestPlatformVercel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportTranslationPlatform.
+const (
+	ImportTranslationPlatformAws          ImportTranslationPlatform = "aws"
+	ImportTranslationPlatformDigitalocean ImportTranslationPlatform = "digitalocean"
+	ImportTranslationPlatformFly          ImportTranslationPlatform = "fly"
+	ImportTranslationPlatformHeroku       ImportTranslationPlatform = "heroku"
+	ImportTranslationPlatformNetlify      ImportTranslationPlatform = "netlify"
+	ImportTranslationPlatformRailway      ImportTranslationPlatform = "railway"
+	ImportTranslationPlatformRender       ImportTranslationPlatform = "render"
+	ImportTranslationPlatformVercel       ImportTranslationPlatform = "vercel"
+)
+
+// Valid indicates whether the value is a known member of the ImportTranslationPlatform enum.
+func (e ImportTranslationPlatform) Valid() bool {
+	switch e {
+	case ImportTranslationPlatformAws:
+		return true
+	case ImportTranslationPlatformDigitalocean:
+		return true
+	case ImportTranslationPlatformFly:
+		return true
+	case ImportTranslationPlatformHeroku:
+		return true
+	case ImportTranslationPlatformNetlify:
+		return true
+	case ImportTranslationPlatformRailway:
+		return true
+	case ImportTranslationPlatformRender:
+		return true
+	case ImportTranslationPlatformVercel:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for InferenceEndpointOutAvailability.
 const (
 	InferenceEndpointOutAvailabilityWaitlist InferenceEndpointOutAvailability = "waitlist"
@@ -1177,10 +1753,65 @@ func (e JobRunTrigger) Valid() bool {
 	}
 }
 
+// Defines values for LinkInMethod.
+const (
+	LinkInMethodGET LinkInMethod = "GET"
+	LinkInMethodPUT LinkInMethod = "PUT"
+)
+
+// Valid indicates whether the value is a known member of the LinkInMethod enum.
+func (e LinkInMethod) Valid() bool {
+	switch e {
+	case LinkInMethodGET:
+		return true
+	case LinkInMethodPUT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LinkOutMethod.
+const (
+	LinkOutMethodGET LinkOutMethod = "GET"
+	LinkOutMethodPUT LinkOutMethod = "PUT"
+)
+
+// Valid indicates whether the value is a known member of the LinkOutMethod enum.
+func (e LinkOutMethod) Valid() bool {
+	switch e {
+	case LinkOutMethodGET:
+		return true
+	case LinkOutMethodPUT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LockdownOutScope.
+const (
+	Organization LockdownOutScope = "organization"
+	Project      LockdownOutScope = "project"
+)
+
+// Valid indicates whether the value is a known member of the LockdownOutScope enum.
+func (e LockdownOutScope) Valid() bool {
+	switch e {
+	case Organization:
+		return true
+	case Project:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LogSearchLineSource.
 const (
 	Deployment LogSearchLineSource = "deployment"
 	JobRun     LogSearchLineSource = "job_run"
+	Service    LogSearchLineSource = "service"
 )
 
 // Valid indicates whether the value is a known member of the LogSearchLineSource enum.
@@ -1189,6 +1820,83 @@ func (e LogSearchLineSource) Valid() bool {
 	case Deployment:
 		return true
 	case JobRun:
+		return true
+	case Service:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MaintenancePageInMode.
+const (
+	MaintenancePageInModeCustom  MaintenancePageInMode = "custom"
+	MaintenancePageInModeDefault MaintenancePageInMode = "default"
+	MaintenancePageInModeHtml    MaintenancePageInMode = "html"
+)
+
+// Valid indicates whether the value is a known member of the MaintenancePageInMode enum.
+func (e MaintenancePageInMode) Valid() bool {
+	switch e {
+	case MaintenancePageInModeCustom:
+		return true
+	case MaintenancePageInModeDefault:
+		return true
+	case MaintenancePageInModeHtml:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MaintenancePageOutMode.
+const (
+	MaintenancePageOutModeCustom  MaintenancePageOutMode = "custom"
+	MaintenancePageOutModeDefault MaintenancePageOutMode = "default"
+	MaintenancePageOutModeHtml    MaintenancePageOutMode = "html"
+)
+
+// Valid indicates whether the value is a known member of the MaintenancePageOutMode enum.
+func (e MaintenancePageOutMode) Valid() bool {
+	switch e {
+	case MaintenancePageOutModeCustom:
+		return true
+	case MaintenancePageOutModeDefault:
+		return true
+	case MaintenancePageOutModeHtml:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedSpecProduct.
+const (
+	ManagedSpecProductVeil ManagedSpecProduct = "veil"
+)
+
+// Valid indicates whether the value is a known member of the ManagedSpecProduct enum.
+func (e ManagedSpecProduct) Valid() bool {
+	switch e {
+	case ManagedSpecProductVeil:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedSpecSize.
+const (
+	ManagedSpecSizeDeep ManagedSpecSize = "deep"
+	ManagedSpecSizeNano ManagedSpecSize = "nano"
+)
+
+// Valid indicates whether the value is a known member of the ManagedSpecSize enum.
+func (e ManagedSpecSize) Valid() bool {
+	switch e {
+	case ManagedSpecSizeDeep:
+		return true
+	case ManagedSpecSizeNano:
 		return true
 	default:
 		return false
@@ -1228,6 +1936,10 @@ const (
 	RedisGbHours    Meter = "redis_gb_hours"
 	ServerTrafficGb Meter = "server_traffic_gb"
 	StorageGb       Meter = "storage_gb"
+	VeilDeepHours   Meter = "veil_deep_hours"
+	VeilDeepScans   Meter = "veil_deep_scans"
+	VeilNanoHours   Meter = "veil_nano_hours"
+	VeilNanoScans   Meter = "veil_nano_scans"
 	VolumeGbHours   Meter = "volume_gb_hours"
 )
 
@@ -1247,6 +1959,14 @@ func (e Meter) Valid() bool {
 	case ServerTrafficGb:
 		return true
 	case StorageGb:
+		return true
+	case VeilDeepHours:
+		return true
+	case VeilDeepScans:
+		return true
+	case VeilNanoHours:
+		return true
+	case VeilNanoScans:
 		return true
 	case VolumeGbHours:
 		return true
@@ -1294,6 +2014,78 @@ func (e ObjectStorageSpecPublic) Valid() bool {
 	}
 }
 
+// Defines values for OnboardingStatusFirstDeploy.
+const (
+	OnboardingStatusFirstDeployAiAgent  OnboardingStatusFirstDeploy = "ai_agent"
+	OnboardingStatusFirstDeployApi      OnboardingStatusFirstDeploy = "api"
+	OnboardingStatusFirstDeployDatabase OnboardingStatusFirstDeploy = "database"
+	OnboardingStatusFirstDeployOther    OnboardingStatusFirstDeploy = "other"
+	OnboardingStatusFirstDeployServer   OnboardingStatusFirstDeploy = "server"
+	OnboardingStatusFirstDeployStorage  OnboardingStatusFirstDeploy = "storage"
+	OnboardingStatusFirstDeployWebApp   OnboardingStatusFirstDeploy = "web_app"
+	OnboardingStatusFirstDeployWorker   OnboardingStatusFirstDeploy = "worker"
+)
+
+// Valid indicates whether the value is a known member of the OnboardingStatusFirstDeploy enum.
+func (e OnboardingStatusFirstDeploy) Valid() bool {
+	switch e {
+	case OnboardingStatusFirstDeployAiAgent:
+		return true
+	case OnboardingStatusFirstDeployApi:
+		return true
+	case OnboardingStatusFirstDeployDatabase:
+		return true
+	case OnboardingStatusFirstDeployOther:
+		return true
+	case OnboardingStatusFirstDeployServer:
+		return true
+	case OnboardingStatusFirstDeployStorage:
+		return true
+	case OnboardingStatusFirstDeployWebApp:
+		return true
+	case OnboardingStatusFirstDeployWorker:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnboardingStatusHeardFrom.
+const (
+	OnboardingStatusHeardFromAiAssistant OnboardingStatusHeardFrom = "ai_assistant"
+	OnboardingStatusHeardFromEvent       OnboardingStatusHeardFrom = "event"
+	OnboardingStatusHeardFromFriend      OnboardingStatusHeardFrom = "friend"
+	OnboardingStatusHeardFromGithub      OnboardingStatusHeardFrom = "github"
+	OnboardingStatusHeardFromLinkedin    OnboardingStatusHeardFrom = "linkedin"
+	OnboardingStatusHeardFromOther       OnboardingStatusHeardFrom = "other"
+	OnboardingStatusHeardFromSearch      OnboardingStatusHeardFrom = "search"
+	OnboardingStatusHeardFromX           OnboardingStatusHeardFrom = "x"
+)
+
+// Valid indicates whether the value is a known member of the OnboardingStatusHeardFrom enum.
+func (e OnboardingStatusHeardFrom) Valid() bool {
+	switch e {
+	case OnboardingStatusHeardFromAiAssistant:
+		return true
+	case OnboardingStatusHeardFromEvent:
+		return true
+	case OnboardingStatusHeardFromFriend:
+		return true
+	case OnboardingStatusHeardFromGithub:
+		return true
+	case OnboardingStatusHeardFromLinkedin:
+		return true
+	case OnboardingStatusHeardFromOther:
+		return true
+	case OnboardingStatusHeardFromSearch:
+		return true
+	case OnboardingStatusHeardFromX:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OpenAiModelObject.
 const (
 	Model OpenAiModelObject = "model"
@@ -1326,31 +2118,31 @@ func (e OpenAiModelListObject) Valid() bool {
 
 // Defines values for PilotSector.
 const (
-	DeveloperTools PilotSector = "developer_tools"
-	Education      PilotSector = "education"
-	Finance        PilotSector = "finance"
-	Health         PilotSector = "health"
-	Legal          PilotSector = "legal"
-	Other          PilotSector = "other"
-	PublicSector   PilotSector = "public_sector"
+	PilotSectorDeveloperTools PilotSector = "developer_tools"
+	PilotSectorEducation      PilotSector = "education"
+	PilotSectorFinance        PilotSector = "finance"
+	PilotSectorHealth         PilotSector = "health"
+	PilotSectorLegal          PilotSector = "legal"
+	PilotSectorOther          PilotSector = "other"
+	PilotSectorPublicSector   PilotSector = "public_sector"
 )
 
 // Valid indicates whether the value is a known member of the PilotSector enum.
 func (e PilotSector) Valid() bool {
 	switch e {
-	case DeveloperTools:
+	case PilotSectorDeveloperTools:
 		return true
-	case Education:
+	case PilotSectorEducation:
 		return true
-	case Finance:
+	case PilotSectorFinance:
 		return true
-	case Health:
+	case PilotSectorHealth:
 		return true
-	case Legal:
+	case PilotSectorLegal:
 		return true
-	case Other:
+	case PilotSectorOther:
 		return true
-	case PublicSector:
+	case PilotSectorPublicSector:
 		return true
 	default:
 		return false
@@ -1378,10 +2170,122 @@ func (e PlanBlueprintRequestFormat) Valid() bool {
 	}
 }
 
+// Defines values for PolicyRuleAction.
+const (
+	PolicyRuleActionAllow    PolicyRuleAction = "allow"
+	PolicyRuleActionBlock    PolicyRuleAction = "block"
+	PolicyRuleActionMask     PolicyRuleAction = "mask"
+	PolicyRuleActionTokenize PolicyRuleAction = "tokenize"
+)
+
+// Valid indicates whether the value is a known member of the PolicyRuleAction enum.
+func (e PolicyRuleAction) Valid() bool {
+	switch e {
+	case PolicyRuleActionAllow:
+		return true
+	case PolicyRuleActionBlock:
+		return true
+	case PolicyRuleActionMask:
+		return true
+	case PolicyRuleActionTokenize:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicyRulesDefaultAction.
+const (
+	PolicyRulesDefaultActionAllow    PolicyRulesDefaultAction = "allow"
+	PolicyRulesDefaultActionBlock    PolicyRulesDefaultAction = "block"
+	PolicyRulesDefaultActionMask     PolicyRulesDefaultAction = "mask"
+	PolicyRulesDefaultActionTokenize PolicyRulesDefaultAction = "tokenize"
+)
+
+// Valid indicates whether the value is a known member of the PolicyRulesDefaultAction enum.
+func (e PolicyRulesDefaultAction) Valid() bool {
+	switch e {
+	case PolicyRulesDefaultActionAllow:
+		return true
+	case PolicyRulesDefaultActionBlock:
+		return true
+	case PolicyRulesDefaultActionMask:
+		return true
+	case PolicyRulesDefaultActionTokenize:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PolicyRulesPreset.
+const (
+	DefaultProtection PolicyRulesPreset = "default-protection"
+)
+
+// Valid indicates whether the value is a known member of the PolicyRulesPreset enum.
+func (e PolicyRulesPreset) Valid() bool {
+	switch e {
+	case DefaultProtection:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PostgresSpecExtensions.
+const (
+	BtreeGin         PostgresSpecExtensions = "btree_gin"
+	BtreeGist        PostgresSpecExtensions = "btree_gist"
+	Citext           PostgresSpecExtensions = "citext"
+	Fuzzystrmatch    PostgresSpecExtensions = "fuzzystrmatch"
+	Hstore           PostgresSpecExtensions = "hstore"
+	Ltree            PostgresSpecExtensions = "ltree"
+	PgStatStatements PostgresSpecExtensions = "pg_stat_statements"
+	PgTrgm           PostgresSpecExtensions = "pg_trgm"
+	Pgcrypto         PostgresSpecExtensions = "pgcrypto"
+	Unaccent         PostgresSpecExtensions = "unaccent"
+	UuidOssp         PostgresSpecExtensions = "uuid-ossp"
+	Vector           PostgresSpecExtensions = "vector"
+)
+
+// Valid indicates whether the value is a known member of the PostgresSpecExtensions enum.
+func (e PostgresSpecExtensions) Valid() bool {
+	switch e {
+	case BtreeGin:
+		return true
+	case BtreeGist:
+		return true
+	case Citext:
+		return true
+	case Fuzzystrmatch:
+		return true
+	case Hstore:
+		return true
+	case Ltree:
+		return true
+	case PgStatStatements:
+		return true
+	case PgTrgm:
+		return true
+	case Pgcrypto:
+		return true
+	case Unaccent:
+		return true
+	case UuidOssp:
+		return true
+	case Vector:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PostgresSpecVersion.
 const (
 	N16 PostgresSpecVersion = "16"
 	N17 PostgresSpecVersion = "17"
+	N18 PostgresSpecVersion = "18"
 )
 
 // Valid indicates whether the value is a known member of the PostgresSpecVersion enum.
@@ -1390,6 +2294,8 @@ func (e PostgresSpecVersion) Valid() bool {
 	case N16:
 		return true
 	case N17:
+		return true
+	case N18:
 		return true
 	default:
 		return false
@@ -1705,6 +2611,24 @@ func (e ProviderKeyInProvider) Valid() bool {
 	}
 }
 
+// Defines values for RateLimitPeriod.
+const (
+	Minute RateLimitPeriod = "minute"
+	Second RateLimitPeriod = "second"
+)
+
+// Valid indicates whether the value is a known member of the RateLimitPeriod enum.
+func (e RateLimitPeriod) Valid() bool {
+	switch e {
+	case Minute:
+		return true
+	case Second:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RedisSpecEvictionPolicy.
 const (
 	AllkeysLfu     RedisSpecEvictionPolicy = "allkeys-lfu"
@@ -1812,40 +2736,40 @@ func (e ResourceEstimateInType) Valid() bool {
 
 // Defines values for ResourceKind.
 const (
-	AiGatewayBinding ResourceKind = "ai_gateway_binding"
-	Application      ResourceKind = "application"
-	GpuRuntime       ResourceKind = "gpu_runtime"
-	ObjectStorage    ResourceKind = "object_storage"
-	Postgres         ResourceKind = "postgres"
-	Queue            ResourceKind = "queue"
-	Redis            ResourceKind = "redis"
-	ScheduledJob     ResourceKind = "scheduled_job"
-	VirtualMachine   ResourceKind = "virtual_machine"
-	Worker           ResourceKind = "worker"
+	ResourceKindAiGatewayBinding ResourceKind = "ai_gateway_binding"
+	ResourceKindApplication      ResourceKind = "application"
+	ResourceKindGpuRuntime       ResourceKind = "gpu_runtime"
+	ResourceKindObjectStorage    ResourceKind = "object_storage"
+	ResourceKindPostgres         ResourceKind = "postgres"
+	ResourceKindQueue            ResourceKind = "queue"
+	ResourceKindRedis            ResourceKind = "redis"
+	ResourceKindScheduledJob     ResourceKind = "scheduled_job"
+	ResourceKindVirtualMachine   ResourceKind = "virtual_machine"
+	ResourceKindWorker           ResourceKind = "worker"
 )
 
 // Valid indicates whether the value is a known member of the ResourceKind enum.
 func (e ResourceKind) Valid() bool {
 	switch e {
-	case AiGatewayBinding:
+	case ResourceKindAiGatewayBinding:
 		return true
-	case Application:
+	case ResourceKindApplication:
 		return true
-	case GpuRuntime:
+	case ResourceKindGpuRuntime:
 		return true
-	case ObjectStorage:
+	case ResourceKindObjectStorage:
 		return true
-	case Postgres:
+	case ResourceKindPostgres:
 		return true
-	case Queue:
+	case ResourceKindQueue:
 		return true
-	case Redis:
+	case ResourceKindRedis:
 		return true
-	case ScheduledJob:
+	case ResourceKindScheduledJob:
 		return true
-	case VirtualMachine:
+	case ResourceKindVirtualMachine:
 		return true
-	case Worker:
+	case ResourceKindWorker:
 		return true
 	default:
 		return false
@@ -1939,6 +2863,45 @@ func (e RoutingPolicyInAllowedProviders) Valid() bool {
 	case RoutingPolicyInAllowedProvidersOpenai:
 		return true
 	case RoutingPolicyInAllowedProvidersZai:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SentryOutBehind.
+const (
+	SentryOutBehindEngine SentryOutBehind = "engine"
+	SentryOutBehindVeil   SentryOutBehind = "veil"
+)
+
+// Valid indicates whether the value is a known member of the SentryOutBehind enum.
+func (e SentryOutBehind) Valid() bool {
+	switch e {
+	case SentryOutBehindEngine:
+		return true
+	case SentryOutBehindVeil:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ServerDomainCertificateOutCertificate.
+const (
+	ServerDomainCertificateOutCertificateActive        ServerDomainCertificateOutCertificate = "active"
+	ServerDomainCertificateOutCertificateIssuing       ServerDomainCertificateOutCertificate = "issuing"
+	ServerDomainCertificateOutCertificateWaitingForDns ServerDomainCertificateOutCertificate = "waiting_for_dns"
+)
+
+// Valid indicates whether the value is a known member of the ServerDomainCertificateOutCertificate enum.
+func (e ServerDomainCertificateOutCertificate) Valid() bool {
+	switch e {
+	case ServerDomainCertificateOutCertificateActive:
+		return true
+	case ServerDomainCertificateOutCertificateIssuing:
+		return true
+	case ServerDomainCertificateOutCertificateWaitingForDns:
 		return true
 	default:
 		return false
@@ -2212,6 +3175,117 @@ func (e TicketStatus) Valid() bool {
 	}
 }
 
+// Defines values for UpdateVeilRequestEnforcement.
+const (
+	UpdateVeilRequestEnforcementClosed UpdateVeilRequestEnforcement = "closed"
+	UpdateVeilRequestEnforcementOpen   UpdateVeilRequestEnforcement = "open"
+)
+
+// Valid indicates whether the value is a known member of the UpdateVeilRequestEnforcement enum.
+func (e UpdateVeilRequestEnforcement) Valid() bool {
+	switch e {
+	case UpdateVeilRequestEnforcementClosed:
+		return true
+	case UpdateVeilRequestEnforcementOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateVeilRequestJournalDays.
+const (
+	UpdateVeilRequestJournalDaysN0  UpdateVeilRequestJournalDays = 0
+	UpdateVeilRequestJournalDaysN30 UpdateVeilRequestJournalDays = 30
+	UpdateVeilRequestJournalDaysN7  UpdateVeilRequestJournalDays = 7
+	UpdateVeilRequestJournalDaysN90 UpdateVeilRequestJournalDays = 90
+)
+
+// Valid indicates whether the value is a known member of the UpdateVeilRequestJournalDays enum.
+func (e UpdateVeilRequestJournalDays) Valid() bool {
+	switch e {
+	case UpdateVeilRequestJournalDaysN0:
+		return true
+	case UpdateVeilRequestJournalDaysN30:
+		return true
+	case UpdateVeilRequestJournalDaysN7:
+		return true
+	case UpdateVeilRequestJournalDaysN90:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateVeilRequestSize.
+const (
+	UpdateVeilRequestSizeDeep UpdateVeilRequestSize = "deep"
+	UpdateVeilRequestSizeNano UpdateVeilRequestSize = "nano"
+)
+
+// Valid indicates whether the value is a known member of the UpdateVeilRequestSize enum.
+func (e UpdateVeilRequestSize) Valid() bool {
+	switch e {
+	case UpdateVeilRequestSizeDeep:
+		return true
+	case UpdateVeilRequestSizeNano:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UploadLinkMethod.
+const (
+	UploadLinkMethodPUT UploadLinkMethod = "PUT"
+)
+
+// Valid indicates whether the value is a known member of the UploadLinkMethod enum.
+func (e UploadLinkMethod) Valid() bool {
+	switch e {
+	case UploadLinkMethodPUT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VeilOutEnforcement.
+const (
+	VeilOutEnforcementClosed VeilOutEnforcement = "closed"
+	VeilOutEnforcementOpen   VeilOutEnforcement = "open"
+)
+
+// Valid indicates whether the value is a known member of the VeilOutEnforcement enum.
+func (e VeilOutEnforcement) Valid() bool {
+	switch e {
+	case VeilOutEnforcementClosed:
+		return true
+	case VeilOutEnforcementOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VeilOutSize.
+const (
+	VeilOutSizeDeep VeilOutSize = "deep"
+	VeilOutSizeNano VeilOutSize = "nano"
+)
+
+// Valid indicates whether the value is a known member of the VeilOutSize enum.
+func (e VeilOutSize) Valid() bool {
+	switch e {
+	case VeilOutSizeDeep:
+		return true
+	case VeilOutSizeNano:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for VirtualMachineSpecRuntimeProfile.
 const (
 	VirtualMachineSpecRuntimeProfileFirecrackerLinuxV1  VirtualMachineSpecRuntimeProfile = "firecracker-linux-v1"
@@ -2227,6 +3301,72 @@ func (e VirtualMachineSpecRuntimeProfile) Valid() bool {
 	case VirtualMachineSpecRuntimeProfileGvisorSystemLinuxV1:
 		return true
 	case VirtualMachineSpecRuntimeProfileKvmLinuxV1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VolumeImportOutPhase.
+const (
+	VolumeImportOutPhaseCancelled VolumeImportOutPhase = "cancelled"
+	VolumeImportOutPhaseDone      VolumeImportOutPhase = "done"
+	VolumeImportOutPhaseFailed    VolumeImportOutPhase = "failed"
+	VolumeImportOutPhaseImporting VolumeImportOutPhase = "importing"
+	VolumeImportOutPhaseStarting  VolumeImportOutPhase = "starting"
+	VolumeImportOutPhaseUploading VolumeImportOutPhase = "uploading"
+)
+
+// Valid indicates whether the value is a known member of the VolumeImportOutPhase enum.
+func (e VolumeImportOutPhase) Valid() bool {
+	switch e {
+	case VolumeImportOutPhaseCancelled:
+		return true
+	case VolumeImportOutPhaseDone:
+		return true
+	case VolumeImportOutPhaseFailed:
+		return true
+	case VolumeImportOutPhaseImporting:
+		return true
+	case VolumeImportOutPhaseStarting:
+		return true
+	case VolumeImportOutPhaseUploading:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VolumeImportOutSource.
+const (
+	VolumeImportOutSourceLink   VolumeImportOutSource = "link"
+	VolumeImportOutSourceUpload VolumeImportOutSource = "upload"
+)
+
+// Valid indicates whether the value is a known member of the VolumeImportOutSource enum.
+func (e VolumeImportOutSource) Valid() bool {
+	switch e {
+	case VolumeImportOutSourceLink:
+		return true
+	case VolumeImportOutSourceUpload:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VolumeImportStartSource.
+const (
+	VolumeImportStartSourceLink   VolumeImportStartSource = "link"
+	VolumeImportStartSourceUpload VolumeImportStartSource = "upload"
+)
+
+// Valid indicates whether the value is a known member of the VolumeImportStartSource enum.
+func (e VolumeImportStartSource) Valid() bool {
+	switch e {
+	case VolumeImportStartSourceLink:
+		return true
+	case VolumeImportStartSourceUpload:
 		return true
 	default:
 		return false
@@ -2263,12 +3403,67 @@ func (e VolumeStatus) Valid() bool {
 	}
 }
 
+// Defines values for WatchedOutKind.
+const (
+	WatchedOutKindApp    WatchedOutKind = "app"
+	WatchedOutKindJob    WatchedOutKind = "job"
+	WatchedOutKindServer WatchedOutKind = "server"
+	WatchedOutKindWorker WatchedOutKind = "worker"
+)
+
+// Valid indicates whether the value is a known member of the WatchedOutKind enum.
+func (e WatchedOutKind) Valid() bool {
+	switch e {
+	case WatchedOutKindApp:
+		return true
+	case WatchedOutKindJob:
+		return true
+	case WatchedOutKindServer:
+		return true
+	case WatchedOutKindWorker:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WatchedOutReads.
+const (
+	WatchedOutReadsAgent    WatchedOutReads = "agent"
+	WatchedOutReadsDns      WatchedOutReads = "dns"
+	WatchedOutReadsLogs     WatchedOutReads = "logs"
+	WatchedOutReadsRequests WatchedOutReads = "requests"
+	WatchedOutReadsTraffic  WatchedOutReads = "traffic"
+	WatchedOutReadsUsage    WatchedOutReads = "usage"
+)
+
+// Valid indicates whether the value is a known member of the WatchedOutReads enum.
+func (e WatchedOutReads) Valid() bool {
+	switch e {
+	case WatchedOutReadsAgent:
+		return true
+	case WatchedOutReadsDns:
+		return true
+	case WatchedOutReadsLogs:
+		return true
+	case WatchedOutReadsRequests:
+		return true
+	case WatchedOutReadsTraffic:
+		return true
+	case WatchedOutReadsUsage:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WebhookEvent.
 const (
 	DeploymentCrashed   WebhookEvent = "deployment.crashed"
 	DeploymentFailed    WebhookEvent = "deployment.failed"
 	DeploymentStarted   WebhookEvent = "deployment.started"
 	DeploymentSucceeded WebhookEvent = "deployment.succeeded"
+	SentryFinding       WebhookEvent = "sentry.finding"
 )
 
 // Valid indicates whether the value is a known member of the WebhookEvent enum.
@@ -2281,6 +3476,8 @@ func (e WebhookEvent) Valid() bool {
 	case DeploymentStarted:
 		return true
 	case DeploymentSucceeded:
+		return true
+	case SentryFinding:
 		return true
 	default:
 		return false
@@ -2302,6 +3499,48 @@ func (e WebhookResultStatus) Valid() bool {
 	case Ignored:
 		return true
 	case Processed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppDomainsSentrySchemasFindingOutSeverity.
+const (
+	Notice  AppDomainsSentrySchemasFindingOutSeverity = "notice"
+	Serious AppDomainsSentrySchemasFindingOutSeverity = "serious"
+	Warning AppDomainsSentrySchemasFindingOutSeverity = "warning"
+)
+
+// Valid indicates whether the value is a known member of the AppDomainsSentrySchemasFindingOutSeverity enum.
+func (e AppDomainsSentrySchemasFindingOutSeverity) Valid() bool {
+	switch e {
+	case Notice:
+		return true
+	case Serious:
+		return true
+	case Warning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppDomainsSentrySchemasFindingOutStatus.
+const (
+	AppDomainsSentrySchemasFindingOutStatusClosed   AppDomainsSentrySchemasFindingOutStatus = "closed"
+	AppDomainsSentrySchemasFindingOutStatusExpected AppDomainsSentrySchemasFindingOutStatus = "expected"
+	AppDomainsSentrySchemasFindingOutStatusOpen     AppDomainsSentrySchemasFindingOutStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the AppDomainsSentrySchemasFindingOutStatus enum.
+func (e AppDomainsSentrySchemasFindingOutStatus) Valid() bool {
+	switch e {
+	case AppDomainsSentrySchemasFindingOutStatusClosed:
+		return true
+	case AppDomainsSentrySchemasFindingOutStatusExpected:
+		return true
+	case AppDomainsSentrySchemasFindingOutStatusOpen:
 		return true
 	default:
 		return false
@@ -2341,6 +3580,27 @@ func (e SearchLogsParamsStream) Valid() bool {
 	case Deploy:
 		return true
 	case Runtime:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListFindingsParamsStatus.
+const (
+	ListFindingsParamsStatusClosed   ListFindingsParamsStatus = "closed"
+	ListFindingsParamsStatusExpected ListFindingsParamsStatus = "expected"
+	ListFindingsParamsStatusOpen     ListFindingsParamsStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the ListFindingsParamsStatus enum.
+func (e ListFindingsParamsStatus) Valid() bool {
+	switch e {
+	case ListFindingsParamsStatusClosed:
+		return true
+	case ListFindingsParamsStatusExpected:
+		return true
+	case ListFindingsParamsStatusOpen:
 		return true
 	default:
 		return false
@@ -2389,6 +3649,75 @@ func (e GetResourceMetricsParamsWindow) Valid() bool {
 	case GetResourceMetricsParamsWindowN6h:
 		return true
 	case GetResourceMetricsParamsWindowN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VeilFindingsParamsAction.
+const (
+	VeilFindingsParamsActionAllow    VeilFindingsParamsAction = "allow"
+	VeilFindingsParamsActionBlock    VeilFindingsParamsAction = "block"
+	VeilFindingsParamsActionDetect   VeilFindingsParamsAction = "detect"
+	VeilFindingsParamsActionMask     VeilFindingsParamsAction = "mask"
+	VeilFindingsParamsActionTokenize VeilFindingsParamsAction = "tokenize"
+)
+
+// Valid indicates whether the value is a known member of the VeilFindingsParamsAction enum.
+func (e VeilFindingsParamsAction) Valid() bool {
+	switch e {
+	case VeilFindingsParamsActionAllow:
+		return true
+	case VeilFindingsParamsActionBlock:
+		return true
+	case VeilFindingsParamsActionDetect:
+		return true
+	case VeilFindingsParamsActionMask:
+		return true
+	case VeilFindingsParamsActionTokenize:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VeilFindingsParamsRoute.
+const (
+	VeilFindingsParamsRouteDetect  VeilFindingsParamsRoute = "detect"
+	VeilFindingsParamsRouteProtect VeilFindingsParamsRoute = "protect"
+	VeilFindingsParamsRouteProxy   VeilFindingsParamsRoute = "proxy"
+)
+
+// Valid indicates whether the value is a known member of the VeilFindingsParamsRoute enum.
+func (e VeilFindingsParamsRoute) Valid() bool {
+	switch e {
+	case VeilFindingsParamsRouteDetect:
+		return true
+	case VeilFindingsParamsRouteProtect:
+		return true
+	case VeilFindingsParamsRouteProxy:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VeilInsightsParamsRange.
+const (
+	VeilInsightsParamsRangeN24h VeilInsightsParamsRange = "24h"
+	VeilInsightsParamsRangeN30d VeilInsightsParamsRange = "30d"
+	VeilInsightsParamsRangeN7d  VeilInsightsParamsRange = "7d"
+)
+
+// Valid indicates whether the value is a known member of the VeilInsightsParamsRange enum.
+func (e VeilInsightsParamsRange) Valid() bool {
+	switch e {
+	case VeilInsightsParamsRangeN24h:
+		return true
+	case VeilInsightsParamsRangeN30d:
+		return true
+	case VeilInsightsParamsRangeN7d:
 		return true
 	default:
 		return false
@@ -2447,6 +3776,12 @@ type AcceptedOrganization struct {
 	Slug string             `json:"slug"`
 }
 
+// ActionCount defines model for ActionCount.
+type ActionCount struct {
+	Action string `json:"action"`
+	Count  int    `json:"count"`
+}
+
 // ActiveOperation defines model for ActiveOperation.
 type ActiveOperation struct {
 	Id       openapi_types.UUID `json:"id"`
@@ -2480,6 +3815,29 @@ type Actor struct {
 	Email string             `json:"email"`
 	Id    openapi_types.UUID `json:"id"`
 	Name  string             `json:"name"`
+}
+
+// AgentCode defines model for AgentCode.
+type AgentCode struct {
+	// Code A one-time code the agent swaps for its token. It works for an hour.
+	Code string `json:"code"`
+
+	// Command What to run on the server, as root, to install the agent and enrol it.
+	Command   string    `json:"command"`
+	ExpiresAt time.Time `json:"expires_at"`
+}
+
+// AgentOut defines model for AgentOut.
+type AgentOut struct {
+	Enrolled      bool               `json:"enrolled"`
+	LastReportAt  *time.Time         `json:"last_report_at"`
+	LearningUntil *time.Time         `json:"learning_until"`
+	ResourceId    openapi_types.UUID `json:"resource_id"`
+	Server        string             `json:"server"`
+
+	// Silent True when an enrolled agent has not reported for ten minutes.
+	Silent  bool    `json:"silent"`
+	Version *string `json:"version"`
 }
 
 // AiGatewayBindingSpec Access to the AI gateway for the services connected to it. Nothing
@@ -2595,10 +3953,41 @@ type AiRequestStatus string
 // development, and `private` is reserved for an organization's own endpoint.
 type AiRoute string
 
+// AnalyticsDayOut defines model for AnalyticsDayOut.
+type AnalyticsDayOut struct {
+	Day      openapi_types.Date `json:"day"`
+	Views    int                `json:"views"`
+	Visitors int                `json:"visitors"`
+}
+
+// AnalyticsDevices defines model for AnalyticsDevices.
+type AnalyticsDevices struct {
+	Desktop int `json:"desktop"`
+	Phone   int `json:"phone"`
+	Tablet  int `json:"tablet"`
+}
+
+// AnalyticsPageOut defines model for AnalyticsPageOut.
+type AnalyticsPageOut struct {
+	// Path The path, with numbers, long tokens and email addresses replaced, as in /orders/:id
+	Path  string `json:"path"`
+	Views int    `json:"views"`
+}
+
+// AnalyticsSourceOut defines model for AnalyticsSourceOut.
+type AnalyticsSourceOut struct {
+	// Source The host name of the site that linked here, such as google.com
+	Source string `json:"source"`
+	Views  int    `json:"views"`
+}
+
 // AnalyticsSummary defines model for AnalyticsSummary.
 type AnalyticsSummary struct {
-	Daily        []DailyCount       `json:"daily"`
-	End          openapi_types.Date `json:"end"`
+	Daily []DailyCount       `json:"daily"`
+	End   openapi_types.Date `json:"end"`
+
+	// Hours Page views by weekday and hour; hours with none are left out
+	Hours        *[]HourCount       `json:"hours,omitempty"`
 	Start        openapi_types.Date `json:"start"`
 	TopPaths     []PathCount        `json:"top_paths"`
 	TopReferrers []ReferrerCount    `json:"top_referrers"`
@@ -2649,6 +4038,73 @@ type ApiKeyOut struct {
 	Scopes    []string            `json:"scopes"`
 }
 
+// AppAnalyticsOut defines model for AppAnalyticsOut.
+type AppAnalyticsOut struct {
+	// BotViews Page views from crawlers and scripts, left out of views and visitors
+	BotViews int `json:"bot_views"`
+
+	// CheckedAt When the request log was last read
+	CheckedAt *time.Time `json:"checked_at"`
+
+	// Days Only the days with something counted; the rest are zero
+	Days []AnalyticsDayOut `json:"days"`
+
+	// Devices Visitors by the kind of device they came from
+	Devices AnalyticsDevices   `json:"devices"`
+	End     openapi_types.Date `json:"end"`
+
+	// FirstDay The first day anything was counted for this application
+	FirstDay *openapi_types.Date `json:"first_day"`
+	Start    openapi_types.Date  `json:"start"`
+	TopPages []AnalyticsPageOut  `json:"top_pages"`
+
+	// TopSources Sites whose links brought page views, by host name. Views from no link or from the application itself aren't counted here.
+	TopSources []AnalyticsSourceOut `json:"top_sources"`
+	Views      int                  `json:"views"`
+
+	// Visitors The sum of each day's visitors. A visitor is counted once a day.
+	Visitors int `json:"visitors"`
+}
+
+// AppTrafficOut An application's visitors and pages, with every request it answered by status class and response time.
+type AppTrafficOut struct {
+	// BotViews Page views from crawlers and scripts, left out of views and visitors
+	BotViews int `json:"bot_views"`
+
+	// CheckedAt When the request log was last read
+	CheckedAt *time.Time `json:"checked_at"`
+
+	// Days Only the days with something counted; the rest are zero
+	Days []AnalyticsDayOut `json:"days"`
+
+	// Devices Visitors by the kind of device they came from
+	Devices AnalyticsDevices   `json:"devices"`
+	End     openapi_types.Date `json:"end"`
+
+	// FirstDay The first day anything was counted for this application
+	FirstDay *openapi_types.Date `json:"first_day"`
+
+	// FirstHour The first hour requests were counted by status and response time
+	FirstHour *time.Time `json:"first_hour"`
+
+	// Heatmap Requests by weekday and hour; hours with none are left out
+	Heatmap []TrafficHeatCell  `json:"heatmap"`
+	Series  []TrafficPointOut  `json:"series"`
+	Start   openapi_types.Date `json:"start"`
+
+	// StepHours How many hours each point of the series covers
+	StepHours int                `json:"step_hours"`
+	TopPages  []AnalyticsPageOut `json:"top_pages"`
+
+	// TopSources Sites whose links brought page views, by host name. Views from no link or from the application itself aren't counted here.
+	TopSources []AnalyticsSourceOut `json:"top_sources"`
+	Totals     TrafficTotals        `json:"totals"`
+	Views      int                  `json:"views"`
+
+	// Visitors The sum of each day's visitors. A visitor is counted once a day.
+	Visitors int `json:"visitors"`
+}
+
 // ApplicationSpec defines model for ApplicationSpec.
 type ApplicationSpec struct {
 	Autodeploy *bool `json:"autodeploy,omitempty"`
@@ -2656,7 +4112,10 @@ type ApplicationSpec struct {
 	// Build How a GitHub service is built. Each builder reads its own fields and
 	// ignores the others, so switching builders keeps what was set for the old
 	// one. `auto`, the name earlier specs used, is read as `railpack`.
-	Build      *ServiceBuild      `json:"build,omitempty"`
+	Build *ServiceBuild `json:"build,omitempty"`
+
+	// Managed Set by Dekka on a service it runs for you, such as a managed Veil, which is changed only through its own endpoints. Absent on every other service
+	Managed    *ManagedSpec       `json:"managed,omitempty"`
 	Networking *ServiceNetworking `json:"networking,omitempty"`
 
 	// Previews GitHub services in a default environment: open a preview environment for each pull request against the tracked branch
@@ -2678,6 +4137,26 @@ type ApproveCliLoginRequest struct {
 // AuthResponse defines model for AuthResponse.
 type AuthResponse struct {
 	User UserOut `json:"user"`
+}
+
+// AutoTopUpIn defines model for AutoTopUpIn.
+type AutoTopUpIn struct {
+	BelowMinor int  `json:"below_minor"`
+	Enabled    bool `json:"enabled"`
+	TopUpMinor int  `json:"top_up_minor"`
+}
+
+// AutoTopUpOut defines model for AutoTopUpOut.
+type AutoTopUpOut struct {
+	// BelowMinor When the balance falls below this, the saved card is charged
+	BelowMinor int  `json:"below_minor"`
+	Enabled    bool `json:"enabled"`
+
+	// PausedReason Why a charge failed, which pauses auto top-up until it is saved again
+	PausedReason *string `json:"paused_reason"`
+
+	// TopUpMinor What the saved card is charged each time
+	TopUpMinor int `json:"top_up_minor"`
 }
 
 // BackupKind defines model for BackupKind.
@@ -2767,6 +4246,35 @@ type Binding struct {
 	Secret   bool   `json:"secret"`
 }
 
+// BlockSourceIn defines model for BlockSourceIn.
+type BlockSourceIn struct {
+	// Duration How long the block holds. permanent lasts until someone unblocks it
+	Duration *BlockSourceInDuration `json:"duration,omitempty"`
+
+	// FindingId The Dekka Sentry finding that named the source
+	FindingId *openapi_types.UUID `json:"finding_id,omitempty"`
+
+	// Source An address such as 41.66.1.9, or a range such as 41.66.1.0/24
+	Source string `json:"source"`
+}
+
+// BlockSourceInDuration How long the block holds. permanent lasts until someone unblocks it
+type BlockSourceInDuration string
+
+// BlockedSourceOut defines model for BlockedSourceOut.
+type BlockedSourceOut struct {
+	// BlockedBy The name or email of the person who blocked it
+	BlockedBy       *string             `json:"blocked_by"`
+	BlockedByUserId *openapi_types.UUID `json:"blocked_by_user_id"`
+	CreatedAt       time.Time           `json:"created_at"`
+
+	// ExpiresAt When the block ends. Null holds until someone unblocks it
+	ExpiresAt *time.Time          `json:"expires_at"`
+	FindingId *openapi_types.UUID `json:"finding_id"`
+	Id        openapi_types.UUID  `json:"id"`
+	Source    string              `json:"source"`
+}
+
 // BlueprintConnectionOut defines model for BlueprintConnectionOut.
 type BlueprintConnectionOut struct {
 	From string `json:"from"`
@@ -2831,6 +4339,104 @@ type BranchOut struct {
 	Name      string `json:"name"`
 	Protected bool   `json:"protected"`
 }
+
+// BucketImportOut defines model for BucketImportOut.
+type BucketImportOut struct {
+	BytesCopied   *int                 `json:"bytes_copied"`
+	BytesTotal    *int                 `json:"bytes_total"`
+	CreatedAt     time.Time            `json:"created_at"`
+	FinishedAt    *time.Time           `json:"finished_at"`
+	Id            openapi_types.UUID   `json:"id"`
+	Message       *string              `json:"message"`
+	ObjectsCopied *int                 `json:"objects_copied"`
+	ObjectsTotal  *int                 `json:"objects_total"`
+	Phase         BucketImportOutPhase `json:"phase"`
+
+	// Ready Whether a copy has finished, so the import can sync again or switch over
+	Ready bool `json:"ready"`
+
+	// Source The source bucket and its endpoint's host
+	Source   string     `json:"source"`
+	SyncedAt *time.Time `json:"synced_at"`
+}
+
+// BucketImportOutPhase defines model for BucketImportOut.Phase.
+type BucketImportOutPhase string
+
+// BucketImportStart defines model for BucketImportStart.
+type BucketImportStart struct {
+	AccessKeyId string `json:"access_key_id"`
+
+	// Bucket The source bucket's name
+	Bucket string `json:"bucket"`
+
+	// Confirm This bucket's name, because the import writes into it
+	Confirm string `json:"confirm"`
+
+	// Endpoint The source's S3 endpoint, such as https://s3.eu-west-1.amazonaws.com or https://<account>.r2.cloudflarestorage.com
+	Endpoint string `json:"endpoint"`
+
+	// Region Such as eu-west-1, or auto for R2
+	Region *string `json:"region,omitempty"`
+
+	// SecretAccessKey A key that may list and read the source bucket. Dekka holds it only until the import ends and never shows it again.
+	SecretAccessKey string `json:"secret_access_key"`
+}
+
+// BucketKeyCreatedOut A new key. `secret_access_key` is shown here once and cannot be read again.
+type BucketKeyCreatedOut struct {
+	Access      BucketKeyCreatedOutAccess `json:"access"`
+	AccessKeyId string                    `json:"access_key_id"`
+	Bucket      string                    `json:"bucket"`
+	CreatedAt   time.Time                 `json:"created_at"`
+
+	// CreatedBy The name of the person who made the key, while their account exists.
+	CreatedBy       *string            `json:"created_by"`
+	Endpoint        string             `json:"endpoint"`
+	Id              openapi_types.UUID `json:"id"`
+	Name            string             `json:"name"`
+	Region          string             `json:"region"`
+	SecretAccessKey string             `json:"secret_access_key"`
+}
+
+// BucketKeyCreatedOutAccess defines model for BucketKeyCreatedOut.Access.
+type BucketKeyCreatedOutAccess string
+
+// BucketKeyIn defines model for BucketKeyIn.
+type BucketKeyIn struct {
+	Access *BucketKeyInAccess `json:"access,omitempty"`
+	Name   string             `json:"name"`
+}
+
+// BucketKeyInAccess defines model for BucketKeyIn.Access.
+type BucketKeyInAccess string
+
+// BucketKeyOut defines model for BucketKeyOut.
+type BucketKeyOut struct {
+	Access      BucketKeyOutAccess `json:"access"`
+	AccessKeyId string             `json:"access_key_id"`
+	CreatedAt   time.Time          `json:"created_at"`
+
+	// CreatedBy The name of the person who made the key, while their account exists.
+	CreatedBy *string            `json:"created_by"`
+	Id        openapi_types.UUID `json:"id"`
+	Name      string             `json:"name"`
+}
+
+// BucketKeyOutAccess defines model for BucketKeyOut.Access.
+type BucketKeyOutAccess string
+
+// CancelPlanRequest defines model for CancelPlanRequest.
+type CancelPlanRequest struct {
+	// Detail More in the customer's own words. Needed when the reason is other.
+	Detail *string `json:"detail,omitempty"`
+
+	// Reason Why the plan is being cancelled: too_expensive, missing_feature, hard_to_use, unreliable, moving (to another provider), finished (the project has ended) or other
+	Reason CancelReason `json:"reason"`
+}
+
+// CancelReason Why a customer cancelled a plan, from the list the dashboard offers.
+type CancelReason string
 
 // CanvasIn defines model for CanvasIn.
 type CanvasIn struct {
@@ -3025,20 +4631,37 @@ type ChatMessageInRole string
 
 // CheckoutOut defines model for CheckoutOut.
 type CheckoutOut struct {
+	// AmountMinor What the card or mobile money pays, in pesewas
 	AmountMinor int `json:"amount_minor"`
 
-	// AuthorizationUrl Send the browser here. With the fake provider it returns at once.
-	AuthorizationUrl string     `json:"authorization_url"`
+	// AuthorizationUrl Send the browser here. With the fake provider it returns at once. Null when the organisation's credit paid all of it, so there is nothing to pay on Paystack and the checkout has already succeeded
+	AuthorizationUrl *string    `json:"authorization_url"`
 	CompletedAt      *time.Time `json:"completed_at"`
 	CreatedAt        time.Time  `json:"created_at"`
-	Currency         string     `json:"currency"`
-	FailureReason    *string    `json:"failure_reason"`
-	Plan             PlanOut    `json:"plan"`
-	Provider         string     `json:"provider"`
-	Reference        string     `json:"reference"`
+
+	// CreditMinor What the organisation's credit pays on top, in pesewas, taken once the payment succeeds
+	CreditMinor   int     `json:"credit_minor"`
+	Currency      string  `json:"currency"`
+	FailureReason *string `json:"failure_reason"`
+
+	// PaidWithCredit True when the credit paid all of it and nothing went to Paystack
+	PaidWithCredit bool `json:"paid_with_credit"`
+
+	// Plan The plan paid for, or for an invoice the plan the organization is on
+	Plan PlanOut `json:"plan"`
+
+	// Provider The payment provider, or credit when the organisation's credit paid all of it
+	Provider string `json:"provider"`
+
+	// Purpose What the checkout pays for: plan (a plan that starts now), renewal (the next month of the current plan) or invoice (an open invoice)
+	Purpose   string `json:"purpose"`
+	Reference string `json:"reference"`
 
 	// Status pending, succeeded, failed or abandoned
 	Status string `json:"status"`
+
+	// UnusedMinor For an upgrade, what the paid time left on the plan it replaces is worth, in pesewas, which comes off the new plan's price
+	UnusedMinor *int `json:"unused_minor,omitempty"`
 }
 
 // CliLoginKey defines model for CliLoginKey.
@@ -3057,9 +4680,12 @@ type CliLoginOrganization struct {
 
 // CliLoginOut An attempt as the person approving sees it.
 type CliLoginOut struct {
-	DeviceName  string           `json:"device_name"`
-	ExpiresAt   time.Time        `json:"expires_at"`
-	RequestedAt time.Time        `json:"requested_at"`
+	DeviceName  string    `json:"device_name"`
+	ExpiresAt   time.Time `json:"expires_at"`
+	RequestedAt time.Time `json:"requested_at"`
+
+	// SameNetwork Whether the terminal asked from the address approving it
+	SameNetwork bool             `json:"same_network"`
 	State       CliLoginOutState `json:"state"`
 	UserCode    string           `json:"user_code"`
 }
@@ -3196,11 +4822,27 @@ type ConfigServicesOut struct {
 	Services   []DeclaredServiceOut `json:"services"`
 }
 
+// ConnectionIn defines model for ConnectionIn.
+type ConnectionIn struct {
+	// Address One address it reached there.
+	Address *string `json:"address,omitempty"`
+	Count   *int    `json:"count,omitempty"`
+
+	// Exe The program that reached out, when it could be told.
+	Exe *string `json:"exe,omitempty"`
+
+	// Port The port it reached on the other machine.
+	Port   int     `json:"port"`
+	System *bool   `json:"system,omitempty"`
+	User   *string `json:"user,omitempty"`
+}
+
 // ConnectionOut defines model for ConnectionOut.
 type ConnectionOut struct {
 	ActiveOperation *ActiveOperation   `json:"active_operation"`
 	Bindings        []Binding          `json:"bindings"`
 	CreatedAt       time.Time          `json:"created_at"`
+	EnvPrefix       *string            `json:"env_prefix,omitempty"`
 	EnvironmentId   openapi_types.UUID `json:"environment_id"`
 	Error           *string            `json:"error"`
 	Id              openapi_types.UUID `json:"id"`
@@ -3246,6 +4888,28 @@ type ContactIn struct {
 	Website *string `json:"website,omitempty"`
 }
 
+// CorsIn defines model for CorsIn.
+type CorsIn struct {
+	Rules []CorsRule `json:"rules"`
+}
+
+// CorsOut defines model for CorsOut.
+type CorsOut struct {
+	Rules []CorsRule `json:"rules"`
+}
+
+// CorsRule defines model for CorsRule.
+type CorsRule struct {
+	AllowedHeaders *[]string                `json:"allowed_headers,omitempty"`
+	AllowedMethods []CorsRuleAllowedMethods `json:"allowed_methods"`
+	AllowedOrigins []string                 `json:"allowed_origins"`
+	ExposeHeaders  *[]string                `json:"expose_headers,omitempty"`
+	MaxAgeSeconds  *int                     `json:"max_age_seconds,omitempty"`
+}
+
+// CorsRuleAllowedMethods defines model for CorsRule.AllowedMethods.
+type CorsRuleAllowedMethods string
+
 // CreateApiKeyRequest defines model for CreateApiKeyRequest.
 type CreateApiKeyRequest struct {
 	ExpiresInDays *int   `json:"expires_in_days,omitempty"`
@@ -3261,8 +4925,9 @@ type CreateApiKeyRequestScopes string
 
 // CreateConnectionRequest defines model for CreateConnectionRequest.
 type CreateConnectionRequest struct {
-	SourceId openapi_types.UUID `json:"source_id"`
-	TargetId openapi_types.UUID `json:"target_id"`
+	EnvPrefix *string            `json:"env_prefix,omitempty"`
+	SourceId  openapi_types.UUID `json:"source_id"`
+	TargetId  openapi_types.UUID `json:"target_id"`
 }
 
 // CreateDeploymentRequest defines model for CreateDeploymentRequest.
@@ -3359,6 +5024,9 @@ type CreateResourceRequest_Spec struct {
 
 // CreateServerRequest defines model for CreateServerRequest.
 type CreateServerRequest struct {
+	// Domains Domains the server answers on, at most ten, each reaching one of its public_ports. Point each domain's DNS at Dekka with the record the server's page shows, and HTTPS is set up for it.
+	Domains *[]ServerDomain `json:"domains,omitempty"`
+
 	// EnvironmentId Defaults to the project's default environment
 	EnvironmentId *openapi_types.UUID `json:"environment_id,omitempty"`
 
@@ -3369,15 +5037,24 @@ type CreateServerRequest struct {
 	// Name Lowercase letters, digits and dashes
 	Name string `json:"name"`
 
+	// PublicPorts TCP ports on the server, besides SSH, that the internet reaches, such as 80 and 443. Each is reached on the server's public address at a public port of its own, and its firewall lets anyone reach it.
+	PublicPorts *[]int `json:"public_ports,omitempty"`
+
 	// RegionId Defaults to the project's region
 	RegionId *string `json:"region_id,omitempty"`
 
 	// RuntimeProfile The runtime profile the server runs under, fixed after creation. Left out, it is the size's own profile. GET /v1/catalog/servers lists the profiles on offer, and the size and image must belong to it.
 	RuntimeProfile *CreateServerRequestRuntimeProfile `json:"runtime_profile,omitempty"`
 
+	// SentryAgent Whether the Dekka Sentry agent is installed when the server first starts, and again when it is rebuilt. The project has to have Dekka Sentry on.
+	SentryAgent *bool `json:"sentry_agent,omitempty"`
+
 	// Shell Whether the server opens as a terminal from its page, signed in as root. Only a kvm-linux-v1 server has one, and it can be switched on and off afterwards.
 	Shell  *bool  `json:"shell,omitempty"`
 	SizeId string `json:"size_id"`
+
+	// SkipPayment Dekka's team only: make the server at once without paying for its first month, billed by the hour as before. Anyone else gets 403 staff_only.
+	SkipPayment *bool `json:"skip_payment,omitempty"`
 
 	// SshKeyIds Installed for root
 	SshKeyIds []openapi_types.UUID `json:"ssh_key_ids"`
@@ -3403,6 +5080,33 @@ type CreateSshKeyRequest struct {
 	PublicKey string `json:"public_key"`
 }
 
+// CreateVeilKeyRequest defines model for CreateVeilKeyRequest.
+type CreateVeilKeyRequest struct {
+	Name string `json:"name"`
+}
+
+// CreateVeilRequest defines model for CreateVeilRequest.
+type CreateVeilRequest struct {
+	Enforcement *CreateVeilRequestEnforcement `json:"enforcement,omitempty"`
+	JournalDays *CreateVeilRequestJournalDays `json:"journal_days,omitempty"`
+
+	// Name Lowercase letters, digits and dashes
+	Name string                `json:"name"`
+	Size CreateVeilRequestSize `json:"size"`
+
+	// Upstream The https:// address the proxy forwards to. Empty turns the proxy off
+	Upstream *string `json:"upstream,omitempty"`
+}
+
+// CreateVeilRequestEnforcement defines model for CreateVeilRequest.Enforcement.
+type CreateVeilRequestEnforcement string
+
+// CreateVeilRequestJournalDays defines model for CreateVeilRequest.JournalDays.
+type CreateVeilRequestJournalDays int
+
+// CreateVeilRequestSize defines model for CreateVeilRequest.Size.
+type CreateVeilRequestSize string
+
 // CreateVolumeRequest defines model for CreateVolumeRequest.
 type CreateVolumeRequest struct {
 	MountPath *string `json:"mount_path,omitempty"`
@@ -3420,6 +5124,55 @@ type CreateWebhookRequest struct {
 
 	// Url Where events are posted. Production accepts https URLs only.
 	Url string `json:"url"`
+}
+
+// CreatedVeilOut defines model for CreatedVeilOut.
+type CreatedVeilOut struct {
+	Enforcement CreatedVeilOutEnforcement `json:"enforcement"`
+	JournalDays int                       `json:"journal_days"`
+
+	// Key The first key, in full. It is shown this once
+	Key         string                  `json:"key"`
+	Keys        []VeilKeyOut            `json:"keys"`
+	PolicyRules *map[string]interface{} `json:"policy_rules"`
+	PolicyYaml  string                  `json:"policy_yaml"`
+	Price       VeilPriceOut            `json:"price"`
+	PrivateUrl  *string                 `json:"private_url"`
+	PublicUrl   *string                 `json:"public_url"`
+	ResourceId  openapi_types.UUID      `json:"resource_id"`
+	Size        CreatedVeilOutSize      `json:"size"`
+	Status      string                  `json:"status"`
+	Upstream    *string                 `json:"upstream"`
+}
+
+// CreatedVeilOutEnforcement defines model for CreatedVeilOut.Enforcement.
+type CreatedVeilOutEnforcement string
+
+// CreatedVeilOutSize defines model for CreatedVeilOut.Size.
+type CreatedVeilOutSize string
+
+// CreditEntryOut defines model for CreditEntryOut.
+type CreditEntryOut struct {
+	// AmountMinor Positive when credit was added, negative when it was spent or taken back
+	AmountMinor   int                `json:"amount_minor"`
+	CreatedAt     time.Time          `json:"created_at"`
+	Currency      string             `json:"currency"`
+	Id            openapi_types.UUID `json:"id"`
+	InvoiceNumber *string            `json:"invoice_number"`
+
+	// Kind top_up, granted, spent or corrected
+	Kind string  `json:"kind"`
+	Note *string `json:"note"`
+}
+
+// CreditOut defines model for CreditOut.
+type CreditOut struct {
+	AutoTopUp     AutoTopUpOut     `json:"auto_top_up"`
+	BalanceMinor  int              `json:"balance_minor"`
+	Currency      string           `json:"currency"`
+	Entries       []CreditEntryOut `json:"entries"`
+	TopUpMaxMinor int              `json:"top_up_max_minor"`
+	TopUpMinMinor int              `json:"top_up_min_minor"`
 }
 
 // CsrfResponse defines model for CsrfResponse.
@@ -3492,6 +5245,12 @@ type DeclaredServiceOut struct {
 	Kind      string  `json:"kind"`
 	Name      string  `json:"name"`
 	Tier      *string `json:"tier,omitempty"`
+}
+
+// DeleteOrgRequest defines model for DeleteOrgRequest.
+type DeleteOrgRequest struct {
+	// Confirm The organization's name, typed to confirm.
+	Confirm string `json:"confirm"`
 }
 
 // DeliveryOut defines model for DeliveryOut.
@@ -3624,6 +5383,8 @@ type Detection struct {
 	Found            *[]string `json:"found,omitempty"`
 	Framework        *string   `json:"framework,omitempty"`
 	HealthCheckPath  *string   `json:"health_check_path,omitempty"`
+	ImportFile       *string   `json:"import_file,omitempty"`
+	ImportPlatform   *string   `json:"import_platform,omitempty"`
 	Port             *int      `json:"port,omitempty"`
 	StartCommand     *string   `json:"start_command,omitempty"`
 	StaticPublishDir *string   `json:"static_publish_dir,omitempty"`
@@ -3642,13 +5403,19 @@ type DnsRecordOutType string
 
 // DomainOut defines model for DomainOut.
 type DomainOut struct {
-	// CertificateStatus Certificates are issued by the engine or its edge. issuing starts once the domain is active. In development a periodic job marks it active; in production it stays issuing until the engine reports that it serves the domain.
+	// A Points traffic at the service in place of the CNAME, for a bare domain such as example.com where a CNAME can't go. Null when the region has no fixed address
+	A *DnsRecordOut `json:"a"`
+
+	// CertificateError While the certificate is issuing, what it is waiting for, in one line to show next to it
+	CertificateError *string `json:"certificate_error"`
+
+	// CertificateStatus issuing starts once the domain is active, and the certificate goes active only once Dekka has checked that the domain is served with a valid one. Active certificates are checked again hourly and go back to issuing if they stop validating.
 	CertificateStatus CertificateStatus `json:"certificate_status"`
 
 	// Cname Points traffic at the service
 	Cname DnsRecordOut `json:"cname"`
 
-	// CnameConfigured Whether the CNAME pointed at the target at the last check
+	// CnameConfigured Whether the CNAME or the A record pointed at the service at the last check
 	CnameConfigured *bool              `json:"cname_configured"`
 	CreatedAt       time.Time          `json:"created_at"`
 	Error           *string            `json:"error"`
@@ -3696,6 +5463,7 @@ type EmailSent struct {
 type EmailSignInRequest struct {
 	Email openapi_types.Email `json:"email"`
 	Name  *string             `json:"name,omitempty"`
+	Next  *string             `json:"next,omitempty"`
 }
 
 // EndpointOut defines model for EndpointOut.
@@ -3714,12 +5482,32 @@ type EngineInfo struct {
 	Kind string `json:"kind"`
 }
 
+// EnrolIn defines model for EnrolIn.
+type EnrolIn struct {
+	Code    string  `json:"code"`
+	Version *string `json:"version,omitempty"`
+}
+
+// EnrolOut defines model for EnrolOut.
+type EnrolOut struct {
+	IntervalSeconds int    `json:"interval_seconds"`
+	ReportUrl       string `json:"report_url"`
+
+	// Token What the agent reports with. It is shown once and only its hash is kept.
+	Token string `json:"token"`
+}
+
+// EntitiesOut defines model for EntitiesOut.
+type EntitiesOut struct {
+	Entities []map[string]interface{} `json:"entities"`
+}
+
 // Entitlements defines model for Entitlements.
 type Entitlements struct {
 	// ActiveServices Applications, workers and scheduled jobs that are not deleted or stopped. Scheduled jobs count because each one keeps a deployed image and runs on its schedule.
 	ActiveServices int `json:"active_services"`
 
-	// AiTokens AI Gateway tokens included per billing period
+	// AiTokens AI Gateway tokens included per billing period, in plan versions before 6 only
 	AiTokens     *int `json:"ai_tokens,omitempty"`
 	BuildMinutes int  `json:"build_minutes"`
 
@@ -3750,6 +5538,9 @@ type Entitlements struct {
 	// ReplicasPerService runtime.replicas for one service
 	ReplicasPerService *int `json:"replicas_per_service,omitempty"`
 
+	// Sentry Whether a project can turn Dekka Sentry on. A plan version that says nothing includes it when the plan is paid for, so subscriptions that began before Sentry have it too.
+	Sentry *bool `json:"sentry,omitempty"`
+
 	// Servers Virtual servers that are not deleted
 	Servers    *int `json:"servers,omitempty"`
 	StorageMib int  `json:"storage_mib"`
@@ -3768,6 +5559,12 @@ type Entitlements struct {
 
 	// VolumeGbMax The most volume size (sum of size_gb) an organization can allocate when the plan has overage. Null means volume_gb is the maximum.
 	VolumeGbMax *int `json:"volume_gb_max,omitempty"`
+}
+
+// EntityCount defines model for EntityCount.
+type EntityCount struct {
+	Count      int    `json:"count"`
+	EntityType string `json:"entity_type"`
 }
 
 // EnvVarIn defines model for EnvVarIn.
@@ -3827,6 +5624,27 @@ type EnvironmentOutKind string
 
 // EnvironmentOutStatus defines model for EnvironmentOut.Status.
 type EnvironmentOutStatus string
+
+// EnvironmentSeal defines model for EnvironmentSeal.
+type EnvironmentSeal struct {
+	// Empty True when nothing is deployed in the environment, so there is nothing to close.
+	Empty bool    `json:"empty"`
+	Error *string `json:"error,omitempty"`
+
+	// Hostnames The public addresses that show the maintenance page.
+	Hostnames []string `json:"hostnames"`
+	Name      string   `json:"name"`
+
+	// Restarted The services, databases and caches restarted as lockdown mode began.
+	Restarted []string `json:"restarted"`
+
+	// Sealed False while the engine has not confirmed the environment is closed.
+	Sealed bool `json:"sealed"`
+
+	// ServersClosed True when the environment has virtual servers and their firewall is closed.
+	ServersClosed bool   `json:"servers_closed"`
+	Slug          string `json:"slug"`
+}
 
 // ErrorBody defines model for ErrorBody.
 type ErrorBody struct {
@@ -3913,6 +5731,31 @@ type Features struct {
 	Vps         *bool `json:"vps,omitempty"`
 }
 
+// FeaturesOut defines model for FeaturesOut.
+type FeaturesOut struct {
+	ManagedVeil bool `json:"managed_veil"`
+}
+
+// FindingsOut defines model for FindingsOut.
+type FindingsOut struct {
+	Findings   []AppDomainsManagedVeilSchemasFindingOut `json:"findings"`
+	NextBefore *time.Time                               `json:"next_before,omitempty"`
+}
+
+// FinishOnboardingRequest defines model for FinishOnboardingRequest.
+type FinishOnboardingRequest struct {
+	FirstDeploy       *FinishOnboardingRequestFirstDeploy `json:"first_deploy,omitempty"`
+	FirstDeployDetail *string                             `json:"first_deploy_detail,omitempty"`
+	HeardFrom         *FinishOnboardingRequestHeardFrom   `json:"heard_from,omitempty"`
+	HeardFromDetail   *string                             `json:"heard_from_detail,omitempty"`
+}
+
+// FinishOnboardingRequestFirstDeploy defines model for FinishOnboardingRequest.FirstDeploy.
+type FinishOnboardingRequestFirstDeploy string
+
+// FinishOnboardingRequestHeardFrom defines model for FinishOnboardingRequest.HeardFrom.
+type FinishOnboardingRequestHeardFrom string
+
 // FirewallOut defines model for FirewallOut.
 type FirewallOut struct {
 	// HasNetwork False until the environment has its first KVM server, which is when it gets a private network
@@ -3950,6 +5793,48 @@ type FirewallRuleAction string
 // FirewallRuleProtocol defines model for FirewallRule.Protocol.
 type FirewallRuleProtocol string
 
+// FlowCount defines model for FlowCount.
+type FlowCount struct {
+	Action     string `json:"action"`
+	Count      int    `json:"count"`
+	EntityType string `json:"entity_type"`
+}
+
+// ForecastOut What the bill at the end of the current period is likely to come to, at catalogue prices.
+type ForecastOut struct {
+	// ChargeMinor What the card or mobile money would pay after credit
+	ChargeMinor int `json:"charge_minor"`
+
+	// CreditMinor The part of the total the organisation's credit would pay
+	CreditMinor int    `json:"credit_minor"`
+	Currency    string `json:"currency"`
+
+	// ExpectedMinor Usage expected from now to the period's end: what is billed by the hour from what is allocated now, and other use at the period's rate so far
+	ExpectedMinor int `json:"expected_minor"`
+
+	// LastPeriodMinor What was billed when the current period began, or null when nothing was
+	LastPeriodMinor *int `json:"last_period_minor"`
+
+	// PeriodEnd When the period ends and the bill is charged
+	PeriodEnd   time.Time `json:"period_end"`
+	PeriodStart time.Time `json:"period_start"`
+
+	// PlanMinor The plan's next month, or 0 when it ends with this period
+	PlanMinor int `json:"plan_minor"`
+
+	// TotalMinor plan_minor + usage_so_far_minor + expected_minor
+	TotalMinor int `json:"total_minor"`
+
+	// UsageSoFarMinor Usage this period beyond what the plan includes, so far
+	UsageSoFarMinor int `json:"usage_so_far_minor"`
+
+	// Warning credit: the credit balance won't cover the forecast. last_period: the forecast is well above last_period_minor.
+	Warning *ForecastOutWarning `json:"warning"`
+}
+
+// ForecastOutWarning defines model for ForecastOut.Warning.
+type ForecastOutWarning string
+
 // GitHubSource defines model for GitHubSource.
 type GitHubSource struct {
 	Branch         string                `json:"branch"`
@@ -3962,6 +5847,34 @@ type GitHubSource struct {
 
 // GitHubSourceProvider defines model for GitHubSource.Provider.
 type GitHubSourceProvider string
+
+// GitSource Any Git repository Dekka can clone over HTTPS, such as one on GitLab,
+// Bitbucket or a server of the customer's own. A private repository's access
+// token is kept apart from the spec, sealed, and added only when a build
+// starts; a push reaches the service's deploy webhook.
+type GitSource struct {
+	Branch   string            `json:"branch"`
+	Provider GitSourceProvider `json:"provider"`
+	RootDir  *string           `json:"root_dir,omitempty"`
+
+	// Url The repository's HTTPS clone address, such as https://gitlab.com/acme/web.git
+	Url string `json:"url"`
+}
+
+// GitSourceProvider defines model for GitSource.Provider.
+type GitSourceProvider string
+
+// GitSourceOut defines model for GitSourceOut.
+type GitSourceOut struct {
+	// TokenLast4 The last four characters of the access token, when there is one.
+	TokenLast4 *string `json:"token_last4"`
+
+	// Username The username the access token signs in with, when one was given.
+	Username *string `json:"username"`
+
+	// WebhookUrl Where the Git host sends pushes, with the webhook secret.
+	WebhookUrl string `json:"webhook_url"`
+}
 
 // GpuOfferingOut defines model for GpuOfferingOut.
 type GpuOfferingOut struct {
@@ -4007,6 +5920,27 @@ type GpuRuntimeSpec struct {
 	Port                 *int                `json:"port,omitempty"`
 	RegistryCredentialId *openapi_types.UUID `json:"registry_credential_id,omitempty"`
 	StartCommand         *string             `json:"start_command,omitempty"`
+}
+
+// HeatCell defines model for HeatCell.
+type HeatCell struct {
+	Findings int `json:"findings"`
+
+	// Hour Hour of the day, UTC
+	Hour int `json:"hour"`
+
+	// Weekday 0 is Monday
+	Weekday int `json:"weekday"`
+}
+
+// HourCount defines model for HourCount.
+type HourCount struct {
+	// Hour The hour in Ghana time, which is UTC
+	Hour      int `json:"hour"`
+	Pageviews int `json:"pageviews"`
+
+	// Weekday 0 is Monday
+	Weekday int `json:"weekday"`
 }
 
 // HttpLogLineOut defines model for HttpLogLineOut.
@@ -4074,6 +6008,153 @@ type ImageSource struct {
 // ImageSourceProvider defines model for ImageSource.Provider.
 type ImageSourceProvider string
 
+// ImportIn defines model for ImportIn.
+type ImportIn struct {
+	// Content The platform's config file, such as render.yaml. For heroku, app.json or a Procfile.
+	Content string `json:"content"`
+
+	// Platform render, railway, fly, heroku, digitalocean, vercel, netlify or aws
+	Platform ImportInPlatform `json:"platform"`
+
+	// Procfile heroku: the Procfile, when content is app.json
+	Procfile *string `json:"procfile,omitempty"`
+
+	// Repository The GitHub repository the services build from
+	Repository *ComposeRepository `json:"repository,omitempty"`
+}
+
+// ImportInPlatform render, railway, fly, heroku, digitalocean, vercel, netlify or aws
+type ImportInPlatform string
+
+// ImportOut defines model for ImportOut.
+type ImportOut struct {
+	CreatedAt  time.Time          `json:"created_at"`
+	FinishedAt *time.Time         `json:"finished_at"`
+	Id         openapi_types.UUID `json:"id"`
+
+	// LagBytes How far Dekka's copy is behind, while streaming
+	LagBytes *int             `json:"lag_bytes,omitempty"`
+	Message  *string          `json:"message"`
+	Method   *ImportOutMethod `json:"method"`
+	Phase    ImportOutPhase   `json:"phase"`
+
+	// ReadyToSwitch Whether the copy has caught up enough to switch over
+	ReadyToSwitch bool `json:"ready_to_switch"`
+
+	// Source Where the data comes from, without the password
+	Source        string  `json:"source"`
+	SourceVersion *string `json:"source_version,omitempty"`
+	TablesCopied  *int    `json:"tables_copied,omitempty"`
+	TablesTotal   *int    `json:"tables_total,omitempty"`
+}
+
+// ImportOutMethod defines model for ImportOut.Method.
+type ImportOutMethod string
+
+// ImportOutPhase defines model for ImportOut.Phase.
+type ImportOutPhase string
+
+// ImportPlanRequest defines model for ImportPlanRequest.
+type ImportPlanRequest struct {
+	// Inputs Values for the translation's inputs, by key
+	Inputs *map[string]string `json:"inputs,omitempty"`
+
+	// Path The file's path. Left out, the platform's usual names are tried at the repository root.
+	Path     *string                   `json:"path,omitempty"`
+	Platform ImportPlanRequestPlatform `json:"platform"`
+
+	// Repository A GitHub repository the organization's GitHub App can see
+	Repository ComposeRepository `json:"repository"`
+}
+
+// ImportPlanRequestPlatform defines model for ImportPlanRequest.Platform.
+type ImportPlanRequestPlatform string
+
+// ImportReadRequest defines model for ImportReadRequest.
+type ImportReadRequest struct {
+	// Path The file's path. Left out, the platform's usual names are tried at the repository root.
+	Path     *string                   `json:"path,omitempty"`
+	Platform ImportReadRequestPlatform `json:"platform"`
+
+	// Repository A GitHub repository the organization's GitHub App can see
+	Repository ComposeRepository `json:"repository"`
+}
+
+// ImportReadRequestPlatform defines model for ImportReadRequest.Platform.
+type ImportReadRequestPlatform string
+
+// ImportStart defines model for ImportStart.
+type ImportStart struct {
+	// Confirm The database's name, because the import writes into it
+	Confirm string `json:"confirm"`
+
+	// Publication A publication you made on the old database. Left out, Dekka makes one for all tables.
+	Publication *string `json:"publication,omitempty"`
+
+	// SourceUrl The old database's connection string, such as postgres://user:password@host:5432/db. Dekka holds it only until the import ends and never shows it again.
+	SourceUrl string `json:"source_url"`
+}
+
+// ImportTranslation defines model for ImportTranslation.
+type ImportTranslation struct {
+	// Blueprint The translated dekka.yaml
+	Blueprint string `json:"blueprint"`
+
+	// Inputs Values to supply when planning, from Compose interpolation
+	Inputs []TemplateInputOut `json:"inputs"`
+
+	// NeedsRepository Some services build from source, so planning needs a repository
+	NeedsRepository bool `json:"needs_repository"`
+
+	// Path The file that was read from the repository
+	Path     *string                   `json:"path,omitempty"`
+	Platform ImportTranslationPlatform `json:"platform"`
+
+	// Report What carried over, what changed shape and what was left out
+	Report    []ComposeNote        `json:"report"`
+	Resources []ComposeResourceOut `json:"resources"`
+}
+
+// ImportTranslationPlatform defines model for ImportTranslation.Platform.
+type ImportTranslationPlatform string
+
+// IncidentReportBrief defines model for IncidentReportBrief.
+type IncidentReportBrief struct {
+	// Complete True when the lockdown had been lifted, so the report covers all of it.
+	Complete    bool               `json:"complete"`
+	CreatedAt   time.Time          `json:"created_at"`
+	Id          openapi_types.UUID `json:"id"`
+	RequestedBy *string            `json:"requested_by"`
+}
+
+// IncidentReportOut defines model for IncidentReportOut.
+type IncidentReportOut struct {
+	// Complete True when the lockdown had been lifted, so the report covers all of it.
+	Complete   bool               `json:"complete"`
+	CreatedAt  time.Time          `json:"created_at"`
+	Id         openapi_types.UUID `json:"id"`
+	LockdownId openapi_types.UUID `json:"lockdown_id"`
+
+	// Markdown The whole report as Markdown, to download.
+	Markdown    string             `json:"markdown"`
+	ProjectId   openapi_types.UUID `json:"project_id"`
+	ProjectName string             `json:"project_name"`
+	RequestedBy *string            `json:"requested_by"`
+	Sections    []ReportSection    `json:"sections"`
+
+	// Summary What happened, in a few sentences. Empty for now.
+	Summary *string `json:"summary"`
+
+	// Text The whole report as plain text, to download.
+	Text string `json:"text"`
+
+	// WindowEnd Until here, when the lockdown was lifted or the report was asked for.
+	WindowEnd time.Time `json:"window_end"`
+
+	// WindowStart The report covers from here, a little before the lockdown began.
+	WindowStart time.Time `json:"window_start"`
+}
+
 // InferenceEndpointIn defines model for InferenceEndpointIn.
 type InferenceEndpointIn struct {
 	// GpuClass A gpu_class from GET /v1/catalog/gpu-instances
@@ -4124,6 +6205,28 @@ type InferenceEndpointPatch struct {
 	MaxReplicas *int    `json:"max_replicas,omitempty"`
 	MinReplicas *int    `json:"min_replicas,omitempty"`
 	ModelId     *string `json:"model_id,omitempty"`
+}
+
+// InsightPoint defines model for InsightPoint.
+type InsightPoint struct {
+	Blocked int `json:"blocked"`
+
+	// ByAction Details by what Veil did, lowercased
+	ByAction *map[string]int `json:"by_action,omitempty"`
+	Findings int             `json:"findings"`
+	Requests int             `json:"requests"`
+	T        time.Time       `json:"t"`
+}
+
+// InsightTotals defines model for InsightTotals.
+type InsightTotals struct {
+	AvgMs    *float32 `json:"avg_ms"`
+	Blocked  int      `json:"blocked"`
+	Failed   int      `json:"failed"`
+	Findings int      `json:"findings"`
+	P50Ms    *float32 `json:"p50_ms,omitempty"`
+	Requests int      `json:"requests"`
+	Scans    int      `json:"scans"`
 }
 
 // InstallUrlOut defines model for InstallUrlOut.
@@ -4185,12 +6288,17 @@ type InvoiceLineOut struct {
 
 // InvoiceOut defines model for InvoiceOut.
 type InvoiceOut struct {
-	Currency string `json:"currency"`
+	// CreditMinor What the organisation's credit paid of the total
+	CreditMinor *int   `json:"credit_minor,omitempty"`
+	Currency    string `json:"currency"`
 
 	// DownloadUrl A plain-text rendering for now; a PDF will replace it
-	DownloadUrl   *string    `json:"download_url"`
-	DueAt         *time.Time `json:"due_at"`
-	FailureReason *string    `json:"failure_reason"`
+	DownloadUrl *string    `json:"download_url"`
+	DueAt       *time.Time `json:"due_at"`
+
+	// DueMinor What is left to pay after credit
+	DueMinor      *int    `json:"due_minor,omitempty"`
+	FailureReason *string `json:"failure_reason"`
 
 	// Id Null for the upcoming invoice, which is not stored yet
 	Id          *openapi_types.UUID `json:"id"`
@@ -4273,6 +6381,71 @@ type LastDeployment struct {
 	Status     string             `json:"status"`
 }
 
+// LinkIn defines model for LinkIn.
+type LinkIn struct {
+	// ContentType For PUT, the Content-Type to upload.
+	ContentType *string `json:"content_type,omitempty"`
+
+	// DownloadName For GET, a file name the browser saves the object under.
+	DownloadName   *string       `json:"download_name,omitempty"`
+	ExpiresSeconds *int          `json:"expires_seconds,omitempty"`
+	Key            string        `json:"key"`
+	Method         *LinkInMethod `json:"method,omitempty"`
+}
+
+// LinkInMethod defines model for LinkIn.Method.
+type LinkInMethod string
+
+// LinkOut defines model for LinkOut.
+type LinkOut struct {
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// Headers Headers the request must send for the link to be accepted.
+	Headers map[string]string `json:"headers"`
+	Method  LinkOutMethod     `json:"method"`
+	Url     string            `json:"url"`
+}
+
+// LinkOutMethod defines model for LinkOut.Method.
+type LinkOutMethod string
+
+// LockdownOut defines model for LockdownOut.
+type LockdownOut struct {
+	BlockOutbound bool              `json:"block_outbound"`
+	Environments  []EnvironmentSeal `json:"environments"`
+
+	// HeldByDekka True when Dekka's team turned this lockdown on. Only they can lift or change it.
+	HeldByDekka *bool              `json:"held_by_dekka,omitempty"`
+	Id          openapi_types.UUID `json:"id"`
+
+	// KeysKept The buckets and queues whose keys could not be replaced then, by name. Rotate these by hand.
+	KeysKept []string `json:"keys_kept"`
+
+	// KeysReplaced The buckets and queues that were given new keys as lockdown mode began, by name. Their old keys stopped working then, and lifting does not bring them back.
+	KeysReplaced []string           `json:"keys_replaced"`
+	ProjectId    openapi_types.UUID `json:"project_id"`
+	ProjectName  string             `json:"project_name"`
+	Scope        LockdownOutScope   `json:"scope"`
+
+	// ServersRebooted The virtual servers rebooted as lockdown mode began, by name.
+	ServersRebooted []string `json:"servers_rebooted"`
+
+	// SshAllow The addresses that may still open SSH to the project's virtual servers.
+	SshAllow  []string  `json:"ssh_allow"`
+	StartedAt time.Time `json:"started_at"`
+	StartedBy *string   `json:"started_by"`
+}
+
+// LockdownOutScope defines model for LockdownOut.Scope.
+type LockdownOutScope string
+
+// LockdownState defines model for LockdownState.
+type LockdownState struct {
+	InForce   bool               `json:"in_force"`
+	Lockdown  *LockdownOut       `json:"lockdown,omitempty"`
+	ProjectId openapi_types.UUID `json:"project_id"`
+}
+
 // LogLineOut defines model for LogLineOut.
 type LogLineOut struct {
 	Line   string    `json:"line"`
@@ -4296,10 +6469,10 @@ type LogSearchLine struct {
 	Seq           int                 `json:"seq"`
 	Source        LogSearchLineSource `json:"source"`
 
-	// SourceId The deployment or job run the line belongs to
+	// SourceId The deployment or job run the line belongs to, or for a service's runtime line the service
 	SourceId openapi_types.UUID `json:"source_id"`
 
-	// Stream build, deploy or runtime (job runs write runtime)
+	// Stream build, deploy or runtime (job runs and running services write runtime)
 	Stream string    `json:"stream"`
 	Ts     time.Time `json:"ts"`
 }
@@ -4321,12 +6494,53 @@ type MagicLinkResult struct {
 	User       UserOut `json:"user"`
 }
 
+// MaintenancePageIn defines model for MaintenancePageIn.
+type MaintenancePageIn struct {
+	Html    *string                `json:"html,omitempty"`
+	LogoUrl *string                `json:"logo_url,omitempty"`
+	Message *string                `json:"message,omitempty"`
+	Mode    *MaintenancePageInMode `json:"mode,omitempty"`
+	Title   *string                `json:"title,omitempty"`
+}
+
+// MaintenancePageInMode defines model for MaintenancePageIn.Mode.
+type MaintenancePageInMode string
+
+// MaintenancePageOut defines model for MaintenancePageOut.
+type MaintenancePageOut struct {
+	Html    *string                 `json:"html,omitempty"`
+	LogoUrl *string                 `json:"logo_url,omitempty"`
+	Message *string                 `json:"message,omitempty"`
+	Mode    *MaintenancePageOutMode `json:"mode,omitempty"`
+
+	// RenderedHtml The whole page as visitors are sent it.
+	RenderedHtml string     `json:"rendered_html"`
+	Title        *string    `json:"title,omitempty"`
+	UpdatedAt    *time.Time `json:"updated_at,omitempty"`
+}
+
+// MaintenancePageOutMode defines model for MaintenancePageOut.Mode.
+type MaintenancePageOutMode string
+
+// ManagedSpec A service Dekka runs and changes itself, such as a managed Veil. Only Dekka sets it.
+type ManagedSpec struct {
+	Product ManagedSpecProduct `json:"product"`
+	Size    ManagedSpecSize    `json:"size"`
+}
+
+// ManagedSpecProduct defines model for ManagedSpec.Product.
+type ManagedSpecProduct string
+
+// ManagedSpecSize defines model for ManagedSpec.Size.
+type ManagedSpecSize string
+
 // MeOrganization defines model for MeOrganization.
 type MeOrganization struct {
-	Id   openapi_types.UUID `json:"id"`
-	Name string             `json:"name"`
-	Role Role               `json:"role"`
-	Slug string             `json:"slug"`
+	DeleteAfter *time.Time         `json:"delete_after,omitempty"`
+	Id          openapi_types.UUID `json:"id"`
+	Name        string             `json:"name"`
+	Role        Role               `json:"role"`
+	Slug        string             `json:"slug"`
 }
 
 // MeResponse defines model for MeResponse.
@@ -4334,8 +6548,10 @@ type MeResponse struct {
 	Engine        EngineInfo                `json:"engine"`
 	Features      Features                  `json:"features"`
 	HasPasskey    bool                      `json:"has_passkey"`
+	Onboarding    OnboardingStatus          `json:"onboarding"`
 	Organizations []MeOrganization          `json:"organizations"`
 	SignInMethods []MeResponseSignInMethods `json:"sign_in_methods"`
+	Staff         *bool                     `json:"staff,omitempty"`
 	Terms         TermsStatus               `json:"terms"`
 	User          UserOut                   `json:"user"`
 }
@@ -4458,18 +6674,36 @@ type MyTicket struct {
 	Number        int                `json:"number"`
 	Status        TicketStatus       `json:"status"`
 	Subject       string             `json:"subject"`
+
+	// Unread Dekka has replied since the person last opened the request
+	Unread *bool `json:"unread,omitempty"`
 }
 
 // MyTicketDetail defines model for MyTicketDetail.
 type MyTicketDetail struct {
+	CanShare      *bool              `json:"can_share,omitempty"`
 	CreatedAt     time.Time          `json:"created_at"`
 	Id            openapi_types.UUID `json:"id"`
 	LastFromStaff bool               `json:"last_from_staff"`
 	LastMessageAt time.Time          `json:"last_message_at"`
 	Number        int                `json:"number"`
+	SharedUntil   *time.Time         `json:"shared_until,omitempty"`
 	Status        TicketStatus       `json:"status"`
 	Subject       string             `json:"subject"`
 	Thread        []MyMessage        `json:"thread"`
+
+	// Unread Dekka has replied since the person last opened the request
+	Unread *bool `json:"unread,omitempty"`
+}
+
+// NewVeilKeyOut defines model for NewVeilKeyOut.
+type NewVeilKeyOut struct {
+	Id openapi_types.UUID `json:"id"`
+
+	// Key The whole key, shown this once
+	Key    string `json:"key"`
+	Name   string `json:"name"`
+	Prefix string `json:"prefix"`
 }
 
 // NodePosition defines model for NodePosition.
@@ -4493,11 +6727,21 @@ type NormalizedBlueprint struct {
 
 // NotificationPreferences defines model for NotificationPreferences.
 type NotificationPreferences struct {
+	// AppHealth Email when an app you started, or any app in an organization where you are an owner or admin, crashes, keeps returning server errors or logs a burst of errors
+	AppHealth *bool `json:"app_health,omitempty"`
+
 	// DeployFailed Email when a deployment you started fails, or any deployment fails in an organization where you are an owner or admin
 	DeployFailed bool `json:"deploy_failed"`
 
 	// UsageAlerts Email when an organization where you are an owner or admin passes a usage alert or reaches its spend limit
 	UsageAlerts bool `json:"usage_alerts"`
+}
+
+// ObjectOut defines model for ObjectOut.
+type ObjectOut struct {
+	Key        string    `json:"key"`
+	ModifiedAt time.Time `json:"modified_at"`
+	SizeBytes  int       `json:"size_bytes"`
 }
 
 // ObjectStoragePrices defines model for ObjectStoragePrices.
@@ -4519,6 +6763,32 @@ type ObjectStorageSpec struct {
 // ObjectStorageSpecPublic Public buckets are not available yet.
 type ObjectStorageSpecPublic bool
 
+// ObjectsDeleteIn defines model for ObjectsDeleteIn.
+type ObjectsDeleteIn struct {
+	Keys *[]string `json:"keys,omitempty"`
+
+	// Prefixes Folders to delete whole, each ending in "/".
+	Prefixes *[]string `json:"prefixes,omitempty"`
+}
+
+// ObjectsDeletedOut defines model for ObjectsDeletedOut.
+type ObjectsDeletedOut struct {
+	Deleted int `json:"deleted"`
+}
+
+// ObjectsOut defines model for ObjectsOut.
+type ObjectsOut struct {
+	// Cursor Pass back as `cursor` for the next page. Null means the listing is complete.
+	Cursor     *string `json:"cursor"`
+	EngineKind string  `json:"engine_kind"`
+
+	// Folders Folders one level below `prefix`, each ending in "/".
+	Folders   []string    `json:"folders"`
+	Objects   []ObjectOut `json:"objects"`
+	Prefix    string      `json:"prefix"`
+	Simulated bool        `json:"simulated"`
+}
+
 // ObservedOut defines model for ObservedOut.
 type ObservedOut struct {
 	Endpoints  []EndpointOut                        `json:"endpoints"`
@@ -4528,6 +6798,30 @@ type ObservedOut struct {
 	ObservedAt time.Time                            `json:"observed_at"`
 	Status     string                               `json:"status"`
 }
+
+// OnboardingStatus defines model for OnboardingStatus.
+type OnboardingStatus struct {
+	// DoneAt When the person finished or closed the welcome, or null
+	DoneAt *time.Time `json:"done_at"`
+
+	// FirstDeploy What they said they would run on Dekka first
+	FirstDeploy *OnboardingStatusFirstDeploy `json:"first_deploy"`
+
+	// FirstDeployDetail What they typed after choosing other for what they'd run first
+	FirstDeployDetail *string `json:"first_deploy_detail,omitempty"`
+
+	// HeardFrom Where they said they heard about Dekka
+	HeardFrom *OnboardingStatusHeardFrom `json:"heard_from"`
+
+	// HeardFromDetail What they typed after choosing other for where they heard about Dekka
+	HeardFromDetail *string `json:"heard_from_detail,omitempty"`
+}
+
+// OnboardingStatusFirstDeploy defines model for OnboardingStatus.FirstDeploy.
+type OnboardingStatusFirstDeploy string
+
+// OnboardingStatusHeardFrom defines model for OnboardingStatus.HeardFrom.
+type OnboardingStatusHeardFrom string
 
 // OpenAiModel defines model for OpenAiModel.
 type OpenAiModel struct {
@@ -4586,14 +6880,47 @@ type OperationSummary struct {
 	Type         string              `json:"type"`
 }
 
+// OrgDeletion An organization that an owner or admin asked to delete, and has not yet been deleted.
+type OrgDeletion struct {
+	// DeleteAfter When everything in it is deleted, unless someone keeps it first.
+	DeleteAfter time.Time `json:"delete_after"`
+	RequestedAt time.Time `json:"requested_at"`
+
+	// Started True once deleting has begun, after which it cannot be kept.
+	Started bool `json:"started"`
+}
+
 // OrgOut defines model for OrgOut.
 type OrgOut struct {
 	CreatedAt time.Time          `json:"created_at"`
+	Deletion  *OrgDeletion       `json:"deletion,omitempty"`
 	Id        openapi_types.UUID `json:"id"`
 	Name      string             `json:"name"`
 	Personal  bool               `json:"personal"`
 	Role      Role               `json:"role"`
 	Slug      string             `json:"slug"`
+}
+
+// OrgSentryOut defines model for OrgSentryOut.
+type OrgSentryOut struct {
+	// Projects One entry for each project that has Dekka Sentry on.
+	Projects []SentryOut `json:"projects"`
+}
+
+// OrgVeilOut One of the organisation's Veils, for the list the sidebar's Veil opens when there is more than one.
+type OrgVeilOut struct {
+	// Caught7d Details caught in the last seven days
+	Caught7d int `json:"caught_7d"`
+
+	// EnvironmentSlug The environment's slug, which a console link to the Veil carries
+	EnvironmentSlug string             `json:"environment_slug"`
+	Name            string             `json:"name"`
+	ProjectId       openapi_types.UUID `json:"project_id"`
+	ProjectName     string             `json:"project_name"`
+	ResourceId      openapi_types.UUID `json:"resource_id"`
+	ScansThisMonth  int                `json:"scans_this_month"`
+	Size            string             `json:"size"`
+	Status          string             `json:"status"`
 }
 
 // OverviewCounts defines model for OverviewCounts.
@@ -4613,6 +6940,11 @@ type OverviewOut struct {
 	FailedOperations  []OperationSummary  `json:"failed_operations"`
 	RecentDeployments []DeploymentSummary `json:"recent_deployments"`
 	Subscription      SubscriptionOut     `json:"subscription"`
+}
+
+// PagePreview defines model for PagePreview.
+type PagePreview struct {
+	RenderedHtml string `json:"rendered_html"`
 }
 
 // PasskeyAssertion defines model for PasskeyAssertion.
@@ -4640,6 +6972,24 @@ type PasskeyRegistration struct {
 	Name       *string                `json:"name,omitempty"`
 }
 
+// PasswordProtectionOut defines model for PasswordProtectionOut.
+type PasswordProtectionOut struct {
+	Username string `json:"username"`
+}
+
+// PastLockdown defines model for PastLockdown.
+type PastLockdown struct {
+	HeldByDekka bool               `json:"held_by_dekka"`
+	Id          openapi_types.UUID `json:"id"`
+	LiftedAt    *time.Time         `json:"lifted_at"`
+	LiftedBy    *string            `json:"lifted_by"`
+
+	// Reports The incident reports written about it, the newest first.
+	Reports   []IncidentReportBrief `json:"reports"`
+	StartedAt time.Time             `json:"started_at"`
+	StartedBy *string               `json:"started_by"`
+}
+
 // PathCount defines model for PathCount.
 type PathCount struct {
 	Pageviews int    `json:"pageviews"`
@@ -4647,6 +6997,12 @@ type PathCount struct {
 
 	// Visitors Sum of each day's distinct visitors on this path
 	Visitors int `json:"visitors"`
+}
+
+// PayRequest defines model for PayRequest.
+type PayRequest struct {
+	// Next Dashboard path to return to after checkout
+	Next *string `json:"next,omitempty"`
 }
 
 // PaymentMethodOut defines model for PaymentMethodOut.
@@ -4667,6 +7023,18 @@ type PaymentMethodOut struct {
 	Last4     *string            `json:"last4"`
 	Provider  string             `json:"provider"`
 	Reusable  bool               `json:"reusable"`
+}
+
+// PersistIn defines model for PersistIn.
+type PersistIn struct {
+	// Digest A hash of the thing's contents, so a change shows.
+	Digest *string `json:"digest,omitempty"`
+
+	// Kind cron, unit, startup, preload, setuid, root_key, user or root_user
+	Kind string `json:"kind"`
+
+	// Name The file, the unit, the key's fingerprint or the account.
+	Name string `json:"name"`
 }
 
 // PilotSector The kind of product an applicant is building, which tells reviewers how sensitive its data is.
@@ -4707,6 +7075,28 @@ type PlanTemplateRequest struct {
 	Inputs *map[string]string `json:"inputs,omitempty"`
 }
 
+// PolicyRule defines model for PolicyRule.
+type PolicyRule struct {
+	Action     PolicyRuleAction `json:"action"`
+	EntityType string           `json:"entity_type"`
+}
+
+// PolicyRuleAction defines model for PolicyRule.Action.
+type PolicyRuleAction string
+
+// PolicyRules defines model for PolicyRules.
+type PolicyRules struct {
+	DefaultAction *PolicyRulesDefaultAction `json:"default_action,omitempty"`
+	Preset        *PolicyRulesPreset        `json:"preset,omitempty"`
+	Rules         *[]PolicyRule             `json:"rules,omitempty"`
+}
+
+// PolicyRulesDefaultAction defines model for PolicyRules.DefaultAction.
+type PolicyRulesDefaultAction string
+
+// PolicyRulesPreset defines model for PolicyRules.Preset.
+type PolicyRulesPreset string
+
 // PostgresPrices defines model for PostgresPrices.
 type PostgresPrices struct {
 	Tiers []DataTier `json:"tiers"`
@@ -4714,8 +7104,14 @@ type PostgresPrices struct {
 
 // PostgresSpec defines model for PostgresSpec.
 type PostgresSpec struct {
-	Backups   *BackupSettings `json:"backups,omitempty"`
-	MemoryMib *int            `json:"memory_mib,omitempty"`
+	Backups *BackupSettings `json:"backups,omitempty"`
+
+	// Extensions Extensions Dekka installs in the database. Taking one off the list drops it, which the database refuses while something still uses it. Turning pg_stat_statements on or off restarts the database
+	Extensions *[]PostgresSpecExtensions `json:"extensions,omitempty"`
+	MemoryMib  *int                      `json:"memory_mib,omitempty"`
+
+	// Pooling Put PgBouncer in transaction mode in front of the database. Connected services' DATABASE_URL goes through it, and DIRECT_DATABASE_URL reaches the database itself for migrations and session features
+	Pooling *bool `json:"pooling,omitempty"`
 
 	// Sku A tier id from GET /v1/catalog/prices, such as postgres-seed-v1. The tier sets memory_mib and storage_mib, so leave them out or give the tier's values. Without one, the sizes given are used as they are.
 	Sku *string `json:"sku,omitempty"`
@@ -4729,6 +7125,9 @@ type PostgresSpec struct {
 	// Version The major version, fixed once created
 	Version *PostgresSpecVersion `json:"version,omitempty"`
 }
+
+// PostgresSpecExtensions defines model for PostgresSpec.Extensions.
+type PostgresSpecExtensions string
 
 // PostgresSpecVersion The major version, fixed once created
 type PostgresSpecVersion string
@@ -4894,6 +7293,27 @@ type PrivacyPreviewOut struct {
 // PrivacyPreviewOutMode defines model for PrivacyPreviewOut.Mode.
 type PrivacyPreviewOutMode string
 
+// ProcessIn defines model for ProcessIn.
+type ProcessIn struct {
+	CpuPercent *float32 `json:"cpu_percent,omitempty"`
+
+	// Deleted True when the program's file has been deleted since it started.
+	Deleted *bool `json:"deleted,omitempty"`
+
+	// Exe The program's path. Its arguments are never sent.
+	Exe string `json:"exe"`
+
+	// Parent The path of the program that started this one.
+	Parent *string `json:"parent,omitempty"`
+
+	// Starts How many times it was started since the last report.
+	Starts *int `json:"starts,omitempty"`
+
+	// System True for an account that belongs to a service and not a person.
+	System *bool   `json:"system,omitempty"`
+	User   *string `json:"user,omitempty"`
+}
+
 // ProductInterest defines model for ProductInterest.
 type ProductInterest string
 
@@ -4946,6 +7366,18 @@ type ProviderOut struct {
 	Notes      *string    `json:"notes"`
 	Verified   bool       `json:"verified"`
 	VerifiedAt *time.Time `json:"verified_at"`
+}
+
+// PublishedPort defines model for PublishedPort.
+type PublishedPort struct {
+	// Host The public address that reaches it, once the server is running
+	Host *string `json:"host"`
+
+	// Port The port on the server
+	Port int `json:"port"`
+
+	// PublicPort The public port that reaches it, once the server is running
+	PublicPort *int `json:"public_port"`
 }
 
 // PutEnvRequest defines model for PutEnvRequest.
@@ -5009,6 +7441,18 @@ type QueueSpec struct {
 	// VisibilityTimeoutSeconds How long a received message stays hidden from other consumers before it can be received again
 	VisibilityTimeoutSeconds *int `json:"visibility_timeout_seconds,omitempty"`
 }
+
+// RateLimit defines model for RateLimit.
+type RateLimit struct {
+	// Period Over a second or over a minute
+	Period *RateLimitPeriod `json:"period,omitempty"`
+
+	// Requests The most requests one visitor's address may make
+	Requests int `json:"requests"`
+}
+
+// RateLimitPeriod Over a second or over a minute
+type RateLimitPeriod string
 
 // RawEnvOut defines model for RawEnvOut.
 type RawEnvOut struct {
@@ -5101,11 +7545,14 @@ type ReferrerCount struct {
 
 // RegionOut defines model for RegionOut.
 type RegionOut struct {
-	CountryCode string        `json:"country_code"`
-	Id          string        `json:"id"`
-	Name        string        `json:"name"`
-	Providers   []ProviderOut `json:"providers"`
-	Status      RegionStatus  `json:"status"`
+	CountryCode string `json:"country_code"`
+	Id          string `json:"id"`
+	Name        string `json:"name"`
+
+	// OutboundIpv4 The public IPv4 address managed apps in this region call out from, to allow through a firewall elsewhere. Null when it isn't published.
+	OutboundIpv4 *string       `json:"outbound_ipv4,omitempty"`
+	Providers    []ProviderOut `json:"providers"`
+	Status       RegionStatus  `json:"status"`
 }
 
 // RegionStatus defines model for RegionStatus.
@@ -5139,6 +7586,45 @@ type RepoOut struct {
 	Language      *string `json:"language"`
 	Name          string  `json:"name"`
 	Private       bool    `json:"private"`
+}
+
+// ReportIn defines model for ReportIn.
+type ReportIn struct {
+	// Connections Connections from the server out to the internet since the last report, by program and port.
+	Connections *[]ConnectionIn `json:"connections,omitempty"`
+
+	// FailedSignIns Failed SSH sign-ins since the last report.
+	FailedSignIns *int `json:"failed_sign_ins,omitempty"`
+
+	// Listeners TCP ports open to other machines.
+	Listeners *[]int `json:"listeners,omitempty"`
+
+	// Persistence What starts by itself on the server and who may sign in as root: names and hashes, never contents.
+	Persistence *[]PersistIn `json:"persistence,omitempty"`
+	Processes   []ProcessIn  `json:"processes"`
+	SignIns     *[]SignInIn  `json:"sign_ins,omitempty"`
+	Version     string       `json:"version"`
+}
+
+// ReportItem defines model for ReportItem.
+type ReportItem struct {
+	// Lines What a Sentry finding saw, line by line. Veil has removed personal details.
+	Lines *[]string `json:"lines,omitempty"`
+	Text  string    `json:"text"`
+}
+
+// ReportSection defines model for ReportSection.
+type ReportSection struct {
+	Items      *[]ReportItem `json:"items,omitempty"`
+	Paragraphs *[]string     `json:"paragraphs,omitempty"`
+	Table      *ReportTable  `json:"table,omitempty"`
+	Title      string        `json:"title"`
+}
+
+// ReportTable defines model for ReportTable.
+type ReportTable struct {
+	Columns []string   `json:"columns"`
+	Rows    [][]string `json:"rows"`
 }
 
 // ResizeEstimateIn defines model for ResizeEstimateIn.
@@ -5198,7 +7684,7 @@ type ResourceOut struct {
 	EnvironmentId   openapi_types.UUID `json:"environment_id"`
 	Generation      int                `json:"generation"`
 
-	// Hostname The first public hostname: the generated domain when it is on
+	// Hostname The service's public address: its first verified custom domain, otherwise the generated domain when it is on
 	Hostname *string            `json:"hostname"`
 	Id       openapi_types.UUID `json:"id"`
 
@@ -5209,6 +7695,9 @@ type ResourceOut struct {
 	// NextRuns Scheduled jobs: the next five run times, in UTC
 	NextRuns *[]time.Time `json:"next_runs"`
 	Observed *ObservedOut `json:"observed"`
+
+	// PasswordProtection Applications: the name visitors give with the password asked for before the site loads, or null when anyone can open it. The password itself is never shown
+	PasswordProtection *PasswordProtectionOut `json:"password_protection,omitempty"`
 
 	// PendingSettings Spec fields that are on but whose effect the engine has not reported, while no operation is in flight, such as tcp_proxy without a tcp_proxy endpoint. Sending the same spec again applies them again
 	PendingSettings *[]string `json:"pending_settings,omitempty"`
@@ -5348,7 +7837,10 @@ type ScheduledJobSpec struct {
 	// Build How a GitHub service is built. Each builder reads its own fields and
 	// ignores the others, so switching builders keeps what was set for the old
 	// one. `auto`, the name earlier specs used, is read as `railpack`.
-	Build      *ServiceBuild      `json:"build,omitempty"`
+	Build *ServiceBuild `json:"build,omitempty"`
+
+	// Managed Set by Dekka on a service it runs for you, such as a managed Veil, which is changed only through its own endpoints. Absent on every other service
+	Managed    *ManagedSpec       `json:"managed,omitempty"`
 	Networking *ServiceNetworking `json:"networking,omitempty"`
 
 	// Previews GitHub services in a default environment: open a preview environment for each pull request against the tracked branch
@@ -5360,6 +7852,71 @@ type ScheduledJobSpec struct {
 // ScheduledJobSpec_Source defines model for ScheduledJobSpec.Source.
 type ScheduledJobSpec_Source struct {
 	union json.RawMessage
+}
+
+// SentryIn defines model for SentryIn.
+type SentryIn struct {
+	Enabled bool `json:"enabled"`
+}
+
+// SentryOut defines model for SentryOut.
+type SentryOut struct {
+	// Behind Why Sentry is not up to date, when it is not. It reads nothing Veil has not redacted, so with Veil out of reach it waits.
+	Behind *SentryOutBehind `json:"behind"`
+
+	// CheckedAt When Sentry last read any of the project's services. It reads about once a minute.
+	CheckedAt *time.Time `json:"checked_at,omitempty"`
+
+	// Enabled Whether Dekka Sentry is watching this project.
+	Enabled   bool       `json:"enabled"`
+	EnabledAt *time.Time `json:"enabled_at"`
+
+	// Included Whether the organization's plan includes Dekka Sentry.
+	Included bool `json:"included"`
+
+	// LearningUntil Until when Sentry is still learning what is normal for the project's services. Its rules about plain facts work from the first minute, and the ones that compare with normal start then.
+	LearningUntil *time.Time `json:"learning_until,omitempty"`
+
+	// Open Open findings by severity: notice, warning and serious.
+	Open map[string]int `json:"open"`
+	Plan string         `json:"plan"`
+
+	// ProbesThisWeek Requests this week for the paths scanners look for. Every public site gets these, so they are counted and never raised as a finding.
+	ProbesThisWeek int                `json:"probes_this_week"`
+	ProjectId      openapi_types.UUID `json:"project_id"`
+
+	// Shadow True while findings are recorded and shown and nobody is emailed, as Sentry's levels are checked.
+	Shadow bool `json:"shadow"`
+
+	// Watching Each service Sentry is watching. Left empty in an organization's listing.
+	Watching *[]WatchedOut `json:"watching,omitempty"`
+}
+
+// SentryOutBehind defines model for SentryOut.Behind.
+type SentryOutBehind string
+
+// ServerBilling How a server paid for a month ahead stands. Servers billed by the hour have none.
+type ServerBilling struct {
+	// AwaitingPayment True until the first month is paid for. Nothing runs before then
+	AwaitingPayment bool `json:"awaiting_payment"`
+
+	// DeleteAfter When a server stopped for an unpaid month is deleted unless paid for
+	DeleteAfter *time.Time `json:"delete_after"`
+
+	// MonthlyPriceMinor What a month of this server costs, in pesewas, at the price it was bought at
+	MonthlyPriceMinor int `json:"monthly_price_minor"`
+
+	// PaidThrough The end of the last month paid for. Null before the first payment
+	PaidThrough *time.Time `json:"paid_through"`
+
+	// PaymentDue True when a payment by hand is owed now or within three days: the first month, the next month of a server paid by hand, or a month that has ended unpaid
+	PaymentDue bool `json:"payment_due"`
+
+	// PaysManually True when each month is paid for by hand, as with mobile money. False when a saved card renews it
+	PaysManually bool `json:"pays_manually"`
+
+	// StoppedForPaymentAt When Dekka stopped the server for a month left unpaid
+	StoppedForPaymentAt *time.Time `json:"stopped_for_payment_at"`
 }
 
 // ServerCatalogOut defines model for ServerCatalogOut.
@@ -5375,6 +7932,32 @@ type ServerCatalogOut struct {
 	Sizes           []ServerSizeOut     `json:"sizes"`
 }
 
+// ServerDomain defines model for ServerDomain.
+type ServerDomain struct {
+	// Hostname A domain such as erp.example.com
+	Hostname string `json:"hostname"`
+
+	// Port The published port on the server the domain reaches
+	Port int `json:"port"`
+}
+
+// ServerDomainCertificateOut defines model for ServerDomainCertificateOut.
+type ServerDomainCertificateOut struct {
+	// Certificate active once the domain is served with a valid certificate, issuing while its DNS points at the server and the certificate is being obtained, waiting_for_dns until its A record points at the server, and empty while the server can't be asked.
+	Certificate *ServerDomainCertificateOutCertificate `json:"certificate,omitempty"`
+	Hostname    string                                 `json:"hostname"`
+	Port        int                                    `json:"port"`
+}
+
+// ServerDomainCertificateOutCertificate defines model for ServerDomainCertificateOut.Certificate.
+type ServerDomainCertificateOutCertificate string
+
+// ServerDomainsRequest defines model for ServerDomainsRequest.
+type ServerDomainsRequest struct {
+	// Domains Every domain the server should answer on, replacing the ones it has. Each reaches one of its published ports. An empty list removes them all.
+	Domains []ServerDomain `json:"domains"`
+}
+
 // ServerImageOut defines model for ServerImageOut.
 type ServerImageOut struct {
 	Available      bool   `json:"available"`
@@ -5387,11 +7970,20 @@ type ServerImageOut struct {
 
 // ServerOut defines model for ServerOut.
 type ServerOut struct {
-	ActiveOperation *ActiveOperation   `json:"active_operation"`
-	BootedAt        *time.Time         `json:"booted_at"`
-	CreatedAt       time.Time          `json:"created_at"`
-	EnvironmentId   openapi_types.UUID `json:"environment_id"`
-	Hostname        string             `json:"hostname"`
+	ActiveOperation *ActiveOperation `json:"active_operation"`
+
+	// Billing For a server paid for a month ahead. Null for one billed by the hour
+	Billing  *ServerBilling `json:"billing,omitempty"`
+	BootedAt *time.Time     `json:"booted_at"`
+
+	// CheckoutUrl Where to send the browser to pay, when creating or resizing the server needs a payment first. The server is made, or resized, once it is paid
+	CheckoutUrl *string   `json:"checkout_url,omitempty"`
+	CreatedAt   time.Time `json:"created_at"`
+
+	// Domains The domains the server answers on
+	Domains       *[]ServerDomain    `json:"domains,omitempty"`
+	EnvironmentId openapi_types.UUID `json:"environment_id"`
+	Hostname      string             `json:"hostname"`
 
 	// HourlyPriceMinor Pesewas an hour, fractional (monthly price / 730). Billed while the server exists, including while it is stopped, because the host keeps its disk and capacity reserved.
 	HourlyPriceMinor float32 `json:"hourly_price_minor"`
@@ -5412,10 +8004,16 @@ type ServerOut struct {
 	// PrivateIpv4 The server's address on its environment's private network, when it has one
 	PrivateIpv4 *string            `json:"private_ipv4,omitempty"`
 	ProjectId   openapi_types.UUID `json:"project_id"`
-	RegionId    string             `json:"region_id"`
+
+	// PublicPorts The ports besides SSH that the internet reaches, and where
+	PublicPorts *[]PublishedPort `json:"public_ports,omitempty"`
+	RegionId    string           `json:"region_id"`
 
 	// RuntimeProfile Fixed when the server was created
 	RuntimeProfile string `json:"runtime_profile"`
+
+	// SentryAgent Whether the Dekka Sentry agent is installed when the server starts new
+	SentryAgent bool `json:"sentry_agent"`
 
 	// Shell Whether the server's shell is switched on
 	Shell              bool        `json:"shell"`
@@ -5513,6 +8111,9 @@ type ServiceBuildStrategy string
 type ServiceNetworking struct {
 	// PublicDomain Serve the generated <slug>.apps.dekka.cloud domain. Applications only.
 	PublicDomain *bool `json:"public_domain,omitempty"`
+
+	// RateLimit Applications only: the most requests one visitor's address may make in a second or a minute. Over it, the ingress answers 429 and the request never reaches the service. Off when null. Many people in Ghana share one mobile network address, so a low limit can refuse real visitors. A change applies within a minute, without a deploy.
+	RateLimit *RateLimit `json:"rate_limit,omitempty"`
 }
 
 // ServiceRuntime defines model for ServiceRuntime.
@@ -5549,6 +8150,24 @@ type SessionOut struct {
 	UserAgent  *string            `json:"user_agent"`
 }
 
+// SetGitTokenRequest defines model for SetGitTokenRequest.
+type SetGitTokenRequest struct {
+	// Token An access token or app password that can read the repository.
+	Token string `json:"token"`
+
+	// Username The username the token signs in with. Bitbucket app passwords need the Bitbucket username; GitLab and most hosts accept the token alone.
+	Username *string `json:"username,omitempty"`
+}
+
+// SetPasswordRequest defines model for SetPasswordRequest.
+type SetPasswordRequest struct {
+	// Password At least 8 characters. Stored hashed, shown never
+	Password string `json:"password"`
+
+	// Username The name visitors give with the password
+	Username *string `json:"username,omitempty"`
+}
+
 // SharedVariableIn defines model for SharedVariableIn.
 type SharedVariableIn struct {
 	Key    string `json:"key"`
@@ -5568,6 +8187,18 @@ type SharedVariableOut struct {
 
 	// Value Null for secret and sealed values
 	Value *string `json:"value"`
+}
+
+// SignInIn defines model for SignInIn.
+type SignInIn struct {
+	Address *string `json:"address,omitempty"`
+
+	// Key The key's fingerprint, when there is one.
+	Key *string `json:"key,omitempty"`
+
+	// Method password, publickey or certificate
+	Method string `json:"method"`
+	User   string `json:"user"`
 }
 
 // SimulatePullRequestRequest defines model for SimulatePullRequestRequest.
@@ -5651,7 +8282,7 @@ type SpendLimitIn struct {
 	// AlertThresholdsMinor Amounts in minor units. Each one emails owners and admins once per period when the estimate reaches it.
 	AlertThresholdsMinor *[]int `json:"alert_thresholds_minor,omitempty"`
 
-	// HardLimitMinor Null for no limit. Reaching the limit refuses new resources, deployments, scaling up and metered use such as AI tokens and build minutes, with 403 spend_limit_reached. Services that are running are not stopped.
+	// HardLimitMinor Null for no limit. Reaching the limit refuses new resources, deployments, scaling up and metered use such as build minutes, with 403 spend_limit_reached. Services that are running are not stopped.
 	HardLimitMinor *int `json:"hard_limit_minor,omitempty"`
 }
 
@@ -5666,11 +8297,11 @@ type SpendLimitOut struct {
 	// CurrentEstimateMinor Estimated usage charges this period beyond the plan's allowances, without the plan's own price. Catalogue prices are a hypothesis, so this is too.
 	CurrentEstimateMinor int `json:"current_estimate_minor"`
 
-	// HardLimitMinor Null when no limit is set. Reaching the limit refuses new resources, deployments, scaling up and metered use such as AI tokens and build minutes, with 403 spend_limit_reached. Services that are running are not stopped.
+	// HardLimitMinor Null when no limit is set. Reaching the limit refuses new resources, deployments, scaling up and metered use such as build minutes, with 403 spend_limit_reached. Services that are running are not stopped.
 	HardLimitMinor *int  `json:"hard_limit_minor"`
 	IsHypothesis   *bool `json:"is_hypothesis,omitempty"`
 
-	// LimitReached True when the estimate is at or over the hard limit. Reaching the limit refuses new resources, deployments, scaling up and metered use such as AI tokens and build minutes, with 403 spend_limit_reached. Services that are running are not stopped.
+	// LimitReached True when the estimate is at or over the hard limit. Reaching the limit refuses new resources, deployments, scaling up and metered use such as build minutes, with 403 spend_limit_reached. Services that are running are not stopped.
 	LimitReached bool      `json:"limit_reached"`
 	PeriodEnd    time.Time `json:"period_end"`
 	PeriodStart  time.Time `json:"period_start"`
@@ -5737,6 +8368,18 @@ type StartCliLoginRequest struct {
 	DeviceName *string `json:"device_name,omitempty"`
 }
 
+// StartLockdown defines model for StartLockdown.
+type StartLockdown struct {
+	// BlockOutbound Also stops the project's services from reaching the internet, so code an intruder left behind cannot send anything out. They still reach their own databases, caches and object storage.
+	BlockOutbound *bool `json:"block_outbound,omitempty"`
+
+	// RebootServers Also reboots each running virtual server as lockdown mode begins. Connections that are open end either way, and a reboot also stops a program someone left running on a server.
+	RebootServers *bool `json:"reboot_servers,omitempty"`
+
+	// SshAllow IPv4 addresses or prefixes that may still open SSH to the project's virtual servers, such as 203.0.113.7 or 198.51.100.0/24. Empty closes SSH to everyone.
+	SshAllow *[]string `json:"ssh_allow,omitempty"`
+}
+
 // StoppedRule defines model for StoppedRule.
 type StoppedRule struct {
 	Bills  bool   `json:"bills"`
@@ -5787,20 +8430,48 @@ type SubscriptionOut struct {
 	CurrentPeriodEnd   time.Time `json:"current_period_end"`
 	CurrentPeriodStart time.Time `json:"current_period_start"`
 
+	// DataDeletedAt When a locked organization's data was deleted
+	DataDeletedAt *time.Time `json:"data_deleted_at,omitempty"`
+
+	// DeleteAfter When a locked organization's services and data are deleted, unless it pays first
+	DeleteAfter *time.Time `json:"delete_after,omitempty"`
+
 	// LimitsWaived True when Dekka has lifted this plan's limits for testing
-	LimitsWaived *bool      `json:"limits_waived,omitempty"`
-	PastDueSince *time.Time `json:"past_due_since"`
+	LimitsWaived *bool `json:"limits_waived,omitempty"`
+
+	// LockedAt When the trial or plan ended without a paid plan after it. Locked, services and servers are stopped and nothing new can be created, started or deployed (402 plan_required).
+	LockedAt *time.Time `json:"locked_at,omitempty"`
+
+	// OverrideEndsAt When the plan Dekka set ends, after which it is paid for as usual
+	OverrideEndsAt *time.Time `json:"override_ends_at,omitempty"`
+	PastDueSince   *time.Time `json:"past_due_since"`
+
+	// PaymentDueAt When a payment made by hand is due: the end of the last month paid for, on a plan paid month by month whose next month is unpaid, or on an overdue plan. Null when nothing is owed by hand.
+	PaymentDueAt *time.Time `json:"payment_due_at,omitempty"`
+
+	// PaymentDueMinor What that payment is, which is one month of the plan the unpaid month runs on
+	PaymentDueMinor *int `json:"payment_due_minor,omitempty"`
+
+	// PaysManually True when each month is paid for by hand, as with mobile money, which can't be charged again without the payer approving it. False when a saved card renews the plan by itself.
+	PaysManually *bool `json:"pays_manually,omitempty"`
 
 	// PendingPlan The plan that takes over when the period ends, after a downgrade
 	PendingPlan *PlanOut `json:"pending_plan"`
 	Plan        PlanOut  `json:"plan"`
 
-	// Provider Who charges this subscription: paystack, fake, or null for Free
+	// Provider Who charges this subscription: paystack, fake, or null for a trial or a plan set by Dekka
 	Provider    *string            `json:"provider"`
 	StartedAt   time.Time          `json:"started_at"`
 	Status      SubscriptionStatus `json:"status"`
 	TrialEndsAt *time.Time         `json:"trial_ends_at"`
-	Usage       Usage              `json:"usage"`
+
+	// UnusedMinor What the paid time left on this plan is worth now, in pesewas, which an upgrade takes off the new plan's price
+	UnusedMinor        *int       `json:"unused_minor,omitempty"`
+	UpgradeRequestedAt *time.Time `json:"upgrade_requested_at,omitempty"`
+
+	// UpgradeRequestedPlan starter or growth, asked for and waiting for Dekka's invoice
+	UpgradeRequestedPlan *string `json:"upgrade_requested_plan,omitempty"`
+	Usage                Usage   `json:"usage"`
 }
 
 // SubscriptionStatus defines model for SubscriptionStatus.
@@ -5926,6 +8597,58 @@ type TicketIn struct {
 // TicketStatus defines model for TicketStatus.
 type TicketStatus string
 
+// TopUpRequest defines model for TopUpRequest.
+type TopUpRequest struct {
+	// AmountMinor What to add, in pesewas: from GH₵50 to GH₵5,000
+	AmountMinor int `json:"amount_minor"`
+
+	// Next Dashboard path to return to after checkout
+	Next *string `json:"next,omitempty"`
+}
+
+// TrafficHeatCell defines model for TrafficHeatCell.
+type TrafficHeatCell struct {
+	// Hour The hour in Ghana time, which is UTC
+	Hour     int `json:"hour"`
+	Requests int `json:"requests"`
+
+	// Weekday 0 is Monday
+	Weekday int `json:"weekday"`
+}
+
+// TrafficPointOut defines model for TrafficPointOut.
+type TrafficPointOut struct {
+	// P50Ms Half the requests in the span were answered at least this fast
+	P50Ms     *float32 `json:"p50_ms"`
+	P95Ms     *float32 `json:"p95_ms"`
+	P99Ms     *float32 `json:"p99_ms"`
+	Status2xx int      `json:"status_2xx"`
+	Status3xx int      `json:"status_3xx"`
+	Status4xx int      `json:"status_4xx"`
+	Status5xx int      `json:"status_5xx"`
+
+	// T The start of the span the point covers
+	T time.Time `json:"t"`
+}
+
+// TrafficTotals defines model for TrafficTotals.
+type TrafficTotals struct {
+	P50Ms     *float32 `json:"p50_ms"`
+	P95Ms     *float32 `json:"p95_ms"`
+	P99Ms     *float32 `json:"p99_ms"`
+	Requests  int      `json:"requests"`
+	Status2xx int      `json:"status_2xx"`
+	Status3xx int      `json:"status_3xx"`
+	Status4xx int      `json:"status_4xx"`
+	Status5xx int      `json:"status_5xx"`
+}
+
+// UnreadOut defines model for UnreadOut.
+type UnreadOut struct {
+	// Count Requests with a reply from Dekka the person hasn't opened yet
+	Count int `json:"count"`
+}
+
 // UpdateEnvironmentRequest defines model for UpdateEnvironmentRequest.
 type UpdateEnvironmentRequest struct {
 	// Name Lowercase letters, digits and dashes
@@ -5969,6 +8692,27 @@ type UpdateResourceRequest struct {
 	Subdomain *string `json:"subdomain,omitempty"`
 }
 
+// UpdateVeilRequest Only the fields sent change. Sending policy_yaml makes it the policy and clears policy_rules.
+type UpdateVeilRequest struct {
+	Enforcement *UpdateVeilRequestEnforcement `json:"enforcement,omitempty"`
+	JournalDays *UpdateVeilRequestJournalDays `json:"journal_days,omitempty"`
+	PolicyRules *PolicyRules                  `json:"policy_rules,omitempty"`
+	PolicyYaml  *string                       `json:"policy_yaml,omitempty"`
+	Size        *UpdateVeilRequestSize        `json:"size,omitempty"`
+
+	// Upstream The https:// address the proxy forwards to. Empty turns the proxy off
+	Upstream *string `json:"upstream,omitempty"`
+}
+
+// UpdateVeilRequestEnforcement defines model for UpdateVeilRequest.Enforcement.
+type UpdateVeilRequestEnforcement string
+
+// UpdateVeilRequestJournalDays defines model for UpdateVeilRequest.JournalDays.
+type UpdateVeilRequestJournalDays int
+
+// UpdateVeilRequestSize defines model for UpdateVeilRequest.Size.
+type UpdateVeilRequestSize string
+
 // UpdateWebhookRequest defines model for UpdateWebhookRequest.
 type UpdateWebhookRequest struct {
 	Description *string         `json:"description,omitempty"`
@@ -5976,6 +8720,17 @@ type UpdateWebhookRequest struct {
 	Events      *[]WebhookEvent `json:"events,omitempty"`
 	Url         *string         `json:"url,omitempty"`
 }
+
+// UploadLink defines model for UploadLink.
+type UploadLink struct {
+	ExpiresAt time.Time         `json:"expires_at"`
+	Headers   map[string]string `json:"headers"`
+	Method    UploadLinkMethod  `json:"method"`
+	Url       string            `json:"url"`
+}
+
+// UploadLinkMethod defines model for UploadLink.Method.
+type UploadLinkMethod string
 
 // Usage defines model for Usage.
 type Usage struct {
@@ -6028,6 +8783,60 @@ type UserOut struct {
 	Name          string             `json:"name"`
 }
 
+// VeilInsightsOut defines model for VeilInsightsOut.
+type VeilInsightsOut struct {
+	ByAction []ActionCount `json:"by_action"`
+	ByEntity []EntityCount `json:"by_entity"`
+
+	// Flows How often each kind of detail met each action. Empty from older Veils
+	Flows *[]FlowCount `json:"flows,omitempty"`
+
+	// Heatmap Details found by weekday and hour, UTC
+	Heatmap        *[]HeatCell    `json:"heatmap,omitempty"`
+	IncludedScans  int            `json:"included_scans"`
+	ScansThisMonth int            `json:"scans_this_month"`
+	Series         []InsightPoint `json:"series"`
+	Totals         InsightTotals  `json:"totals"`
+}
+
+// VeilKeyOut defines model for VeilKeyOut.
+type VeilKeyOut struct {
+	CreatedAt time.Time          `json:"created_at"`
+	Id        openapi_types.UUID `json:"id"`
+	Name      string             `json:"name"`
+	Prefix    string             `json:"prefix"`
+}
+
+// VeilOut defines model for VeilOut.
+type VeilOut struct {
+	Enforcement VeilOutEnforcement      `json:"enforcement"`
+	JournalDays int                     `json:"journal_days"`
+	Keys        []VeilKeyOut            `json:"keys"`
+	PolicyRules *map[string]interface{} `json:"policy_rules"`
+	PolicyYaml  string                  `json:"policy_yaml"`
+	Price       VeilPriceOut            `json:"price"`
+	PrivateUrl  *string                 `json:"private_url"`
+	PublicUrl   *string                 `json:"public_url"`
+	ResourceId  openapi_types.UUID      `json:"resource_id"`
+	Size        VeilOutSize             `json:"size"`
+	Status      string                  `json:"status"`
+	Upstream    *string                 `json:"upstream"`
+}
+
+// VeilOutEnforcement defines model for VeilOut.Enforcement.
+type VeilOutEnforcement string
+
+// VeilOutSize defines model for VeilOut.Size.
+type VeilOutSize string
+
+// VeilPriceOut defines model for VeilPriceOut.
+type VeilPriceOut struct {
+	Currency      string  `json:"currency"`
+	IncludedScans int     `json:"included_scans"`
+	Monthly       float32 `json:"monthly"`
+	PerThousand   float32 `json:"per_thousand"`
+}
+
 // Viewport defines model for Viewport.
 type Viewport struct {
 	X    *float32 `json:"x,omitempty"`
@@ -6039,20 +8848,32 @@ type Viewport struct {
 // and its image with POST /v1/servers/{id}/rebuild; the spec itself does not
 // change after creation, and neither does the runtime profile.
 type VirtualMachineSpec struct {
+	// Domains Domains the server answers on, at most ten, each reaching one of its public_ports. Point each domain's DNS at Dekka with the record the server's page shows, and HTTPS is set up for it.
+	Domains *[]ServerDomain `json:"domains,omitempty"`
+
 	// Hostname Defaults to the name
 	Hostname *string `json:"hostname,omitempty"`
 
 	// ImageId An image from GET /v1/catalog/servers
 	ImageId string `json:"image_id"`
 
+	// PublicPorts TCP ports on the server, besides SSH, that the internet reaches, such as 80 and 443. Each is reached on the server's public address at a public port of its own, and its firewall lets anyone reach it.
+	PublicPorts *[]int `json:"public_ports,omitempty"`
+
 	// RuntimeProfile The runtime profile the server runs under, fixed after creation. Left out when a server is created, it is the size's own profile. GET /v1/catalog/servers lists the profiles on offer, and the size and image must belong to it.
 	RuntimeProfile *VirtualMachineSpecRuntimeProfile `json:"runtime_profile,omitempty"`
+
+	// SentryAgent Whether the Dekka Sentry agent is installed when the server first starts, and again when it is rebuilt. The project has to have Dekka Sentry on.
+	SentryAgent *bool `json:"sentry_agent,omitempty"`
 
 	// Shell Whether the server opens as a terminal from its page, signed in as root. Only a kvm-linux-v1 server has one, and it can be switched on and off afterwards.
 	Shell *bool `json:"shell,omitempty"`
 
 	// SizeId A size from GET /v1/catalog/servers
 	SizeId string `json:"size_id"`
+
+	// SkipPayment Dekka's team only, on create: make the server at once without paying for its first month, billed by the hour as before.
+	SkipPayment *bool `json:"skip_payment,omitempty"`
 
 	// SshKeyIds The organization's SSH keys to install for root
 	SshKeyIds []openapi_types.UUID `json:"ssh_key_ids"`
@@ -6064,8 +8885,74 @@ type VirtualMachineSpec struct {
 // VirtualMachineSpecRuntimeProfile The runtime profile the server runs under, fixed after creation. Left out when a server is created, it is the size's own profile. GET /v1/catalog/servers lists the profiles on offer, and the size and image must belong to it.
 type VirtualMachineSpecRuntimeProfile string
 
+// VolumeImportOut defines model for VolumeImportOut.
+type VolumeImportOut struct {
+	CreatedAt  time.Time          `json:"created_at"`
+	FinishedAt *time.Time         `json:"finished_at"`
+	Id         openapi_types.UUID `json:"id"`
+
+	// Label The uploaded file's name, or the link's host
+	Label     string                `json:"label"`
+	Message   *string               `json:"message"`
+	Phase     VolumeImportOutPhase  `json:"phase"`
+	SizeBytes *int                  `json:"size_bytes"`
+	Source    VolumeImportOutSource `json:"source"`
+
+	// Upload Where to send the archive, while it is uploading
+	Upload *UploadLink `json:"upload,omitempty"`
+}
+
+// VolumeImportOutPhase defines model for VolumeImportOut.Phase.
+type VolumeImportOutPhase string
+
+// VolumeImportOutSource defines model for VolumeImportOut.Source.
+type VolumeImportOutSource string
+
+// VolumeImportStart defines model for VolumeImportStart.
+type VolumeImportStart struct {
+	// Confirm The volume's name, because the archive replaces what it holds
+	Confirm string `json:"confirm"`
+
+	// Filename For upload, the archive's file name
+	Filename *string `json:"filename,omitempty"`
+
+	// SizeBytes For upload, the archive's size
+	SizeBytes *int                    `json:"size_bytes,omitempty"`
+	Source    VolumeImportStartSource `json:"source"`
+
+	// Url For link, an https link to a .tar.gz. Dekka holds it only while the import runs.
+	Url *string `json:"url,omitempty"`
+}
+
+// VolumeImportStartSource defines model for VolumeImportStart.Source.
+type VolumeImportStartSource string
+
 // VolumeStatus defines model for VolumeStatus.
 type VolumeStatus string
+
+// WatchedOut One service Sentry is watching, and how lately it read it.
+type WatchedOut struct {
+	// CheckedAt When Sentry last read this service.
+	CheckedAt *time.Time     `json:"checked_at"`
+	Kind      WatchedOutKind `json:"kind"`
+
+	// LinesToday Log lines read since midnight UTC.
+	LinesToday int    `json:"lines_today"`
+	Name       string `json:"name"`
+
+	// Reads What Sentry reads of this service. A server's agent is listed while it reports.
+	Reads []WatchedOutReads `json:"reads"`
+
+	// RequestsToday Requests read since midnight UTC.
+	RequestsToday int                `json:"requests_today"`
+	ResourceId    openapi_types.UUID `json:"resource_id"`
+}
+
+// WatchedOutKind defines model for WatchedOut.Kind.
+type WatchedOutKind string
+
+// WatchedOutReads defines model for WatchedOut.Reads.
+type WatchedOutReads string
 
 // WebhookAck defines model for WebhookAck.
 type WebhookAck struct {
@@ -6118,6 +9005,13 @@ type WebhookResult struct {
 // WebhookResultStatus defines model for WebhookResult.Status.
 type WebhookResultStatus string
 
+// WebhookSecretOut defines model for WebhookSecretOut.
+type WebhookSecretOut struct {
+	// WebhookSecret GitLab sends it as the secret token, Bitbucket, Gitea and Forgejo sign each push with it.
+	WebhookSecret string `json:"webhook_secret"`
+	WebhookUrl    string `json:"webhook_url"`
+}
+
 // WorkerSpec defines model for WorkerSpec.
 type WorkerSpec struct {
 	Autodeploy *bool `json:"autodeploy,omitempty"`
@@ -6125,7 +9019,10 @@ type WorkerSpec struct {
 	// Build How a GitHub service is built. Each builder reads its own fields and
 	// ignores the others, so switching builders keeps what was set for the old
 	// one. `auto`, the name earlier specs used, is read as `railpack`.
-	Build      *ServiceBuild      `json:"build,omitempty"`
+	Build *ServiceBuild `json:"build,omitempty"`
+
+	// Managed Set by Dekka on a service it runs for you, such as a managed Veil, which is changed only through its own endpoints. Absent on every other service
+	Managed    *ManagedSpec       `json:"managed,omitempty"`
 	Networking *ServiceNetworking `json:"networking,omitempty"`
 
 	// Previews GitHub services in a default environment: open a preview environment for each pull request against the tracked branch
@@ -6151,6 +9048,16 @@ type AppDomainsHealthRouterHealthOut struct {
 	Status string             `json:"status"`
 }
 
+// AppDomainsManagedVeilSchemasFindingOut defines model for app__domains__managed_veil__schemas__FindingOut.
+type AppDomainsManagedVeilSchemasFindingOut struct {
+	Action     string    `json:"action"`
+	At         time.Time `json:"at"`
+	EntityType string    `json:"entity_type"`
+	RequestId  *string   `json:"request_id,omitempty"`
+	Route      string    `json:"route"`
+	Value      string    `json:"value"`
+}
+
 // AppDomainsResourcesSchemasHealthOut defines model for app__domains__resources__schemas__HealthOut.
 type AppDomainsResourcesSchemasHealthOut struct {
 	CheckedAt  time.Time `json:"checked_at"`
@@ -6158,6 +9065,37 @@ type AppDomainsResourcesSchemasHealthOut struct {
 	Path       *string   `json:"path,omitempty"`
 	StatusCode *int      `json:"status_code,omitempty"`
 }
+
+// AppDomainsSentrySchemasFindingOut defines model for app__domains__sentry__schemas__FindingOut.
+type AppDomainsSentrySchemasFindingOut struct {
+	// Address The address of the source that tripped the rule, so it can be blocked. It is the one personal detail Sentry keeps, and only for such a source.
+	Address *string `json:"address"`
+
+	// Count How many times the rule saw this, folded into one finding.
+	Count  int    `json:"count"`
+	Detail string `json:"detail"`
+
+	// Evidence What the rule judged by. Any text in it has been through Veil.
+	Evidence     map[string]interface{}                    `json:"evidence"`
+	Explanation  *string                                   `json:"explanation"`
+	FirstSeen    time.Time                                 `json:"first_seen"`
+	Id           openapi_types.UUID                        `json:"id"`
+	LastSeen     time.Time                                 `json:"last_seen"`
+	ProjectId    openapi_types.UUID                        `json:"project_id"`
+	ResourceId   *openapi_types.UUID                       `json:"resource_id"`
+	ResourceName string                                    `json:"resource_name"`
+	Rule         string                                    `json:"rule"`
+	Severity     AppDomainsSentrySchemasFindingOutSeverity `json:"severity"`
+	Shadow       bool                                      `json:"shadow"`
+	Status       AppDomainsSentrySchemasFindingOutStatus   `json:"status"`
+	Title        string                                    `json:"title"`
+}
+
+// AppDomainsSentrySchemasFindingOutSeverity defines model for AppDomainsSentrySchemasFindingOut.Severity.
+type AppDomainsSentrySchemasFindingOutSeverity string
+
+// AppDomainsSentrySchemasFindingOutStatus defines model for AppDomainsSentrySchemasFindingOut.Status.
+type AppDomainsSentrySchemasFindingOutStatus string
 
 // AppDomainsVolumesSchemasVolumeOut defines model for app__domains__volumes__schemas__VolumeOut.
 type AppDomainsVolumesSchemasVolumeOut struct {
@@ -6348,6 +9286,12 @@ type ListInvoicesParams struct {
 	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// StartInvoiceCheckoutJSONBody defines parameters for StartInvoiceCheckout.
+type StartInvoiceCheckoutJSONBody = PayRequest
+
+// StartRenewalCheckoutJSONBody defines parameters for StartRenewalCheckout.
+type StartRenewalCheckoutJSONBody = PayRequest
+
 // ListUsageRecordsParams defines parameters for ListUsageRecords.
 type ListUsageRecordsParams struct {
 	Meter *Meter `form:"meter,omitempty" json:"meter,omitempty"`
@@ -6371,7 +9315,9 @@ type PutCanvasParams struct {
 
 // ListProjectDeploymentsParams defines parameters for ListProjectDeployments.
 type ListProjectDeploymentsParams struct {
-	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+	Limit                  *int                `form:"limit,omitempty" json:"limit,omitempty"`
+	IncludeDeletedServices *bool               `form:"include_deleted_services,omitempty" json:"include_deleted_services,omitempty"`
+	Before                 *openapi_types.UUID `form:"before,omitempty" json:"before,omitempty"`
 }
 
 // SearchLogsParams defines parameters for SearchLogs.
@@ -6401,6 +9347,14 @@ type ListResourcesParams struct {
 	EnvironmentId *openapi_types.UUID `form:"environment_id,omitempty" json:"environment_id,omitempty"`
 }
 
+// ListFindingsParams defines parameters for ListFindings.
+type ListFindingsParams struct {
+	Status *ListFindingsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+}
+
+// ListFindingsParamsStatus defines parameters for ListFindings.
+type ListFindingsParamsStatus string
+
 // DeleteResourceParams defines parameters for DeleteResource.
 type DeleteResourceParams struct {
 	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
@@ -6409,9 +9363,23 @@ type DeleteResourceParams struct {
 // RunResourceActionParamsAction defines parameters for RunResourceAction.
 type RunResourceActionParamsAction string
 
+// GetAppAnalyticsParams defines parameters for GetAppAnalytics.
+type GetAppAnalyticsParams struct {
+	// Days How many days, ending today
+	Days *int `form:"days,omitempty" json:"days,omitempty"`
+	Top  *int `form:"top,omitempty" json:"top,omitempty"`
+}
+
 // ListDatabaseBackupsParams defines parameters for ListDatabaseBackups.
 type ListDatabaseBackupsParams struct {
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// ListBucketObjectsParams defines parameters for ListBucketObjects.
+type ListBucketObjectsParams struct {
+	Prefix *string `form:"prefix,omitempty" json:"prefix,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
 // ListResourceDeploymentsParams defines parameters for ListResourceDeployments.
@@ -6433,6 +9401,9 @@ type GetResourceHttpLogsParams struct {
 type GetResourceLogsParams struct {
 	After *int `form:"after,omitempty" json:"after,omitempty"`
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Tail Return the newest lines after `after` rather than the oldest
+	Tail *int `form:"tail,omitempty" json:"tail,omitempty"`
 }
 
 // GetResourceMetricsParams defines parameters for GetResourceMetrics.
@@ -6455,6 +9426,40 @@ type ListJobRunsParams struct {
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// GetAppTrafficParams defines parameters for GetAppTraffic.
+type GetAppTrafficParams struct {
+	// Days How many days, ending now: 7, 30 or 90
+	Days *int `form:"days,omitempty" json:"days,omitempty"`
+	Top  *int `form:"top,omitempty" json:"top,omitempty"`
+}
+
+// VeilFindingsParams defines parameters for VeilFindings.
+type VeilFindingsParams struct {
+	Before *time.Time `form:"before,omitempty" json:"before,omitempty"`
+	Limit  *int       `form:"limit,omitempty" json:"limit,omitempty"`
+	Entity *string    `form:"entity,omitempty" json:"entity,omitempty"`
+
+	// Action Only details Veil did this with
+	Action *VeilFindingsParamsAction `form:"action,omitempty" json:"action,omitempty"`
+
+	// Route Only details caught on this route
+	Route *VeilFindingsParamsRoute `form:"route,omitempty" json:"route,omitempty"`
+}
+
+// VeilFindingsParamsAction defines parameters for VeilFindings.
+type VeilFindingsParamsAction string
+
+// VeilFindingsParamsRoute defines parameters for VeilFindings.
+type VeilFindingsParamsRoute string
+
+// VeilInsightsParams defines parameters for VeilInsights.
+type VeilInsightsParams struct {
+	Range *VeilInsightsParamsRange `form:"range,omitempty" json:"range,omitempty"`
+}
+
+// VeilInsightsParamsRange defines parameters for VeilInsights.
+type VeilInsightsParamsRange string
+
 // DeleteServerParams defines parameters for DeleteServer.
 type DeleteServerParams struct {
 	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
@@ -6462,6 +9467,11 @@ type DeleteServerParams struct {
 
 // RunServerActionParamsAction defines parameters for RunServerAction.
 type RunServerActionParamsAction string
+
+// VeilEntitiesParams defines parameters for VeilEntities.
+type VeilEntitiesParams struct {
+	OrganizationId *openapi_types.UUID `form:"organization_id,omitempty" json:"organization_id,omitempty"`
+}
 
 // ListVolumeBackupsParams defines parameters for ListVolumeBackups.
 type ListVolumeBackupsParams struct {
@@ -6472,6 +9482,12 @@ type ListVolumeBackupsParams struct {
 type ListWebhookDeliveriesParams struct {
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
+
+// EnrolAgentJSONRequestBody defines body for EnrolAgent for application/json ContentType.
+type EnrolAgentJSONRequestBody = EnrolIn
+
+// AgentReportJSONRequestBody defines body for AgentReport for application/json ContentType.
+type AgentReportJSONRequestBody = ReportIn
 
 // CreateSpeechJSONRequestBody defines body for CreateSpeech for application/json ContentType.
 type CreateSpeechJSONRequestBody = SpeechIn
@@ -6559,6 +9575,12 @@ type ReadComposeJSONRequestBody = ComposeReadRequest
 // ReplaceEnvironmentFirewallJSONRequestBody defines body for ReplaceEnvironmentFirewall for application/json ContentType.
 type ReplaceEnvironmentFirewallJSONRequestBody = ReplaceFirewallRequest
 
+// PlanImportJSONRequestBody defines body for PlanImport for application/json ContentType.
+type PlanImportJSONRequestBody = ImportPlanRequest
+
+// ReadImportJSONRequestBody defines body for ReadImport for application/json ContentType.
+type ReadImportJSONRequestBody = ImportReadRequest
+
 // PlanTemplateJSONRequestBody defines body for PlanTemplate for application/json ContentType.
 type PlanTemplateJSONRequestBody = PlanTemplateJSONBody
 
@@ -6568,8 +9590,14 @@ type PutSharedVariablesJSONRequestBody = PutSharedVariablesRequest
 // PutRawSharedVariablesJSONRequestBody defines body for PutRawSharedVariables for application/json ContentType.
 type PutRawSharedVariablesJSONRequestBody = PutRawEnvRequest
 
+// CreateVeilJSONRequestBody defines body for CreateVeil for application/json ContentType.
+type CreateVeilJSONRequestBody = CreateVeilRequest
+
 // EstimateJSONRequestBody defines body for Estimate for application/json ContentType.
 type EstimateJSONRequestBody EstimateJSONBody
+
+// TranslateImportJSONRequestBody defines body for TranslateImport for application/json ContentType.
+type TranslateImportJSONRequestBody = ImportIn
 
 // UpdateInferenceEndpointJSONRequestBody defines body for UpdateInferenceEndpoint for application/json ContentType.
 type UpdateInferenceEndpointJSONRequestBody = InferenceEndpointPatch
@@ -6582,6 +9610,9 @@ type UpdateMeJSONRequestBody = UpdateMeRequest
 
 // PutNotificationPreferencesJSONRequestBody defines body for PutNotificationPreferences for application/json ContentType.
 type PutNotificationPreferencesJSONRequestBody = NotificationPreferences
+
+// FinishOnboardingJSONRequestBody defines body for FinishOnboarding for application/json ContentType.
+type FinishOnboardingJSONRequestBody = FinishOnboardingRequest
 
 // RegisterPasskeyJSONRequestBody defines body for RegisterPasskey for application/json ContentType.
 type RegisterPasskeyJSONRequestBody = PasskeyRegistration
@@ -6601,14 +9632,35 @@ type CreateApiKeyJSONRequestBody = CreateApiKeyRequest
 // StartBillingCheckoutJSONRequestBody defines body for StartBillingCheckout for application/json ContentType.
 type StartBillingCheckoutJSONRequestBody = StartCheckoutRequest
 
+// SetAutoTopUpJSONRequestBody defines body for SetAutoTopUp for application/json ContentType.
+type SetAutoTopUpJSONRequestBody = AutoTopUpIn
+
+// StartTopUpJSONRequestBody defines body for StartTopUp for application/json ContentType.
+type StartTopUpJSONRequestBody = TopUpRequest
+
 // PutBillingDetailsJSONRequestBody defines body for PutBillingDetails for application/json ContentType.
 type PutBillingDetailsJSONRequestBody = BillingDetailsIn
+
+// StartInvoiceCheckoutJSONRequestBody defines body for StartInvoiceCheckout for application/json ContentType.
+type StartInvoiceCheckoutJSONRequestBody = StartInvoiceCheckoutJSONBody
+
+// StartRenewalCheckoutJSONRequestBody defines body for StartRenewalCheckout for application/json ContentType.
+type StartRenewalCheckoutJSONRequestBody = StartRenewalCheckoutJSONBody
 
 // PutSpendLimitJSONRequestBody defines body for PutSpendLimit for application/json ContentType.
 type PutSpendLimitJSONRequestBody = SpendLimitIn
 
+// CancelSubscriptionJSONRequestBody defines body for CancelSubscription for application/json ContentType.
+type CancelSubscriptionJSONRequestBody = CancelPlanRequest
+
 // DowngradeSubscriptionJSONRequestBody defines body for DowngradeSubscription for application/json ContentType.
 type DowngradeSubscriptionJSONRequestBody = ChangePlanRequest
+
+// RequestUpgradeJSONRequestBody defines body for RequestUpgrade for application/json ContentType.
+type RequestUpgradeJSONRequestBody = ChangePlanRequest
+
+// DeleteOrgJSONRequestBody defines body for DeleteOrg for application/json ContentType.
+type DeleteOrgJSONRequestBody = DeleteOrgRequest
 
 // CreateGpuRequestJSONRequestBody defines body for CreateGpuRequest for application/json ContentType.
 type CreateGpuRequestJSONRequestBody = CapacityRequestIn
@@ -6618,6 +9670,9 @@ type CreateInferenceEndpointJSONRequestBody = InferenceEndpointIn
 
 // CreateOrgInvitationJSONRequestBody defines body for CreateOrgInvitation for application/json ContentType.
 type CreateOrgInvitationJSONRequestBody = CreateInvitationRequest
+
+// StartOrgLockdownJSONRequestBody defines body for StartOrgLockdown for application/json ContentType.
+type StartOrgLockdownJSONRequestBody = StartLockdown
 
 // UpdateOrgMemberJSONRequestBody defines body for UpdateOrgMember for application/json ContentType.
 type UpdateOrgMemberJSONRequestBody = UpdateMemberRequest
@@ -6643,6 +9698,9 @@ type PutAiPrivacyJSONRequestBody = PrivacyPolicyIn
 // PreviewAiPrivacyJSONRequestBody defines body for PreviewAiPrivacy for application/json ContentType.
 type PreviewAiPrivacyJSONRequestBody = PrivacyPreviewIn
 
+// BlockSourceJSONRequestBody defines body for BlockSource for application/json ContentType.
+type BlockSourceJSONRequestBody = BlockSourceIn
+
 // PutCanvasJSONRequestBody defines body for PutCanvas for application/json ContentType.
 type PutCanvasJSONRequestBody = CanvasIn
 
@@ -6652,8 +9710,20 @@ type CreateConnectionJSONRequestBody = CreateConnectionRequest
 // CreateEnvironmentJSONRequestBody defines body for CreateEnvironment for application/json ContentType.
 type CreateEnvironmentJSONRequestBody = CreateEnvironmentRequest
 
+// StartLockdownJSONRequestBody defines body for StartLockdown for application/json ContentType.
+type StartLockdownJSONRequestBody = StartLockdown
+
+// SaveMaintenancePageJSONRequestBody defines body for SaveMaintenancePage for application/json ContentType.
+type SaveMaintenancePageJSONRequestBody = MaintenancePageIn
+
+// PreviewMaintenancePageJSONRequestBody defines body for PreviewMaintenancePage for application/json ContentType.
+type PreviewMaintenancePageJSONRequestBody = MaintenancePageIn
+
 // CreateResourceJSONRequestBody defines body for CreateResource for application/json ContentType.
 type CreateResourceJSONRequestBody = CreateResourceRequest
+
+// SetSentryJSONRequestBody defines body for SetSentry for application/json ContentType.
+type SetSentryJSONRequestBody = SentryIn
 
 // CreateServerJSONRequestBody defines body for CreateServer for application/json ContentType.
 type CreateServerJSONRequestBody = CreateServerRequest
@@ -6666,6 +9736,21 @@ type CreateProjectWebhookJSONRequestBody = CreateWebhookRequest
 
 // UpdateResourceJSONRequestBody defines body for UpdateResource for application/json ContentType.
 type UpdateResourceJSONRequestBody = UpdateResourceRequest
+
+// PutBucketCorsJSONRequestBody defines body for PutBucketCors for application/json ContentType.
+type PutBucketCorsJSONRequestBody = CorsIn
+
+// StartBucketImportJSONRequestBody defines body for StartBucketImport for application/json ContentType.
+type StartBucketImportJSONRequestBody = BucketImportStart
+
+// CreateBucketKeyJSONRequestBody defines body for CreateBucketKey for application/json ContentType.
+type CreateBucketKeyJSONRequestBody = BucketKeyIn
+
+// CreateBucketLinkJSONRequestBody defines body for CreateBucketLink for application/json ContentType.
+type CreateBucketLinkJSONRequestBody = LinkIn
+
+// DeleteBucketObjectsJSONRequestBody defines body for DeleteBucketObjects for application/json ContentType.
+type DeleteBucketObjectsJSONRequestBody = ObjectsDeleteIn
 
 // RunDatabaseQueryJSONRequestBody defines body for RunDatabaseQuery for application/json ContentType.
 type RunDatabaseQueryJSONRequestBody = QueryIn
@@ -6682,11 +9767,29 @@ type PutEnvJSONRequestBody = PutEnvRequest
 // PutRawEnvJSONRequestBody defines body for PutRawEnv for application/json ContentType.
 type PutRawEnvJSONRequestBody = PutRawEnvRequest
 
+// SetGitTokenJSONRequestBody defines body for SetGitToken for application/json ContentType.
+type SetGitTokenJSONRequestBody = SetGitTokenRequest
+
+// StartImportJSONRequestBody defines body for StartImport for application/json ContentType.
+type StartImportJSONRequestBody = ImportStart
+
+// SetResourcePasswordJSONRequestBody defines body for SetResourcePassword for application/json ContentType.
+type SetResourcePasswordJSONRequestBody = SetPasswordRequest
+
 // RestoreDatabaseJSONRequestBody defines body for RestoreDatabase for application/json ContentType.
 type RestoreDatabaseJSONRequestBody = RestoreRequest
 
+// UpdateVeilJSONRequestBody defines body for UpdateVeil for application/json ContentType.
+type UpdateVeilJSONRequestBody = UpdateVeilRequest
+
+// CreateVeilKeyJSONRequestBody defines body for CreateVeilKey for application/json ContentType.
+type CreateVeilKeyJSONRequestBody = CreateVeilKeyRequest
+
 // CreateVolumeJSONRequestBody defines body for CreateVolume for application/json ContentType.
 type CreateVolumeJSONRequestBody = CreateVolumeRequest
+
+// SetServerDomainsJSONRequestBody defines body for SetServerDomains for application/json ContentType.
+type SetServerDomainsJSONRequestBody = ServerDomainsRequest
 
 // RebuildServerJSONRequestBody defines body for RebuildServer for application/json ContentType.
 type RebuildServerJSONRequestBody = RebuildServerRequest
@@ -6712,6 +9815,9 @@ type OpenSupportTicketJSONRequestBody = TicketIn
 // ReplySupportTicketJSONRequestBody defines body for ReplySupportTicket for application/json ContentType.
 type ReplySupportTicketJSONRequestBody = MessageIn
 
+// StartVolumeImportJSONRequestBody defines body for StartVolumeImport for application/json ContentType.
+type StartVolumeImportJSONRequestBody = VolumeImportStart
+
 // ResizeVolumeJSONRequestBody defines body for ResizeVolume for application/json ContentType.
 type ResizeVolumeJSONRequestBody = ResizeVolumeRequest
 
@@ -6734,6 +9840,32 @@ func (t *ApplicationSpec_Source) FromGitHubSource(v GitHubSource) error {
 
 // MergeGitHubSource performs a merge with any union data inside the ApplicationSpec_Source, using the provided GitHubSource
 func (t *ApplicationSpec_Source) MergeGitHubSource(v GitHubSource) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGitSource returns the union data inside the ApplicationSpec_Source as a GitSource
+func (t ApplicationSpec_Source) AsGitSource() (GitSource, error) {
+	var body GitSource
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGitSource overwrites any union data inside the ApplicationSpec_Source as the provided GitSource
+func (t *ApplicationSpec_Source) FromGitSource(v GitSource) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGitSource performs a merge with any union data inside the ApplicationSpec_Source, using the provided GitSource
+func (t *ApplicationSpec_Source) MergeGitSource(v GitSource) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -7532,6 +10664,32 @@ func (t *ScheduledJobSpec_Source) MergeGitHubSource(v GitHubSource) error {
 	return err
 }
 
+// AsGitSource returns the union data inside the ScheduledJobSpec_Source as a GitSource
+func (t ScheduledJobSpec_Source) AsGitSource() (GitSource, error) {
+	var body GitSource
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGitSource overwrites any union data inside the ScheduledJobSpec_Source as the provided GitSource
+func (t *ScheduledJobSpec_Source) FromGitSource(v GitSource) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGitSource performs a merge with any union data inside the ScheduledJobSpec_Source, using the provided GitSource
+func (t *ScheduledJobSpec_Source) MergeGitSource(v GitSource) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsImageSource returns the union data inside the ScheduledJobSpec_Source as a ImageSource
 func (t ScheduledJobSpec_Source) AsImageSource() (ImageSource, error) {
 	var body ImageSource
@@ -7584,6 +10742,32 @@ func (t *WorkerSpec_Source) FromGitHubSource(v GitHubSource) error {
 
 // MergeGitHubSource performs a merge with any union data inside the WorkerSpec_Source, using the provided GitHubSource
 func (t *WorkerSpec_Source) MergeGitHubSource(v GitHubSource) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGitSource returns the union data inside the WorkerSpec_Source as a GitSource
+func (t WorkerSpec_Source) AsGitSource() (GitSource, error) {
+	var body GitSource
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGitSource overwrites any union data inside the WorkerSpec_Source as the provided GitSource
+func (t *WorkerSpec_Source) FromGitSource(v GitSource) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGitSource performs a merge with any union data inside the WorkerSpec_Source, using the provided GitSource
+func (t *WorkerSpec_Source) MergeGitSource(v GitSource) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -7955,6 +11139,44 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// EnrolAgentWithBody Enrol Agent
+	//
+	// Called by the agent itself, once, to swap its one-time code for the token it reports with.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/agent/v1/enrol (the `EnrolAgent` operationId).
+	EnrolAgentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EnrolAgent Enrol Agent
+	//
+	// Called by the agent itself, once, to swap its one-time code for the token it reports with.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/agent/v1/enrol (the `EnrolAgent` operationId).
+	EnrolAgent(ctx context.Context, body EnrolAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgentReportWithBody Agent Report
+	//
+	// Called by the agent once a minute with what the server is running. Which
+	// server it is about comes from the token and never from the report.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/agent/v1/report (the `AgentReport` operationId).
+	AgentReportWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgentReport Agent Report
+	//
+	// Called by the agent once a minute with what the server is running. Which
+	// server it is about comes from the token and never from the report.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/agent/v1/report (the `AgentReport` operationId).
+	AgentReport(ctx context.Context, body AgentReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateSpeechWithBody Create Speech
 	//
 	// OpenAI-compatible text to speech with a speech model such as
@@ -8104,9 +11326,9 @@ type ClientInterface interface {
 
 	// StartEmailSignInWithBody Start Email Sign In
 	//
-	// Emails a link to `WEB_URL/magic?token=…`. For an existing account the
-	// link signs in; otherwise it creates the account (with `name`, if given)
-	// when opened. The response is always 202 `{"sent": true}`, so it does not
+	// Emails a link to `WEB_URL/magic?token=…`, with `&next=…` when `next` is a
+	// path on this site. For an existing account the link signs in; otherwise it
+	// creates the account (with `name`, if given) when opened. The response is always 202 `{"sent": true}`, so it does not
 	// reveal whether an account exists.
 	//
 	// Takes any type of body and a specified content type.
@@ -8116,9 +11338,9 @@ type ClientInterface interface {
 
 	// StartEmailSignIn Start Email Sign In
 	//
-	// Emails a link to `WEB_URL/magic?token=…`. For an existing account the
-	// link signs in; otherwise it creates the account (with `name`, if given)
-	// when opened. The response is always 202 `{"sent": true}`, so it does not
+	// Emails a link to `WEB_URL/magic?token=…`, with `&next=…` when `next` is a
+	// path on this site. For an existing account the link signs in; otherwise it
+	// creates the account (with `name`, if given) when opened. The response is always 202 `{"sent": true}`, so it does not
 	// reveal whether an account exists.
 	//
 	// Takes a body of the `application/json` content type.
@@ -8188,7 +11410,7 @@ type ClientInterface interface {
 	//
 	// Opens a sign-in or sign-up link and sets the session cookie. A sign-up
 	// link creates the account first (verified email, personal organization,
-	// Free plan), and `new_account` is true. Opened in a browser other than the one
+	// seven-day trial), and `new_account` is true. Opened in a browser other than the one
 	// that asked for it, the link answers 409 `confirm_sign_in` with the account's
 	// `email` in details until it is sent again with `confirm: true`.
 	//
@@ -8201,7 +11423,7 @@ type ClientInterface interface {
 	//
 	// Opens a sign-in or sign-up link and sets the session cookie. A sign-up
 	// link creates the account first (verified email, personal organization,
-	// Free plan), and `new_account` is true. Opened in a browser other than the one
+	// seven-day trial), and `new_account` is true. Opened in a browser other than the one
 	// that asked for it, the link answers 409 `confirm_sign_in` with the account's
 	// `email` in details until it is sent again with `confirm: true`.
 	//
@@ -8293,8 +11515,9 @@ type ClientInterface interface {
 
 	// ReceivePaystackWebhook Receive Paystack Webhook
 	//
-	// Paystack webhook. Verified with `x-paystack-signature` (HMAC-SHA512 of the
-	// raw body under the secret key) and deduplicated on the body's hash.
+	// Paystack webhook. Verified with the `Paystack-Signature` header (a time and an HMAC-SHA512 of the time
+	// and the raw body under the webhook signing secret, refused when more than five minutes old), or with
+	// `x-paystack-signature` on an event that has no newer header, and deduplicated on the body's hash.
 	//
 	// Corresponds with POST /v1/billing/paystack/webhook (the `ReceivePaystackWebhook` operationId).
 	ReceivePaystackWebhook(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8911,6 +12134,50 @@ type ClientInterface interface {
 	// Corresponds with PUT /v1/environments/{environment_id}/firewall (the `ReplaceEnvironmentFirewall` operationId).
 	ReplaceEnvironmentFirewall(ctx context.Context, environmentId openapi_types.UUID, body ReplaceEnvironmentFirewallJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PlanImportWithBody Plan Import
+	//
+	// Reads and translates the platform's config file as .../imports/read does, then plans it into the
+	// environment as a changeset, to confirm with POST /v1/changesets/{id}/deploy.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/imports/plan (the `PlanImport` operationId).
+	PlanImportWithBody(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PlanImport Plan Import
+	//
+	// Reads and translates the platform's config file as .../imports/read does, then plans it into the
+	// environment as a changeset, to confirm with POST /v1/changesets/{id}/deploy.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/imports/plan (the `PlanImport` operationId).
+	PlanImport(ctx context.Context, environmentId openapi_types.UUID, body PlanImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReadImportWithBody Read Import
+	//
+	// Reads the platform's config file from a connected GitHub repository and translates it. Without `path`
+	// the platform's usual names are tried at the root; none found answers 422 import_file_missing. A Heroku
+	// app.json is read with the Procfile beside it. Memory, vCPU and replicas are capped at what the organisation's
+	// plan allows one service, and the report says so.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/imports/read (the `ReadImport` operationId).
+	ReadImportWithBody(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReadImport Read Import
+	//
+	// Reads the platform's config file from a connected GitHub repository and translates it. Without `path`
+	// the platform's usual names are tried at the root; none found answers 422 import_file_missing. A Heroku
+	// app.json is read with the Procfile beside it. Memory, vCPU and replicas are capped at what the organisation's
+	// plan allows one service, and the report says so.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/imports/read (the `ReadImport` operationId).
+	ReadImport(ctx context.Context, environmentId openapi_types.UUID, body ReadImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PlanTemplateWithBody Plan Template
 	//
 	// Plans a template into the environment as a changeset (source template)
@@ -9003,6 +12270,26 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/environments/{environment_id}/variables/{key}/reveal (the `RevealSharedVariable` operationId).
 	RevealSharedVariable(ctx context.Context, environmentId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateVeilWithBody Create Veil
+	//
+	// Adds a managed Veil to the environment and deploys it. Its first key is in `key`, in full, this once.
+	// A managed Veil runs on a paid plan, so the trial answers 402 plan_required.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/veils (the `CreateVeil` operationId).
+	CreateVeilWithBody(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateVeil Create Veil
+	//
+	// Adds a managed Veil to the environment and deploys it. Its first key is in `key`, in full, this once.
+	// A managed Veil runs on a paid plan, so the trial answers 402 plan_required.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/veils (the `CreateVeil` operationId).
+	CreateVeil(ctx context.Context, environmentId openapi_types.UUID, body CreateVeilJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EstimateWithBody Estimate
 	//
 	// What a proposed resource, a resize or a changeset costs, as a monthly
@@ -9081,6 +12368,42 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/healthz (the `Healthz` operationId).
 	Healthz(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReceiveGitPush Receive Git Push
+	//
+	// A service's deploy webhook, for GitLab, Bitbucket, Gitea, Forgejo or any host that sends a push webhook.
+	// It needs the service's webhook secret, as GitLab's secret token, a signature of the body or a bearer token.
+	//
+	// Corresponds with POST /v1/hooks/git/{resource_id} (the `ReceiveGitPush` operationId).
+	ReceiveGitPush(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TranslateImportWithBody Translate Import
+	//
+	// Translates another platform's config file into a dekka.yaml, with the same report as a Compose
+	// translation: render.yaml, railway.toml or railway.json, fly.toml, Heroku's app.json or Procfile (with
+	// `procfile` for the Procfile beside an app.json), DigitalOcean's app spec, vercel.json, netlify.toml, or for
+	// aws an App Runner apprunner.yaml or an ECS task definition. Each service gets the memory and vCPU nearest to
+	// what it ran with, uncapped, since no plan is in view here. Nothing is created, and nothing is read from the
+	// other platform. A file that can't be read answers 422 invalid_import.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/imports/translate (the `TranslateImport` operationId).
+	TranslateImportWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TranslateImport Translate Import
+	//
+	// Translates another platform's config file into a dekka.yaml, with the same report as a Compose
+	// translation: render.yaml, railway.toml or railway.json, fly.toml, Heroku's app.json or Procfile (with
+	// `procfile` for the Procfile beside an app.json), DigitalOcean's app spec, vercel.json, netlify.toml, or for
+	// aws an App Runner apprunner.yaml or an ECS task definition. Each service gets the memory and vCPU nearest to
+	// what it ran with, uncapped, since no plan is in view here. Nothing is created, and nothing is read from the
+	// other platform. A file that can't be read answers 422 invalid_import.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/imports/translate (the `TranslateImport` operationId).
+	TranslateImport(ctx context.Context, body TranslateImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteInferenceEndpoint Delete Inference Endpoint
 	//
@@ -9186,7 +12509,7 @@ type ClientInterface interface {
 
 	// GetNotificationPreferences Get Notification Preferences
 	//
-	// Both are on until the user turns them off.
+	// Each is on until the user turns it off.
 	//
 	// Corresponds with GET /v1/me/notifications (the `GetNotificationPreferences` operationId).
 	GetNotificationPreferences(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9204,6 +12527,26 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/me/notifications (the `PutNotificationPreferences` operationId).
 	PutNotificationPreferences(ctx context.Context, body PutNotificationPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FinishOnboardingWithBody Finish Onboarding
+	//
+	// Record that the person finished or closed the welcome, with whichever answers they gave. Sending it again
+	// keeps the first time and fills in answers that were left out before.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/me/onboarding (the `FinishOnboarding` operationId).
+	FinishOnboardingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FinishOnboarding Finish Onboarding
+	//
+	// Record that the person finished or closed the welcome, with whichever answers they gave. Sending it again
+	// keeps the first time and fills in answers that were left out before.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/me/onboarding (the `FinishOnboarding` operationId).
+	FinishOnboarding(ctx context.Context, body FinishOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListMyPasskeys List My Passkeys
 	//
@@ -9272,6 +12615,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/operations/{operation_id} (the `GetOperation` operationId).
 	GetOperation(ctx context.Context, operationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrganizationFeatures Organization Features
+	//
+	// Which features are on for this organisation, whether for everyone or for it alone.
+	//
+	// Corresponds with GET /v1/organizations/{org_id}/features (the `OrganizationFeatures` operationId).
+	OrganizationFeatures(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOrg Get Org
 	//
@@ -9377,7 +12727,12 @@ type ClientInterface interface {
 	// StartBillingCheckoutWithBody Start Billing Checkout
 	//
 	// Starts a hosted checkout to move to a more expensive plan. Send the
-	// browser to `authorization_url`; Paystack returns it to the callback.
+	// browser to `authorization_url`; Paystack returns it to the callback. The
+	// page takes a card or mobile money. A card renews the plan by itself, and a
+	// plan paid for with mobile money is paid month by month. The organisation's
+	// credit pays first: the checkout asks only for the rest, and when the credit
+	// covers the whole price the plan changes at once, `paid_with_credit` is true
+	// and there is no `authorization_url`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -9387,7 +12742,12 @@ type ClientInterface interface {
 	// StartBillingCheckout Start Billing Checkout
 	//
 	// Starts a hosted checkout to move to a more expensive plan. Send the
-	// browser to `authorization_url`; Paystack returns it to the callback.
+	// browser to `authorization_url`; Paystack returns it to the callback. The
+	// page takes a card or mobile money. A card renews the plan by itself, and a
+	// plan paid for with mobile money is paid month by month. The organisation's
+	// credit pays first: the checkout asks only for the rest, and when the credit
+	// covers the whole price the plan changes at once, `paid_with_credit` is true
+	// and there is no `authorization_url`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9405,6 +12765,55 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/orgs/{org_id}/billing/checkout/{reference}/verify (the `VerifyBillingCheckout` operationId).
 	VerifyBillingCheckout(ctx context.Context, orgId openapi_types.UUID, reference string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCredit Get Credit
+	//
+	// The organisation's credit balance, which pays its invoices before any card, and its last movements.
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/billing/credit (the `GetCredit` operationId).
+	GetCredit(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetAutoTopUpWithBody Set Auto Top Up
+	//
+	// Turns auto top-up on or off. While on, the saved card is charged `top_up_minor` whenever the balance falls
+	// below `below_minor`, at most once an hour. It needs a saved card, and saving it again resumes it after a
+	// charge that failed.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/orgs/{org_id}/billing/credit/auto-top-up (the `SetAutoTopUp` operationId).
+	SetAutoTopUpWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetAutoTopUp Set Auto Top Up
+	//
+	// Turns auto top-up on or off. While on, the saved card is charged `top_up_minor` whenever the balance falls
+	// below `below_minor`, at most once an hour. It needs a saved card, and saving it again resumes it after a
+	// charge that failed.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/orgs/{org_id}/billing/credit/auto-top-up (the `SetAutoTopUp` operationId).
+	SetAutoTopUp(ctx context.Context, orgId openapi_types.UUID, body SetAutoTopUpJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartTopUpWithBody Start Top Up
+	//
+	// Starts a hosted checkout that adds cash to the organisation's credit, by card or mobile money. Send the
+	// browser to `authorization_url`. Once paid, the credit pays any invoice left open straight away.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/credit/top-up (the `StartTopUp` operationId).
+	StartTopUpWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartTopUp Start Top Up
+	//
+	// Starts a hosted checkout that adds cash to the organisation's credit, by card or mobile money. Send the
+	// browser to `authorization_url`. Once paid, the credit pays any invoice left open straight away.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/credit/top-up (the `StartTopUp` operationId).
+	StartTopUp(ctx context.Context, orgId openapi_types.UUID, body StartTopUpJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBillingDetails Get Billing Details
 	//
@@ -9425,6 +12834,15 @@ type ClientInterface interface {
 	// Corresponds with PUT /v1/orgs/{org_id}/billing/details (the `PutBillingDetails` operationId).
 	PutBillingDetails(ctx context.Context, orgId openapi_types.UUID, body PutBillingDetailsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetBillForecast Get Bill Forecast
+	//
+	// What the bill at the end of the current period is likely to come to: the plan's next month, usage so far,
+	// and usage expected by the period's end from what is allocated now. Null for a trial, a plan Dekka set, and
+	// an organisation that is locked or cancelled. Nothing is stored.
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/billing/forecast (the `GetBillForecast` operationId).
+	GetBillForecast(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListInvoices List Invoices
 	//
 	// Corresponds with GET /v1/orgs/{org_id}/billing/invoices (the `ListInvoices` operationId).
@@ -9434,6 +12852,26 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/orgs/{org_id}/billing/invoices/{invoice_id} (the `GetInvoice` operationId).
 	GetInvoice(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartInvoiceCheckoutWithBody Start Invoice Checkout
+	//
+	// Starts a hosted checkout for an open invoice, which is one no saved card could be charged for. Credit
+	// pays first, and the checkout asks only for what it leaves.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/invoices/{invoice_id}/checkout (the `StartInvoiceCheckout` operationId).
+	StartInvoiceCheckoutWithBody(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartInvoiceCheckout Start Invoice Checkout
+	//
+	// Starts a hosted checkout for an open invoice, which is one no saved card could be charged for. Credit
+	// pays first, and the checkout asks only for what it leaves.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/invoices/{invoice_id}/checkout (the `StartInvoiceCheckout` operationId).
+	StartInvoiceCheckout(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, body StartInvoiceCheckoutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DownloadInvoice Download Invoice
 	//
@@ -9460,6 +12898,30 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/orgs/{org_id}/billing/payment-methods/{payment_method_id}/default (the `SetDefaultPaymentMethod` operationId).
 	SetDefaultPaymentMethod(ctx context.Context, orgId openapi_types.UUID, paymentMethodId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartRenewalCheckoutWithBody Start Renewal Checkout
+	//
+	// Starts a hosted checkout for the next unpaid month of the plan the organization has. It is for an
+	// organization that pays month by month, as with mobile money, and for one whose payment is overdue. The
+	// subscription's `payment_due_at` and `payment_due_minor` say when a payment is owed and how much. A card
+	// used here renews the plan by itself from then on. Credit pays first, as for a plan.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/renewal-checkout (the `StartRenewalCheckout` operationId).
+	StartRenewalCheckoutWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartRenewalCheckout Start Renewal Checkout
+	//
+	// Starts a hosted checkout for the next unpaid month of the plan the organization has. It is for an
+	// organization that pays month by month, as with mobile money, and for one whose payment is overdue. The
+	// subscription's `payment_due_at` and `payment_due_minor` say when a payment is owed and how much. A card
+	// used here renews the plan by itself from then on. Credit pays first, as for a plan.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/renewal-checkout (the `StartRenewalCheckout` operationId).
+	StartRenewalCheckout(ctx context.Context, orgId openapi_types.UUID, body StartRenewalCheckoutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSpendLimit Get Spend Limit
 	//
@@ -9488,12 +12950,25 @@ type ClientInterface interface {
 	// Corresponds with PUT /v1/orgs/{org_id}/billing/spend-limit (the `PutSpendLimit` operationId).
 	PutSpendLimit(ctx context.Context, orgId openapi_types.UUID, body PutSpendLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CancelSubscription Cancel Subscription
+	// CancelSubscriptionWithBody Cancel Subscription
 	//
-	// Ends the paid plan when the current period ends; the org then moves to Free.
+	// Ends the paid plan when the current period ends, and records why. Without another paid plan the
+	// organization is then locked: its services stop and its data is deleted seven days later.
+	//
+	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/orgs/{org_id}/billing/subscription/cancel (the `CancelSubscription` operationId).
-	CancelSubscription(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CancelSubscriptionWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CancelSubscription Cancel Subscription
+	//
+	// Ends the paid plan when the current period ends, and records why. Without another paid plan the
+	// organization is then locked: its services stop and its data is deleted seven days later.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/subscription/cancel (the `CancelSubscription` operationId).
+	CancelSubscription(ctx context.Context, orgId openapi_types.UUID, body CancelSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DowngradeSubscriptionWithBody Downgrade Subscription
 	//
@@ -9527,6 +13002,28 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/orgs/{org_id}/billing/upcoming-invoice (the `GetUpcomingInvoice` operationId).
 	GetUpcomingInvoice(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// RequestUpgradeWithBody Request Upgrade
+	//
+	// Asks Dekka for a paid plan, paid by invoice, while the dashboard can't take payment. Dekka sends
+	// an invoice and sets the plan once it's paid. A request holds the deletion of a locked organization's data
+	// until then. Asking again changes the plan asked for.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/upgrade-request (the `RequestUpgrade` operationId).
+	RequestUpgradeWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RequestUpgrade Request Upgrade
+	//
+	// Asks Dekka for a paid plan, paid by invoice, while the dashboard can't take payment. Dekka sends
+	// an invoice and sets the plan once it's paid. A request holds the deletion of a locked organization's data
+	// until then. Asking again changes the plan asked for.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/upgrade-request (the `RequestUpgrade` operationId).
+	RequestUpgrade(ctx context.Context, orgId openapi_types.UUID, body RequestUpgradeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetUsageSummary Get Usage Summary
 	//
 	// Each meter for the current period: quantity, included allowance and estimated charge.
@@ -9541,6 +13038,35 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/orgs/{org_id}/billing/usage/records (the `ListUsageRecords` operationId).
 	ListUsageRecords(ctx context.Context, orgId openapi_types.UUID, params *ListUsageRecordsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// KeepOrg Keep Org
+	//
+	// Keeps an organization that was set to be deleted, and starts again what the request stopped.
+	//
+	// Corresponds with DELETE /v1/orgs/{org_id}/deletion (the `KeepOrg` operationId).
+	KeepOrg(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteOrgWithBody Delete Org
+	//
+	// Asks for the organization to be deleted. Its services and servers stop
+	// at once, and everything in it is deleted seven days later unless an owner
+	// or admin keeps it first. Only a person who is signed in can ask.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/deletion (the `DeleteOrg` operationId).
+	DeleteOrgWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteOrg Delete Org
+	//
+	// Asks for the organization to be deleted. Its services and servers stop
+	// at once, and everything in it is deleted seven days later unless an owner
+	// or admin keeps it first. Only a person who is signed in can ask.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/deletion (the `DeleteOrg` operationId).
+	DeleteOrg(ctx context.Context, orgId openapi_types.UUID, body DeleteOrgJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetGithubInstallUrl Get Github Install Url
 	//
 	// Where to send the browser to install the GitHub App for this org. It
@@ -9553,6 +13079,16 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/orgs/{org_id}/github/installations (the `ListGithubInstallations` operationId).
 	ListGithubInstallations(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnlinkGithubInstallation Unlink Github Installation
+	//
+	// Ends this organization's use of a GitHub account's installation. The
+	// App stays installed on GitHub, and other organizations that linked it
+	// keep it. Services here that build from its repositories stop building
+	// until an installation that can see them is linked again.
+	//
+	// Corresponds with DELETE /v1/orgs/{org_id}/github/installations/{installation_id} (the `UnlinkGithubInstallation` operationId).
+	UnlinkGithubInstallation(ctx context.Context, orgId openapi_types.UUID, installationId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListGpuRequests List Gpu Requests
 	//
@@ -9645,6 +13181,38 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/orgs/{org_id}/invitations (the `CreateOrgInvitation` operationId).
 	CreateOrgInvitation(ctx context.Context, orgId openapi_types.UUID, body CreateOrgInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// LiftOrgLockdown Lift Org Lockdown
+	//
+	// Lifts lockdown mode on every project of the organization that is in it.
+	//
+	// Corresponds with DELETE /v1/orgs/{org_id}/lockdown (the `LiftOrgLockdown` operationId).
+	LiftOrgLockdown(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartOrgLockdownWithBody Start Org Lockdown
+	//
+	// Puts every project of the organization into lockdown mode.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/lockdown (the `StartOrgLockdown` operationId).
+	StartOrgLockdownWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartOrgLockdown Start Org Lockdown
+	//
+	// Puts every project of the organization into lockdown mode.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/lockdown (the `StartOrgLockdown` operationId).
+	StartOrgLockdown(ctx context.Context, orgId openapi_types.UUID, body StartOrgLockdownJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListLockdowns List Lockdowns
+	//
+	// The organization's projects that are in lockdown mode.
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/lockdowns (the `ListLockdowns` operationId).
+	ListLockdowns(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListMembers List Members
 	//
 	// Corresponds with GET /v1/orgs/{org_id}/members (the `ListMembers` operationId).
@@ -9735,6 +13303,13 @@ type ClientInterface interface {
 	// Corresponds with DELETE /v1/orgs/{org_id}/registry-credentials/{credential_id} (the `DeleteRegistryCredential` operationId).
 	DeleteRegistryCredential(ctx context.Context, orgId openapi_types.UUID, credentialId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ReadOrgSentry Read Org Sentry
+	//
+	// Dekka Sentry's state for every project in the organization that has it on.
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/sentry (the `ReadOrgSentry` operationId).
+	ReadOrgSentry(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListSshKeys List Ssh Keys
 	//
 	// Corresponds with GET /v1/orgs/{org_id}/ssh-keys (the `ListSshKeys` operationId).
@@ -9767,6 +13342,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/orgs/{org_id}/subscription (the `GetOrgSubscription` operationId).
 	GetOrgSubscription(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListOrgVeils List Org Veils
+	//
+	// The organisation's Veils, newest first, with this month's scans and what each caught in the last week.
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/veils (the `ListOrgVeils` operationId).
+	ListOrgVeils(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeletePreview Delete Preview
 	//
@@ -9889,6 +13471,44 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/projects/{project_id}/ai/privacy/preview (the `PreviewAiPrivacy` operationId).
 	PreviewAiPrivacy(ctx context.Context, projectId openapi_types.UUID, body PreviewAiPrivacyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListBlocked List Blocked
+	//
+	// The addresses and ranges the project refuses at the ingress, the newest first. Ended blocks are left out.
+	//
+	// Corresponds with GET /v1/projects/{project_id}/blocked-sources (the `ListBlocked` operationId).
+	ListBlocked(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BlockSourceWithBody Block Source
+	//
+	// Refuses every request from an address or range to the project's web services, with 403 at the ingress,
+	// within seconds. Many people can share one mobile network address, so a block may refuse others behind it.
+	// Blocking a source that is already blocked gives it the new end. Needs an admin signed in to the dashboard;
+	// an API key gets 403 session_required.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/blocked-sources (the `BlockSource` operationId).
+	BlockSourceWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BlockSource Block Source
+	//
+	// Refuses every request from an address or range to the project's web services, with 403 at the ingress,
+	// within seconds. Many people can share one mobile network address, so a block may refuse others behind it.
+	// Blocking a source that is already blocked gives it the new end. Needs an admin signed in to the dashboard;
+	// an API key gets 403 session_required.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/blocked-sources (the `BlockSource` operationId).
+	BlockSource(ctx context.Context, projectId openapi_types.UUID, body BlockSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnblockSource Unblock Source
+	//
+	// Serves the source again, within seconds. Needs an admin signed in to the dashboard.
+	//
+	// Corresponds with DELETE /v1/projects/{project_id}/blocked-sources/{block_id} (the `UnblockSource` operationId).
+	UnblockSource(ctx context.Context, projectId openapi_types.UUID, blockId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetCanvas Get Canvas
 	//
 	// Corresponds with GET /v1/projects/{project_id}/canvas (the `GetCanvas` operationId).
@@ -9933,6 +13553,12 @@ type ClientInterface interface {
 
 	// ListProjectDeployments List Project Deployments
 	//
+	// The newest deployments of the project, those of deleted services
+	// among them as history. With `include_deleted_services=false` the list
+	// leaves out every service that is deleted or being deleted, which is what
+	// a summary of the services that exist wants. `before` takes the id of
+	// the last deployment of a page and returns the deployments older than it.
+	//
 	// Corresponds with GET /v1/projects/{project_id}/deployments (the `ListProjectDeployments` operationId).
 	ListProjectDeployments(ctx context.Context, projectId openapi_types.UUID, params *ListProjectDeploymentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -9972,13 +13598,124 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/projects/{project_id}/events (the `StreamProjectEvents` operationId).
 	StreamProjectEvents(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ReadIncidentReport Read Incident Report
+	//
+	// An incident report, with the whole of it as Markdown and as plain text to download.
+	//
+	// Corresponds with GET /v1/projects/{project_id}/incident-reports/{report_id} (the `ReadIncidentReport` operationId).
+	ReadIncidentReport(ctx context.Context, projectId openapi_types.UUID, reportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// LiftLockdown Lift Lockdown
+	//
+	// Lifts lockdown mode. The project's addresses reach its services again within seconds, and nothing is restarted.
+	//
+	// Corresponds with DELETE /v1/projects/{project_id}/lockdown (the `LiftLockdown` operationId).
+	LiftLockdown(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReadLockdown Read Lockdown
+	//
+	// Whether the project is in lockdown mode, and what each environment's seal covers.
+	//
+	// Corresponds with GET /v1/projects/{project_id}/lockdown (the `ReadLockdown` operationId).
+	ReadLockdown(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartLockdownWithBody Start Lockdown
+	//
+	// Puts the project into lockdown mode. Nothing outside reaches its
+	// services, databases or caches, its public addresses show the maintenance
+	// page, and each service is restarted once to drop open connections.
+	// Everything keeps running inside. Sending it again changes the lockdown
+	// in force and restarts nothing.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/lockdown (the `StartLockdown` operationId).
+	StartLockdownWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartLockdown Start Lockdown
+	//
+	// Puts the project into lockdown mode. Nothing outside reaches its
+	// services, databases or caches, its public addresses show the maintenance
+	// page, and each service is restarted once to drop open connections.
+	// Everything keeps running inside. Sending it again changes the lockdown
+	// in force and restarts nothing.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/lockdown (the `StartLockdown` operationId).
+	StartLockdown(ctx context.Context, projectId openapi_types.UUID, body StartLockdownJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListProjectLockdowns List Project Lockdowns
+	//
+	// The project's lockdowns, the newest first, with the incident reports written about each.
+	//
+	// Corresponds with GET /v1/projects/{project_id}/lockdowns (the `ListProjectLockdowns` operationId).
+	ListProjectLockdowns(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// WriteIncidentReport Write Incident Report
+	//
+	// Writes an incident report on one of the project's lockdowns, from an hour before it began until it was
+	// lifted, or until now while it is in force. It sets out the lockdown, what Dekka Sentry found, the
+	// project's requests and errors minute by minute, and the organization's activity in that span. It is
+	// written only when an owner or an admin signed in to the dashboard asks, and only they can read it.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/lockdowns/{lockdown_id}/report (the `WriteIncidentReport` operationId).
+	WriteIncidentReport(ctx context.Context, projectId openapi_types.UUID, lockdownId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SearchLogs Search Logs
 	//
-	// Deployment and job run log lines in the project, newest first, paged
-	// with a keyset cursor.
+	// Deployment, job run and service runtime log lines in the project,
+	// newest first, paged with a keyset cursor.
 	//
 	// Corresponds with GET /v1/projects/{project_id}/logs/search (the `SearchLogs` operationId).
 	SearchLogs(ctx context.Context, projectId openapi_types.UUID, params *SearchLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReadMaintenancePage Read Maintenance Page
+	//
+	// The page the project's public addresses show in lockdown mode.
+	//
+	// Corresponds with GET /v1/projects/{project_id}/maintenance-page (the `ReadMaintenancePage` operationId).
+	ReadMaintenancePage(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SaveMaintenancePageWithBody Save Maintenance Page
+	//
+	// Saves the page: Dekka's default, the project's own title, message and
+	// logo, or its own HTML. It is served with a policy that runs no script. A
+	// project in lockdown mode shows the new page at once.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/projects/{project_id}/maintenance-page (the `SaveMaintenancePage` operationId).
+	SaveMaintenancePageWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SaveMaintenancePage Save Maintenance Page
+	//
+	// Saves the page: Dekka's default, the project's own title, message and
+	// logo, or its own HTML. It is served with a policy that runs no script. A
+	// project in lockdown mode shows the new page at once.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/projects/{project_id}/maintenance-page (the `SaveMaintenancePage` operationId).
+	SaveMaintenancePage(ctx context.Context, projectId openapi_types.UUID, body SaveMaintenancePageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewMaintenancePageWithBody Preview Maintenance Page
+	//
+	// The page as it would be sent, without saving it.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/maintenance-page/preview (the `PreviewMaintenancePage` operationId).
+	PreviewMaintenancePageWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewMaintenancePage Preview Maintenance Page
+	//
+	// The page as it would be sent, without saving it.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/maintenance-page/preview (the `PreviewMaintenancePage` operationId).
+	PreviewMaintenancePage(ctx context.Context, projectId openapi_types.UUID, body PreviewMaintenancePageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListProjectOperations List Project Operations
 	//
@@ -10010,6 +13747,68 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/projects/{project_id}/resources (the `CreateResource` operationId).
 	CreateResource(ctx context.Context, projectId openapi_types.UUID, body CreateResourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReadSentry Read Sentry
+	//
+	// Whether Dekka Sentry is watching the project, and how many findings are open.
+	//
+	// Corresponds with GET /v1/projects/{project_id}/sentry (the `ReadSentry` operationId).
+	ReadSentry(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetSentryWithBody Set Sentry
+	//
+	// Turns Dekka Sentry on or off for the project. On, it watches every app
+	// and service in the project for as long as they run, and reports what
+	// looks wrong. It never stops a service and never turns on lockdown mode.
+	// It needs a paid plan, and turning it off needs a person signed in to the
+	// dashboard, so a stolen API key cannot silence it.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/projects/{project_id}/sentry (the `SetSentry` operationId).
+	SetSentryWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetSentry Set Sentry
+	//
+	// Turns Dekka Sentry on or off for the project. On, it watches every app
+	// and service in the project for as long as they run, and reports what
+	// looks wrong. It never stops a service and never turns on lockdown mode.
+	// It needs a paid plan, and turning it off needs a person signed in to the
+	// dashboard, so a stolen API key cannot silence it.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/projects/{project_id}/sentry (the `SetSentry` operationId).
+	SetSentry(ctx context.Context, projectId openapi_types.UUID, body SetSentryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAgents List Agents
+	//
+	// Each virtual server of the project, and whether the Sentry agent is installed on it and reporting.
+	//
+	// Corresponds with GET /v1/projects/{project_id}/sentry/agents (the `ListAgents` operationId).
+	ListAgents(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListFindings List Findings
+	//
+	// What Dekka Sentry has found in the project, the most recent first.
+	//
+	// Corresponds with GET /v1/projects/{project_id}/sentry/findings (the `ListFindings` operationId).
+	ListFindings(ctx context.Context, projectId openapi_types.UUID, params *ListFindingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CloseFinding Close Finding
+	//
+	// Closes a finding that has been dealt with. If the same thing happens again it is a new finding.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/sentry/findings/{finding_id}/close (the `CloseFinding` operationId).
+	CloseFinding(ctx context.Context, projectId openapi_types.UUID, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarkExpected Mark Expected
+	//
+	// Says a finding is expected. Its rule stays quiet about the same subject
+	// for thirty days and then speaks again, so an old answer cannot hide a new attack.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/sentry/findings/{finding_id}/expected (the `MarkExpected` operationId).
+	MarkExpected(ctx context.Context, projectId openapi_types.UUID, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListServers List Servers
 	//
@@ -10102,6 +13901,14 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/projects/{project_id}/webhooks (the `CreateProjectWebhook` operationId).
 	CreateProjectWebhook(ctx context.Context, projectId openapi_types.UUID, body CreateProjectWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PublicFeatures Public Features
+	//
+	// Which features are on for everyone, for pages anyone can open. A feature on only for some
+	// organisations reads as off here.
+	//
+	// Corresponds with GET /v1/public/features (the `PublicFeatures` operationId).
+	PublicFeatures(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// Readyz Readyz
 	//
 	// Corresponds with GET /v1/readyz (the `Readyz` operationId).
@@ -10155,6 +13962,14 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/resources/{resource_id}/actions/{action} (the `RunResourceAction` operationId).
 	RunResourceAction(ctx context.Context, resourceId openapi_types.UUID, action RunResourceActionParamsAction, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetAppAnalytics Get App Analytics
+	//
+	// Visitors, page views, top pages, the sites that linked here and devices for an application, counted from its request log with no
+	// script and no cookies. Crawlers and scripts are left out, and nothing personal is kept.
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/analytics (the `GetAppAnalytics` operationId).
+	GetAppAnalytics(ctx context.Context, resourceId openapi_types.UUID, params *GetAppAnalyticsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListDatabaseBackups List Database Backups
 	//
 	// A Postgres database's or a Redis cache's backups, newest first: the
@@ -10171,6 +13986,176 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/resources/{resource_id}/backups (the `CreateDatabaseBackup` operationId).
 	CreateDatabaseBackup(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetBucketCors Get Bucket Cors
+	//
+	// The sites that may read from the bucket or upload to it from a browser, as CORS rules in the order they are tried.
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/bucket/cors (the `GetBucketCors` operationId).
+	GetBucketCors(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutBucketCorsWithBody Put Bucket Cors
+	//
+	// Replaces the bucket's CORS rules with the ones sent. An empty list
+	// removes them all, and then no browser on another site can call the bucket.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/bucket/cors (the `PutBucketCors` operationId).
+	PutBucketCorsWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutBucketCors Put Bucket Cors
+	//
+	// Replaces the bucket's CORS rules with the ones sent. An empty list
+	// removes them all, and then no browser on another site can call the bucket.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/bucket/cors (the `PutBucketCors` operationId).
+	PutBucketCors(ctx context.Context, resourceId openapi_types.UUID, body PutBucketCorsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetBucketImport Get Bucket Import
+	//
+	// The latest import into this bucket and how far it has got, or null when there has been none.
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/bucket/import (the `GetBucketImport` operationId).
+	GetBucketImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartBucketImportWithBody Start Bucket Import
+	//
+	// Starts copying another S3-compatible bucket into this one, keeping each object's content type and metadata.
+	// The old bucket keeps working throughout. Once the first copy is done, sync again to copy what is new or changed,
+	// and switch over when nothing writes to the old bucket any more.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/import (the `StartBucketImport` operationId).
+	StartBucketImportWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartBucketImport Start Bucket Import
+	//
+	// Starts copying another S3-compatible bucket into this one, keeping each object's content type and metadata.
+	// The old bucket keeps working throughout. Once the first copy is done, sync again to copy what is new or changed,
+	// and switch over when nothing writes to the old bucket any more.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/import (the `StartBucketImport` operationId).
+	StartBucketImport(ctx context.Context, resourceId openapi_types.UUID, body StartBucketImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CancelBucketImport Cancel Bucket Import
+	//
+	// Stops the import without another copy. What was copied stays in this bucket.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/import/cancel (the `CancelBucketImport` operationId).
+	CancelBucketImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FinishBucketImport Finish Bucket Import
+	//
+	// Switches over: copies what changed one last time, then ends the import and forgets the old bucket's key.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/import/finish (the `FinishBucketImport` operationId).
+	FinishBucketImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SyncBucketImport Sync Bucket Import
+	//
+	// Copies again only the objects that are new or changed in the old bucket since the last copy.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/import/sync (the `SyncBucketImport` operationId).
+	SyncBucketImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBucketKeys List Bucket Keys
+	//
+	// The keys people made for the bucket itself, oldest first. The keys of
+	// connected services are not here; they are in each service's variables.
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/bucket/keys (the `ListBucketKeys` operationId).
+	ListBucketKeys(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateBucketKeyWithBody Create Bucket Key
+	//
+	// Makes a key for the bucket itself, for something outside Dekka's
+	// connections such as a laptop, a backup job or an app that runs somewhere
+	// else. The secret is in this answer and cannot be read again. Only a
+	// signed-in member can make one, never an API key.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/keys (the `CreateBucketKey` operationId).
+	CreateBucketKeyWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateBucketKey Create Bucket Key
+	//
+	// Makes a key for the bucket itself, for something outside Dekka's
+	// connections such as a laptop, a backup job or an app that runs somewhere
+	// else. The secret is in this answer and cannot be read again. Only a
+	// signed-in member can make one, never an API key.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/keys (the `CreateBucketKey` operationId).
+	CreateBucketKey(ctx context.Context, resourceId openapi_types.UUID, body CreateBucketKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeBucketKey Revoke Bucket Key
+	//
+	// Revokes one of the bucket's own keys at once. Whatever used it is
+	// refused from then on, and the key cannot be brought back.
+	//
+	// Corresponds with DELETE /v1/resources/{resource_id}/bucket/keys/{key_id} (the `RevokeBucketKey` operationId).
+	RevokeBucketKey(ctx context.Context, resourceId openapi_types.UUID, keyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateBucketLinkWithBody Create Bucket Link
+	//
+	// A link that reads (`GET`) or writes (`PUT`) one object until it
+	// expires, with no other credential. Anyone who has the link can use it, so
+	// give it the shortest life that does the job. A link to read an object
+	// that is not there is still made, and answers 404 when opened.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/links (the `CreateBucketLink` operationId).
+	CreateBucketLinkWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateBucketLink Create Bucket Link
+	//
+	// A link that reads (`GET`) or writes (`PUT`) one object until it
+	// expires, with no other credential. Anyone who has the link can use it, so
+	// give it the shortest life that does the job. A link to read an object
+	// that is not there is still made, and answers 404 when opened.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/links (the `CreateBucketLink` operationId).
+	CreateBucketLink(ctx context.Context, resourceId openapi_types.UUID, body CreateBucketLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListBucketObjects List Bucket Objects
+	//
+	// One page of what a bucket holds under `prefix`, read as folders: the
+	// folders one level down, then the objects beside them, in key order. Pass
+	// a folder back as `prefix` to open it.
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/bucket/objects (the `ListBucketObjects` operationId).
+	ListBucketObjects(ctx context.Context, resourceId openapi_types.UUID, params *ListBucketObjectsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteBucketObjectsWithBody Delete Bucket Objects
+	//
+	// Deletes the objects named in `keys` and everything under each folder
+	// in `prefixes`. Nothing deleted can be brought back.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/objects/delete (the `DeleteBucketObjects` operationId).
+	DeleteBucketObjectsWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteBucketObjects Delete Bucket Objects
+	//
+	// Deletes the objects named in `keys` and everything under each folder
+	// in `prefixes`. Nothing deleted can be brought back.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/objects/delete (the `DeleteBucketObjects` operationId).
+	DeleteBucketObjects(ctx context.Context, resourceId openapi_types.UUID, body DeleteBucketObjectsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PlanDeclaredServices Plan Declared Services
 	//
@@ -10370,6 +14355,52 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/resources/{resource_id}/env/{key}/reveal (the `RevealEnvVar` operationId).
 	RevealEnvVar(ctx context.Context, resourceId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetGitSource Get Git Source
+	//
+	// The deploy webhook address of a service built from a Git repository address, and whether it has an access token.
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/git-source (the `GetGitSource` operationId).
+	GetGitSource(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ClearGitToken Clear Git Token
+	//
+	// Removes the access token, so the repository is cloned without one.
+	//
+	// Corresponds with DELETE /v1/resources/{resource_id}/git-source/token (the `ClearGitToken` operationId).
+	ClearGitToken(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetGitTokenWithBody Set Git Token
+	//
+	// Sets the access token Dekka clones a private repository with. It is sealed and never shown again.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/git-source/token (the `SetGitToken` operationId).
+	SetGitTokenWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetGitToken Set Git Token
+	//
+	// Sets the access token Dekka clones a private repository with. It is sealed and never shown again.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/git-source/token (the `SetGitToken` operationId).
+	SetGitToken(ctx context.Context, resourceId openapi_types.UUID, body SetGitTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevealWebhookSecret Reveal Webhook Secret
+	//
+	// The deploy webhook's secret, to paste into the Git host. Every reveal is audited.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/git-source/webhook-secret (the `RevealWebhookSecret` operationId).
+	RevealWebhookSecret(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RotateGitWebhookSecret Rotate Git Webhook Secret
+	//
+	// Replaces the deploy webhook's secret. Pushes signed with the old one are refused from now on.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/git-source/webhook-secret/rotate (the `RotateGitWebhookSecret` operationId).
+	RotateGitWebhookSecret(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetResourceHttpLogs Get Resource Http Logs
 	//
 	// HTTP request logs for an application, read from the engine, oldest
@@ -10378,9 +14409,56 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/resources/{resource_id}/http-logs (the `GetResourceHttpLogs` operationId).
 	GetResourceHttpLogs(ctx context.Context, resourceId openapi_types.UUID, params *GetResourceHttpLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetImport Get Import
+	//
+	// The latest import into this database and how far it has got, or null when there has been none.
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/import (the `GetImport` operationId).
+	GetImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartImportWithBody Start Import
+	//
+	// Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
+	// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
+	// when the old database doesn't allow replication. The old database keeps working throughout.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
+	StartImportWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartImport Start Import
+	//
+	// Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
+	// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
+	// when the old database doesn't allow replication. The old database keeps working throughout.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
+	StartImport(ctx context.Context, resourceId openapi_types.UUID, body StartImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CancelImport Cancel Import
+	//
+	// Stops the import without switching over. What was copied stays in this database.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/import/cancel (the `CancelImport` operationId).
+	CancelImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FinishImport Finish Import
+	//
+	// Switches over, once writes to the old database have stopped: Dekka waits until its copy has caught up,
+	// sets each sequence to the old database's value, and ends the replication. A copy made by a dump is made
+	// once more.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/import/finish (the `FinishImport` operationId).
+	FinishImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetResourceLogs Get Resource Logs
 	//
-	// Runtime logs, read from the engine.
+	// Runtime logs, read from the engine, oldest first after `after`. A
+	// reader that wants the latest output starts with `tail` and then follows
+	// with `after=next_after`.
 	//
 	// Corresponds with GET /v1/resources/{resource_id}/logs (the `GetResourceLogs` operationId).
 	GetResourceLogs(ctx context.Context, resourceId openapi_types.UUID, params *GetResourceLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -10392,9 +14470,43 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/resources/{resource_id}/metrics (the `GetResourceMetrics` operationId).
 	GetResourceMetrics(ctx context.Context, resourceId openapi_types.UUID, params *GetResourceMetricsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// RemoveResourcePassword Remove Resource Password
+	//
+	// Stops asking visitors for a password, so anyone can open the site again. Removing one that isn't set
+	// changes nothing.
+	//
+	// Corresponds with DELETE /v1/resources/{resource_id}/password (the `RemoveResourcePassword` operationId).
+	RemoveResourcePassword(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetResourcePasswordWithBody Set Resource Password
+	//
+	// Asks every visitor to an application's addresses for a password before the site loads, checked at the
+	// ingress before a request reaches the service. Setting it again replaces it. The password is stored hashed
+	// and never shown, and a running service gets it within a minute without a deploy. Only an application can
+	// have one (422 not_an_application).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/password (the `SetResourcePassword` operationId).
+	SetResourcePasswordWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetResourcePassword Set Resource Password
+	//
+	// Asks every visitor to an application's addresses for a password before the site loads, checked at the
+	// ingress before a request reaches the service. Setting it again replaces it. The password is stored hashed
+	// and never shown, and a running service gets it within a minute without a deploy. Only an application can
+	// have one (422 not_an_application).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/password (the `SetResourcePassword` operationId).
+	SetResourcePassword(ctx context.Context, resourceId openapi_types.UUID, body SetResourcePasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListRedisKeys List Redis Keys
 	//
-	// A page of keys matching `pattern` (glob syntax), read with SCAN.
+	// A page of keys matching `pattern` (glob syntax), read with SCAN. Each
+	// key comes with the start of its value, which can be a session or a code,
+	// so this needs the role the SQL console needs and is audited as it is.
 	//
 	// Corresponds with GET /v1/resources/{resource_id}/redis/keys (the `ListRedisKeys` operationId).
 	ListRedisKeys(ctx context.Context, resourceId openapi_types.UUID, params *ListRedisKeysParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -10450,6 +14562,97 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/resources/{resource_id}/runs (the `CreateJobRun` operationId).
 	CreateJobRun(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ShareDatabaseOwnership Share Database Ownership
+	//
+	// Has every service connected to a Postgres database create its objects as the database's owner, `app`, and
+	// hands `app` what each one created before, so every connected service can use and migrate every table. A
+	// connection made since this arrived does so already, and running it again is harmless. Each table is locked
+	// for a moment while it changes hands. The operation fails with `share_incomplete`, naming each service whose
+	// connection could not be changed, and the others stay changed.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/share-ownership (the `ShareDatabaseOwnership` operationId).
+	ShareDatabaseOwnership(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAppTraffic Get App Traffic
+	//
+	// An application's traffic over the last `days`: requests by status class and response time percentiles
+	// over time, the hours of the week requests arrive in, visitors, top pages and the sites that linked here,
+	// all counted from its request log on the platform, with nothing personal kept.
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/traffic (the `GetAppTraffic` operationId).
+	GetAppTraffic(ctx context.Context, resourceId openapi_types.UUID, params *GetAppTrafficParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVeil Get Veil
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/veil (the `GetVeil` operationId).
+	GetVeil(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateVeilWithBody Update Veil
+	//
+	// Changes the fields sent and redeploys the Veil with them. A policy is checked by Veil first and
+	// refused with 422 invalid_policy, naming each error's path. Saving policy_yaml makes it the policy that
+	// runs and clears policy_rules.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/resources/{resource_id}/veil (the `UpdateVeil` operationId).
+	UpdateVeilWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateVeil Update Veil
+	//
+	// Changes the fields sent and redeploys the Veil with them. A policy is checked by Veil first and
+	// refused with 422 invalid_policy, naming each error's path. Saving policy_yaml makes it the policy that
+	// runs and clears policy_rules.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/resources/{resource_id}/veil (the `UpdateVeil` operationId).
+	UpdateVeil(ctx context.Context, resourceId openapi_types.UUID, body UpdateVeilJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VeilFindings Veil Findings
+	//
+	// The details the Veil caught, newest first, read from the Veil itself as they are asked for. Dekka
+	// neither stores nor logs them. Page with `before=next_before`. 503 veil_unreachable when the Veil can't be
+	// reached.
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/veil/findings (the `VeilFindings` operationId).
+	VeilFindings(ctx context.Context, resourceId openapi_types.UUID, params *VeilFindingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VeilInsights Veil Insights
+	//
+	// Counts from the Veil's hourly reports, read every ten minutes. Never a value it caught.
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/veil/insights (the `VeilInsights` operationId).
+	VeilInsights(ctx context.Context, resourceId openapi_types.UUID, params *VeilInsightsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateVeilKeyWithBody Create Veil Key
+	//
+	// A new key for the Veil, in full in `key` this once, and only its prefix afterwards. The Veil is
+	// redeployed so it accepts the key.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/veil/keys (the `CreateVeilKey` operationId).
+	CreateVeilKeyWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateVeilKey Create Veil Key
+	//
+	// A new key for the Veil, in full in `key` this once, and only its prefix afterwards. The Veil is
+	// redeployed so it accepts the key.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/veil/keys (the `CreateVeilKey` operationId).
+	CreateVeilKey(ctx context.Context, resourceId openapi_types.UUID, body CreateVeilKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeVeilKey Revoke Veil Key
+	//
+	// Revokes a key, and redeploys the Veil so it stops accepting it. Services connected to the Veil are
+	// given its first key that is still live.
+	//
+	// Corresponds with DELETE /v1/resources/{resource_id}/veil/keys/{key_id} (the `RevokeVeilKey` operationId).
+	RevokeVeilKey(ctx context.Context, resourceId openapi_types.UUID, keyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetVolume Get Volume
 	//
 	// The service's volume, or null when it has none.
@@ -10495,6 +14698,46 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/servers/{server_id}/actions/{action} (the `RunServerAction` operationId).
 	RunServerAction(ctx context.Context, serverId openapi_types.UUID, action RunServerActionParamsAction, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PayForServer Pay For Server
+	//
+	// Starts a checkout for what a server paid for a month ahead owes: its first month while it waits to be
+	// made, or its next month when it is paid by hand or its month has ended unpaid. Send the browser to
+	// `checkout_url`. A server stopped for an unpaid month starts again once it is paid for.
+	//
+	// Corresponds with POST /v1/servers/{server_id}/checkout (the `PayForServer` operationId).
+	PayForServer(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetServerDomains Get Server Domains
+	//
+	// A server's domains with the state of each one's certificate: active, issuing while the certificate is
+	// being obtained, or waiting_for_dns until the domain's A record points at the server. Dekka asks for a missing
+	// certificate again by itself, every quarter hour at most.
+	//
+	// Corresponds with GET /v1/servers/{server_id}/domains (the `GetServerDomains` operationId).
+	GetServerDomains(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetServerDomainsWithBody Set Server Domains
+	//
+	// Replaces the domains a server answers on. Each domain reaches one of the ports the server publishes, and
+	// answers over HTTPS once its DNS has an A record pointing at the server's public address. A domain that
+	// something else on Dekka answers on is refused with 409 domain_taken.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/servers/{server_id}/domains (the `SetServerDomains` operationId).
+	SetServerDomainsWithBody(ctx context.Context, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetServerDomains Set Server Domains
+	//
+	// Replaces the domains a server answers on. Each domain reaches one of the ports the server publishes, and
+	// answers over HTTPS once its DNS has an A record pointing at the server's public address. A domain that
+	// something else on Dekka answers on is refused with 409 domain_taken.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/servers/{server_id}/domains (the `SetServerDomains` operationId).
+	SetServerDomains(ctx context.Context, serverId openapi_types.UUID, body SetServerDomainsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RebuildServerWithBody Rebuild Server
 	//
@@ -10563,6 +14806,25 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/servers/{server_id}/root-password (the `SetServerRootPassword` operationId).
 	SetServerRootPassword(ctx context.Context, serverId openapi_types.UUID, body SetServerRootPasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveAgent Remove Agent
+	//
+	// Forgets a server's agent, so that its token stops working. It needs a
+	// person signed in to the dashboard.
+	//
+	// Corresponds with DELETE /v1/servers/{server_id}/sentry-agent (the `RemoveAgent` operationId).
+	RemoveAgent(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IssueAgentCode Issue Agent Code
+	//
+	// Makes a one-time code for installing the Sentry agent on a virtual
+	// server, with the command to run there. The agent reports the programs
+	// running on the server, its listening ports and its sign-ins once a
+	// minute. It sends no command-line arguments, takes no commands and opens
+	// no port. Running the command again on a server replaces its token.
+	//
+	// Corresponds with POST /v1/servers/{server_id}/sentry-agent (the `IssueAgentCode` operationId).
+	IssueAgentCode(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SwitchServerShellOff Switch Server Shell Off
 	//
@@ -10698,6 +14960,20 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/support/tickets/{ticket_id} (the `GetSupportTicket` operationId).
 	GetSupportTicket(ctx context.Context, ticketId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// StopSharingWithSupport Stop Sharing With Support
+	//
+	// Corresponds with DELETE /v1/support/tickets/{ticket_id}/access (the `StopSharingWithSupport` operationId).
+	StopSharingWithSupport(ctx context.Context, ticketId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ShareWithSupport Share With Support
+	//
+	// Lets Dekka's staff look at the request's organisation for 24 hours, read only and with variables'
+	// values hidden. It ends sooner when stopped or when the request is closed. Only a person signed in to
+	// the dashboard can give it, never an API key.
+	//
+	// Corresponds with POST /v1/support/tickets/{ticket_id}/access (the `ShareWithSupport` operationId).
+	ShareWithSupport(ctx context.Context, ticketId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CloseSupportTicket Close Support Ticket
 	//
 	// Corresponds with POST /v1/support/tickets/{ticket_id}/close (the `CloseSupportTicket` operationId).
@@ -10721,6 +14997,21 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/support/tickets/{ticket_id}/messages (the `ReplySupportTicket` operationId).
 	ReplySupportTicket(ctx context.Context, ticketId openapi_types.UUID, body ReplySupportTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UnreadSupport Unread Support
+	//
+	// How many of the person's requests have a reply from Dekka they haven't opened, for the sidebar's count.
+	//
+	// Corresponds with GET /v1/support/unread (the `UnreadSupport` operationId).
+	UnreadSupport(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VeilEntities Veil Entities
+	//
+	// The kinds of detail Veil finds, as Veil lists them, for choosing what a policy does with each.
+	// Answers 404 unless managed Veil is on for the organisation named, or for one the caller belongs to.
+	//
+	// Corresponds with GET /v1/veil/entities (the `VeilEntities` operationId).
+	VeilEntities(ctx context.Context, params *VeilEntitiesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteVolume Delete Volume
 	//
 	// Starts deleting the volume and its data. It disappears once the engine confirms.
@@ -10743,6 +15034,44 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/volumes/{volume_id}/backups (the `CreateVolumeBackup` operationId).
 	CreateVolumeBackup(ctx context.Context, volumeId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVolumeImport Get Volume Import
+	//
+	// The latest import into this volume, or null when there has been none.
+	//
+	// Corresponds with GET /v1/volumes/{volume_id}/import (the `GetVolumeImport` operationId).
+	GetVolumeImport(ctx context.Context, volumeId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartVolumeImportWithBody Start Volume Import
+	//
+	// Fills the volume from a .tar.gz, replacing what it holds. From a link, Dekka stops the service, fetches and
+	// unpacks the archive and starts the service again. For an upload, the answer carries a link to send the archive
+	// to, and POST .../import/{import_id}/start unpacks it once it is there. If the archive can't be fetched or
+	// unpacked, the volume is left as it was.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/volumes/{volume_id}/import (the `StartVolumeImport` operationId).
+	StartVolumeImportWithBody(ctx context.Context, volumeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartVolumeImport Start Volume Import
+	//
+	// Fills the volume from a .tar.gz, replacing what it holds. From a link, Dekka stops the service, fetches and
+	// unpacks the archive and starts the service again. For an upload, the answer carries a link to send the archive
+	// to, and POST .../import/{import_id}/start unpacks it once it is there. If the archive can't be fetched or
+	// unpacked, the volume is left as it was.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/volumes/{volume_id}/import (the `StartVolumeImport` operationId).
+	StartVolumeImport(ctx context.Context, volumeId openapi_types.UUID, body StartVolumeImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartVolumeUpload Start Volume Upload
+	//
+	// Unpacks an uploaded archive into the volume, once the upload has finished.
+	//
+	// Corresponds with POST /v1/volumes/{volume_id}/import/{import_id}/start (the `StartVolumeUpload` operationId).
+	StartVolumeUpload(ctx context.Context, volumeId openapi_types.UUID, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ResizeVolumeWithBody Resize Volume
 	//
@@ -10809,6 +15138,84 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/webhooks/{webhook_id}/test (the `TestWebhook` operationId).
 	TestWebhook(ctx context.Context, webhookId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+// EnrolAgentWithBody Enrol Agent
+//
+// Called by the agent itself, once, to swap its one-time code for the token it reports with.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/agent/v1/enrol (the `EnrolAgent` operationId).
+func (c *Client) EnrolAgentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEnrolAgentRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EnrolAgent Enrol Agent
+//
+// Called by the agent itself, once, to swap its one-time code for the token it reports with.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/agent/v1/enrol (the `EnrolAgent` operationId).
+func (c *Client) EnrolAgent(ctx context.Context, body EnrolAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEnrolAgentRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgentReportWithBody Agent Report
+//
+// Called by the agent once a minute with what the server is running. Which
+// server it is about comes from the token and never from the report.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/agent/v1/report (the `AgentReport` operationId).
+func (c *Client) AgentReportWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgentReportRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgentReport Agent Report
+//
+// Called by the agent once a minute with what the server is running. Which
+// server it is about comes from the token and never from the report.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/agent/v1/report (the `AgentReport` operationId).
+func (c *Client) AgentReport(ctx context.Context, body AgentReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgentReportRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 // CreateSpeechWithBody Create Speech
@@ -11110,9 +15517,9 @@ func (c *Client) GetCsrfToken(ctx context.Context, reqEditors ...RequestEditorFn
 
 // StartEmailSignInWithBody Start Email Sign In
 //
-// Emails a link to `WEB_URL/magic?token=…`. For an existing account the
-// link signs in; otherwise it creates the account (with `name`, if given)
-// when opened. The response is always 202 `{"sent": true}`, so it does not
+// Emails a link to `WEB_URL/magic?token=…`, with `&next=…` when `next` is a
+// path on this site. For an existing account the link signs in; otherwise it
+// creates the account (with `name`, if given) when opened. The response is always 202 `{"sent": true}`, so it does not
 // reveal whether an account exists.
 //
 // Takes any type of body and a specified content type.
@@ -11132,9 +15539,9 @@ func (c *Client) StartEmailSignInWithBody(ctx context.Context, contentType strin
 
 // StartEmailSignIn Start Email Sign In
 //
-// Emails a link to `WEB_URL/magic?token=…`. For an existing account the
-// link signs in; otherwise it creates the account (with `name`, if given)
-// when opened. The response is always 202 `{"sent": true}`, so it does not
+// Emails a link to `WEB_URL/magic?token=…`, with `&next=…` when `next` is a
+// path on this site. For an existing account the link signs in; otherwise it
+// creates the account (with `name`, if given) when opened. The response is always 202 `{"sent": true}`, so it does not
 // reveal whether an account exists.
 //
 // Takes a body of the `application/json` content type.
@@ -11282,7 +15689,7 @@ func (c *Client) RequestMagicLink(ctx context.Context, body RequestMagicLinkJSON
 //
 // Opens a sign-in or sign-up link and sets the session cookie. A sign-up
 // link creates the account first (verified email, personal organization,
-// Free plan), and `new_account` is true. Opened in a browser other than the one
+// seven-day trial), and `new_account` is true. Opened in a browser other than the one
 // that asked for it, the link answers 409 `confirm_sign_in` with the account's
 // `email` in details until it is sent again with `confirm: true`.
 //
@@ -11305,7 +15712,7 @@ func (c *Client) ConsumeMagicLinkWithBody(ctx context.Context, contentType strin
 //
 // Opens a sign-in or sign-up link and sets the session cookie. A sign-up
 // link creates the account first (verified email, personal organization,
-// Free plan), and `new_account` is true. Opened in a browser other than the one
+// seven-day trial), and `new_account` is true. Opened in a browser other than the one
 // that asked for it, the link answers 409 `confirm_sign_in` with the account's
 // `email` in details until it is sent again with `confirm: true`.
 //
@@ -11487,8 +15894,9 @@ func (c *Client) PaystackCheckoutCallback(ctx context.Context, params *PaystackC
 
 // ReceivePaystackWebhook Receive Paystack Webhook
 //
-// Paystack webhook. Verified with `x-paystack-signature` (HMAC-SHA512 of the
-// raw body under the secret key) and deduplicated on the body's hash.
+// Paystack webhook. Verified with the `Paystack-Signature` header (a time and an HMAC-SHA512 of the time
+// and the raw body under the webhook signing secret, refused when more than five minutes old), or with
+// `x-paystack-signature` on an event that has no newer header, and deduplicated on the body's hash.
 //
 // Corresponds with POST /v1/billing/paystack/webhook (the `ReceivePaystackWebhook` operationId).
 func (c *Client) ReceivePaystackWebhook(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12725,6 +17133,90 @@ func (c *Client) ReplaceEnvironmentFirewall(ctx context.Context, environmentId o
 	return c.Client.Do(req)
 }
 
+// PlanImportWithBody Plan Import
+//
+// Reads and translates the platform's config file as .../imports/read does, then plans it into the
+// environment as a changeset, to confirm with POST /v1/changesets/{id}/deploy.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/environments/{environment_id}/imports/plan (the `PlanImport` operationId).
+func (c *Client) PlanImportWithBody(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPlanImportRequestWithBody(c.Server, environmentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PlanImport Plan Import
+//
+// Reads and translates the platform's config file as .../imports/read does, then plans it into the
+// environment as a changeset, to confirm with POST /v1/changesets/{id}/deploy.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/environments/{environment_id}/imports/plan (the `PlanImport` operationId).
+func (c *Client) PlanImport(ctx context.Context, environmentId openapi_types.UUID, body PlanImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPlanImportRequest(c.Server, environmentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReadImportWithBody Read Import
+//
+// Reads the platform's config file from a connected GitHub repository and translates it. Without `path`
+// the platform's usual names are tried at the root; none found answers 422 import_file_missing. A Heroku
+// app.json is read with the Procfile beside it. Memory, vCPU and replicas are capped at what the organisation's
+// plan allows one service, and the report says so.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/environments/{environment_id}/imports/read (the `ReadImport` operationId).
+func (c *Client) ReadImportWithBody(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadImportRequestWithBody(c.Server, environmentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReadImport Read Import
+//
+// Reads the platform's config file from a connected GitHub repository and translates it. Without `path`
+// the platform's usual names are tried at the root; none found answers 422 import_file_missing. A Heroku
+// app.json is read with the Procfile beside it. Memory, vCPU and replicas are capped at what the organisation's
+// plan allows one service, and the report says so.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/environments/{environment_id}/imports/read (the `ReadImport` operationId).
+func (c *Client) ReadImport(ctx context.Context, environmentId openapi_types.UUID, body ReadImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadImportRequest(c.Server, environmentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PlanTemplateWithBody Plan Template
 //
 // Plans a template into the environment as a changeset (source template)
@@ -12927,6 +17419,46 @@ func (c *Client) RevealSharedVariable(ctx context.Context, environmentId openapi
 	return c.Client.Do(req)
 }
 
+// CreateVeilWithBody Create Veil
+//
+// Adds a managed Veil to the environment and deploys it. Its first key is in `key`, in full, this once.
+// A managed Veil runs on a paid plan, so the trial answers 402 plan_required.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/environments/{environment_id}/veils (the `CreateVeil` operationId).
+func (c *Client) CreateVeilWithBody(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVeilRequestWithBody(c.Server, environmentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateVeil Create Veil
+//
+// Adds a managed Veil to the environment and deploys it. Its first key is in `key`, in full, this once.
+// A managed Veil runs on a paid plan, so the trial answers 402 plan_required.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/environments/{environment_id}/veils (the `CreateVeil` operationId).
+func (c *Client) CreateVeil(ctx context.Context, environmentId openapi_types.UUID, body CreateVeilJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVeilRequest(c.Server, environmentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EstimateWithBody Estimate
 //
 // What a proposed resource, a resize or a changeset costs, as a monthly
@@ -13096,6 +17628,72 @@ func (c *Client) WithdrawGpuRequest(ctx context.Context, requestId openapi_types
 // Corresponds with GET /v1/healthz (the `Healthz` operationId).
 func (c *Client) Healthz(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHealthzRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReceiveGitPush Receive Git Push
+//
+// A service's deploy webhook, for GitLab, Bitbucket, Gitea, Forgejo or any host that sends a push webhook.
+// It needs the service's webhook secret, as GitLab's secret token, a signature of the body or a bearer token.
+//
+// Corresponds with POST /v1/hooks/git/{resource_id} (the `ReceiveGitPush` operationId).
+func (c *Client) ReceiveGitPush(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceiveGitPushRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TranslateImportWithBody Translate Import
+//
+// Translates another platform's config file into a dekka.yaml, with the same report as a Compose
+// translation: render.yaml, railway.toml or railway.json, fly.toml, Heroku's app.json or Procfile (with
+// `procfile` for the Procfile beside an app.json), DigitalOcean's app spec, vercel.json, netlify.toml, or for
+// aws an App Runner apprunner.yaml or an ECS task definition. Each service gets the memory and vCPU nearest to
+// what it ran with, uncapped, since no plan is in view here. Nothing is created, and nothing is read from the
+// other platform. A file that can't be read answers 422 invalid_import.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/imports/translate (the `TranslateImport` operationId).
+func (c *Client) TranslateImportWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTranslateImportRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TranslateImport Translate Import
+//
+// Translates another platform's config file into a dekka.yaml, with the same report as a Compose
+// translation: render.yaml, railway.toml or railway.json, fly.toml, Heroku's app.json or Procfile (with
+// `procfile` for the Procfile beside an app.json), DigitalOcean's app spec, vercel.json, netlify.toml, or for
+// aws an App Runner apprunner.yaml or an ECS task definition. Each service gets the memory and vCPU nearest to
+// what it ran with, uncapped, since no plan is in view here. Nothing is created, and nothing is read from the
+// other platform. A file that can't be read answers 422 invalid_import.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/imports/translate (the `TranslateImport` operationId).
+func (c *Client) TranslateImport(ctx context.Context, body TranslateImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTranslateImportRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -13340,7 +17938,7 @@ func (c *Client) UpdateMe(ctx context.Context, body UpdateMeJSONRequestBody, req
 
 // GetNotificationPreferences Get Notification Preferences
 //
-// Both are on until the user turns them off.
+// Each is on until the user turns it off.
 //
 // Corresponds with GET /v1/me/notifications (the `GetNotificationPreferences` operationId).
 func (c *Client) GetNotificationPreferences(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13379,6 +17977,46 @@ func (c *Client) PutNotificationPreferencesWithBody(ctx context.Context, content
 // Corresponds with PUT /v1/me/notifications (the `PutNotificationPreferences` operationId).
 func (c *Client) PutNotificationPreferences(ctx context.Context, body PutNotificationPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutNotificationPreferencesRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FinishOnboardingWithBody Finish Onboarding
+//
+// Record that the person finished or closed the welcome, with whichever answers they gave. Sending it again
+// keeps the first time and fills in answers that were left out before.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/me/onboarding (the `FinishOnboarding` operationId).
+func (c *Client) FinishOnboardingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFinishOnboardingRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FinishOnboarding Finish Onboarding
+//
+// Record that the person finished or closed the welcome, with whichever answers they gave. Sending it again
+// keeps the first time and fills in answers that were left out before.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/me/onboarding (the `FinishOnboarding` operationId).
+func (c *Client) FinishOnboarding(ctx context.Context, body FinishOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFinishOnboardingRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -13547,6 +18185,23 @@ func (c *Client) AcceptTerms(ctx context.Context, body AcceptTermsJSONRequestBod
 // Corresponds with GET /v1/operations/{operation_id} (the `GetOperation` operationId).
 func (c *Client) GetOperation(ctx context.Context, operationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOperationRequest(c.Server, operationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrganizationFeatures Organization Features
+//
+// Which features are on for this organisation, whether for everyone or for it alone.
+//
+// Corresponds with GET /v1/organizations/{org_id}/features (the `OrganizationFeatures` operationId).
+func (c *Client) OrganizationFeatures(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrganizationFeaturesRequest(c.Server, orgId)
 	if err != nil {
 		return nil, err
 	}
@@ -13781,7 +18436,12 @@ func (c *Client) CreateApiKey(ctx context.Context, orgId openapi_types.UUID, bod
 // StartBillingCheckoutWithBody Start Billing Checkout
 //
 // Starts a hosted checkout to move to a more expensive plan. Send the
-// browser to `authorization_url`; Paystack returns it to the callback.
+// browser to `authorization_url`; Paystack returns it to the callback. The
+// page takes a card or mobile money. A card renews the plan by itself, and a
+// plan paid for with mobile money is paid month by month. The organisation's
+// credit pays first: the checkout asks only for the rest, and when the credit
+// covers the whole price the plan changes at once, `paid_with_credit` is true
+// and there is no `authorization_url`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -13801,7 +18461,12 @@ func (c *Client) StartBillingCheckoutWithBody(ctx context.Context, orgId openapi
 // StartBillingCheckout Start Billing Checkout
 //
 // Starts a hosted checkout to move to a more expensive plan. Send the
-// browser to `authorization_url`; Paystack returns it to the callback.
+// browser to `authorization_url`; Paystack returns it to the callback. The
+// page takes a card or mobile money. A card renews the plan by itself, and a
+// plan paid for with mobile money is paid month by month. The organisation's
+// credit pays first: the checkout asks only for the rest, and when the credit
+// covers the whole price the plan changes at once, `paid_with_credit` is true
+// and there is no `authorization_url`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -13840,6 +18505,105 @@ func (c *Client) GetBillingCheckout(ctx context.Context, orgId openapi_types.UUI
 // Corresponds with POST /v1/orgs/{org_id}/billing/checkout/{reference}/verify (the `VerifyBillingCheckout` operationId).
 func (c *Client) VerifyBillingCheckout(ctx context.Context, orgId openapi_types.UUID, reference string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewVerifyBillingCheckoutRequest(c.Server, orgId, reference)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetCredit Get Credit
+//
+// The organisation's credit balance, which pays its invoices before any card, and its last movements.
+//
+// Corresponds with GET /v1/orgs/{org_id}/billing/credit (the `GetCredit` operationId).
+func (c *Client) GetCredit(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCreditRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetAutoTopUpWithBody Set Auto Top Up
+//
+// Turns auto top-up on or off. While on, the saved card is charged `top_up_minor` whenever the balance falls
+// below `below_minor`, at most once an hour. It needs a saved card, and saving it again resumes it after a
+// charge that failed.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/orgs/{org_id}/billing/credit/auto-top-up (the `SetAutoTopUp` operationId).
+func (c *Client) SetAutoTopUpWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetAutoTopUpRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetAutoTopUp Set Auto Top Up
+//
+// Turns auto top-up on or off. While on, the saved card is charged `top_up_minor` whenever the balance falls
+// below `below_minor`, at most once an hour. It needs a saved card, and saving it again resumes it after a
+// charge that failed.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/orgs/{org_id}/billing/credit/auto-top-up (the `SetAutoTopUp` operationId).
+func (c *Client) SetAutoTopUp(ctx context.Context, orgId openapi_types.UUID, body SetAutoTopUpJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetAutoTopUpRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartTopUpWithBody Start Top Up
+//
+// Starts a hosted checkout that adds cash to the organisation's credit, by card or mobile money. Send the
+// browser to `authorization_url`. Once paid, the credit pays any invoice left open straight away.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/credit/top-up (the `StartTopUp` operationId).
+func (c *Client) StartTopUpWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartTopUpRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartTopUp Start Top Up
+//
+// Starts a hosted checkout that adds cash to the organisation's credit, by card or mobile money. Send the
+// browser to `authorization_url`. Once paid, the credit pays any invoice left open straight away.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/credit/top-up (the `StartTopUp` operationId).
+func (c *Client) StartTopUp(ctx context.Context, orgId openapi_types.UUID, body StartTopUpJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartTopUpRequest(c.Server, orgId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -13899,6 +18663,25 @@ func (c *Client) PutBillingDetails(ctx context.Context, orgId openapi_types.UUID
 	return c.Client.Do(req)
 }
 
+// GetBillForecast Get Bill Forecast
+//
+// What the bill at the end of the current period is likely to come to: the plan's next month, usage so far,
+// and usage expected by the period's end from what is allocated now. Null for a trial, a plan Dekka set, and
+// an organisation that is locked or cancelled. Nothing is stored.
+//
+// Corresponds with GET /v1/orgs/{org_id}/billing/forecast (the `GetBillForecast` operationId).
+func (c *Client) GetBillForecast(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBillForecastRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListInvoices List Invoices
 //
 // Corresponds with GET /v1/orgs/{org_id}/billing/invoices (the `ListInvoices` operationId).
@@ -13919,6 +18702,46 @@ func (c *Client) ListInvoices(ctx context.Context, orgId openapi_types.UUID, par
 // Corresponds with GET /v1/orgs/{org_id}/billing/invoices/{invoice_id} (the `GetInvoice` operationId).
 func (c *Client) GetInvoice(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetInvoiceRequest(c.Server, orgId, invoiceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartInvoiceCheckoutWithBody Start Invoice Checkout
+//
+// Starts a hosted checkout for an open invoice, which is one no saved card could be charged for. Credit
+// pays first, and the checkout asks only for what it leaves.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/invoices/{invoice_id}/checkout (the `StartInvoiceCheckout` operationId).
+func (c *Client) StartInvoiceCheckoutWithBody(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartInvoiceCheckoutRequestWithBody(c.Server, orgId, invoiceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartInvoiceCheckout Start Invoice Checkout
+//
+// Starts a hosted checkout for an open invoice, which is one no saved card could be charged for. Credit
+// pays first, and the checkout asks only for what it leaves.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/invoices/{invoice_id}/checkout (the `StartInvoiceCheckout` operationId).
+func (c *Client) StartInvoiceCheckout(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, body StartInvoiceCheckoutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartInvoiceCheckoutRequest(c.Server, orgId, invoiceId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -13995,6 +18818,50 @@ func (c *Client) SetDefaultPaymentMethod(ctx context.Context, orgId openapi_type
 	return c.Client.Do(req)
 }
 
+// StartRenewalCheckoutWithBody Start Renewal Checkout
+//
+// Starts a hosted checkout for the next unpaid month of the plan the organization has. It is for an
+// organization that pays month by month, as with mobile money, and for one whose payment is overdue. The
+// subscription's `payment_due_at` and `payment_due_minor` say when a payment is owed and how much. A card
+// used here renews the plan by itself from then on. Credit pays first, as for a plan.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/renewal-checkout (the `StartRenewalCheckout` operationId).
+func (c *Client) StartRenewalCheckoutWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartRenewalCheckoutRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartRenewalCheckout Start Renewal Checkout
+//
+// Starts a hosted checkout for the next unpaid month of the plan the organization has. It is for an
+// organization that pays month by month, as with mobile money, and for one whose payment is overdue. The
+// subscription's `payment_due_at` and `payment_due_minor` say when a payment is owed and how much. A card
+// used here renews the plan by itself from then on. Credit pays first, as for a plan.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/renewal-checkout (the `StartRenewalCheckout` operationId).
+func (c *Client) StartRenewalCheckout(ctx context.Context, orgId openapi_types.UUID, body StartRenewalCheckoutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartRenewalCheckoutRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetSpendLimit Get Spend Limit
 //
 // Usage alerts, the hard spend limit, this period's estimate and whether the limit is reached.
@@ -14052,13 +18919,36 @@ func (c *Client) PutSpendLimit(ctx context.Context, orgId openapi_types.UUID, bo
 	return c.Client.Do(req)
 }
 
-// CancelSubscription Cancel Subscription
+// CancelSubscriptionWithBody Cancel Subscription
 //
-// Ends the paid plan when the current period ends; the org then moves to Free.
+// Ends the paid plan when the current period ends, and records why. Without another paid plan the
+// organization is then locked: its services stop and its data is deleted seven days later.
+//
+// Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/orgs/{org_id}/billing/subscription/cancel (the `CancelSubscription` operationId).
-func (c *Client) CancelSubscription(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCancelSubscriptionRequest(c.Server, orgId)
+func (c *Client) CancelSubscriptionWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCancelSubscriptionRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CancelSubscription Cancel Subscription
+//
+// Ends the paid plan when the current period ends, and records why. Without another paid plan the
+// organization is then locked: its services stop and its data is deleted seven days later.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/subscription/cancel (the `CancelSubscription` operationId).
+func (c *Client) CancelSubscription(ctx context.Context, orgId openapi_types.UUID, body CancelSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCancelSubscriptionRequest(c.Server, orgId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -14141,6 +19031,48 @@ func (c *Client) GetUpcomingInvoice(ctx context.Context, orgId openapi_types.UUI
 	return c.Client.Do(req)
 }
 
+// RequestUpgradeWithBody Request Upgrade
+//
+// Asks Dekka for a paid plan, paid by invoice, while the dashboard can't take payment. Dekka sends
+// an invoice and sets the plan once it's paid. A request holds the deletion of a locked organization's data
+// until then. Asking again changes the plan asked for.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/upgrade-request (the `RequestUpgrade` operationId).
+func (c *Client) RequestUpgradeWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRequestUpgradeRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RequestUpgrade Request Upgrade
+//
+// Asks Dekka for a paid plan, paid by invoice, while the dashboard can't take payment. Dekka sends
+// an invoice and sets the plan once it's paid. A request holds the deletion of a locked organization's data
+// until then. Asking again changes the plan asked for.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/upgrade-request (the `RequestUpgrade` operationId).
+func (c *Client) RequestUpgrade(ctx context.Context, orgId openapi_types.UUID, body RequestUpgradeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRequestUpgradeRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetUsageSummary Get Usage Summary
 //
 // Each meter for the current period: quantity, included allowance and estimated charge.
@@ -14175,6 +19107,65 @@ func (c *Client) ListUsageRecords(ctx context.Context, orgId openapi_types.UUID,
 	return c.Client.Do(req)
 }
 
+// KeepOrg Keep Org
+//
+// Keeps an organization that was set to be deleted, and starts again what the request stopped.
+//
+// Corresponds with DELETE /v1/orgs/{org_id}/deletion (the `KeepOrg` operationId).
+func (c *Client) KeepOrg(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKeepOrgRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteOrgWithBody Delete Org
+//
+// Asks for the organization to be deleted. Its services and servers stop
+// at once, and everything in it is deleted seven days later unless an owner
+// or admin keeps it first. Only a person who is signed in can ask.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/deletion (the `DeleteOrg` operationId).
+func (c *Client) DeleteOrgWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteOrgRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteOrg Delete Org
+//
+// Asks for the organization to be deleted. Its services and servers stop
+// at once, and everything in it is deleted seven days later unless an owner
+// or admin keeps it first. Only a person who is signed in can ask.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/deletion (the `DeleteOrg` operationId).
+func (c *Client) DeleteOrg(ctx context.Context, orgId openapi_types.UUID, body DeleteOrgJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteOrgRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetGithubInstallUrl Get Github Install Url
 //
 // Where to send the browser to install the GitHub App for this org. It
@@ -14198,6 +19189,26 @@ func (c *Client) GetGithubInstallUrl(ctx context.Context, orgId openapi_types.UU
 // Corresponds with GET /v1/orgs/{org_id}/github/installations (the `ListGithubInstallations` operationId).
 func (c *Client) ListGithubInstallations(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListGithubInstallationsRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnlinkGithubInstallation Unlink Github Installation
+//
+// Ends this organization's use of a GitHub account's installation. The
+// App stays installed on GitHub, and other organizations that linked it
+// keep it. Services here that build from its repositories stop building
+// until an installation that can see them is linked again.
+//
+// Corresponds with DELETE /v1/orgs/{org_id}/github/installations/{installation_id} (the `UnlinkGithubInstallation` operationId).
+func (c *Client) UnlinkGithubInstallation(ctx context.Context, orgId openapi_types.UUID, installationId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnlinkGithubInstallationRequest(c.Server, orgId, installationId)
 	if err != nil {
 		return nil, err
 	}
@@ -14379,6 +19390,78 @@ func (c *Client) CreateOrgInvitationWithBody(ctx context.Context, orgId openapi_
 // Corresponds with POST /v1/orgs/{org_id}/invitations (the `CreateOrgInvitation` operationId).
 func (c *Client) CreateOrgInvitation(ctx context.Context, orgId openapi_types.UUID, body CreateOrgInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateOrgInvitationRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// LiftOrgLockdown Lift Org Lockdown
+//
+// Lifts lockdown mode on every project of the organization that is in it.
+//
+// Corresponds with DELETE /v1/orgs/{org_id}/lockdown (the `LiftOrgLockdown` operationId).
+func (c *Client) LiftOrgLockdown(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLiftOrgLockdownRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartOrgLockdownWithBody Start Org Lockdown
+//
+// Puts every project of the organization into lockdown mode.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/lockdown (the `StartOrgLockdown` operationId).
+func (c *Client) StartOrgLockdownWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartOrgLockdownRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartOrgLockdown Start Org Lockdown
+//
+// Puts every project of the organization into lockdown mode.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/lockdown (the `StartOrgLockdown` operationId).
+func (c *Client) StartOrgLockdown(ctx context.Context, orgId openapi_types.UUID, body StartOrgLockdownJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartOrgLockdownRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListLockdowns List Lockdowns
+//
+// The organization's projects that are in lockdown mode.
+//
+// Corresponds with GET /v1/orgs/{org_id}/lockdowns (the `ListLockdowns` operationId).
+func (c *Client) ListLockdowns(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListLockdownsRequest(c.Server, orgId)
 	if err != nil {
 		return nil, err
 	}
@@ -14599,6 +19682,23 @@ func (c *Client) DeleteRegistryCredential(ctx context.Context, orgId openapi_typ
 	return c.Client.Do(req)
 }
 
+// ReadOrgSentry Read Org Sentry
+//
+// Dekka Sentry's state for every project in the organization that has it on.
+//
+// Corresponds with GET /v1/orgs/{org_id}/sentry (the `ReadOrgSentry` operationId).
+func (c *Client) ReadOrgSentry(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadOrgSentryRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListSshKeys List Ssh Keys
 //
 // Corresponds with GET /v1/orgs/{org_id}/ssh-keys (the `ListSshKeys` operationId).
@@ -14662,6 +19762,23 @@ func (c *Client) CreateSshKey(ctx context.Context, orgId openapi_types.UUID, bod
 // Corresponds with GET /v1/orgs/{org_id}/subscription (the `GetOrgSubscription` operationId).
 func (c *Client) GetOrgSubscription(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOrgSubscriptionRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListOrgVeils List Org Veils
+//
+// The organisation's Veils, newest first, with this month's scans and what each caught in the last week.
+//
+// Corresponds with GET /v1/orgs/{org_id}/veils (the `ListOrgVeils` operationId).
+func (c *Client) ListOrgVeils(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOrgVeilsRequest(c.Server, orgId)
 	if err != nil {
 		return nil, err
 	}
@@ -14943,6 +20060,84 @@ func (c *Client) PreviewAiPrivacy(ctx context.Context, projectId openapi_types.U
 	return c.Client.Do(req)
 }
 
+// ListBlocked List Blocked
+//
+// The addresses and ranges the project refuses at the ingress, the newest first. Ended blocks are left out.
+//
+// Corresponds with GET /v1/projects/{project_id}/blocked-sources (the `ListBlocked` operationId).
+func (c *Client) ListBlocked(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBlockedRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BlockSourceWithBody Block Source
+//
+// Refuses every request from an address or range to the project's web services, with 403 at the ingress,
+// within seconds. Many people can share one mobile network address, so a block may refuse others behind it.
+// Blocking a source that is already blocked gives it the new end. Needs an admin signed in to the dashboard;
+// an API key gets 403 session_required.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/projects/{project_id}/blocked-sources (the `BlockSource` operationId).
+func (c *Client) BlockSourceWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBlockSourceRequestWithBody(c.Server, projectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BlockSource Block Source
+//
+// Refuses every request from an address or range to the project's web services, with 403 at the ingress,
+// within seconds. Many people can share one mobile network address, so a block may refuse others behind it.
+// Blocking a source that is already blocked gives it the new end. Needs an admin signed in to the dashboard;
+// an API key gets 403 session_required.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/projects/{project_id}/blocked-sources (the `BlockSource` operationId).
+func (c *Client) BlockSource(ctx context.Context, projectId openapi_types.UUID, body BlockSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBlockSourceRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnblockSource Unblock Source
+//
+// Serves the source again, within seconds. Needs an admin signed in to the dashboard.
+//
+// Corresponds with DELETE /v1/projects/{project_id}/blocked-sources/{block_id} (the `UnblockSource` operationId).
+func (c *Client) UnblockSource(ctx context.Context, projectId openapi_types.UUID, blockId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnblockSourceRequest(c.Server, projectId, blockId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetCanvas Get Canvas
 //
 // Corresponds with GET /v1/projects/{project_id}/canvas (the `GetCanvas` operationId).
@@ -15047,6 +20242,12 @@ func (c *Client) CreateConnection(ctx context.Context, projectId openapi_types.U
 
 // ListProjectDeployments List Project Deployments
 //
+// The newest deployments of the project, those of deleted services
+// among them as history. With `include_deleted_services=false` the list
+// leaves out every service that is deleted or being deleted, which is what
+// a summary of the services that exist wants. `before` takes the id of
+// the last deployment of a page and returns the deployments older than it.
+//
 // Corresponds with GET /v1/projects/{project_id}/deployments (the `ListProjectDeployments` operationId).
 func (c *Client) ListProjectDeployments(ctx context.Context, projectId openapi_types.UUID, params *ListProjectDeploymentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListProjectDeploymentsRequest(c.Server, projectId, params)
@@ -15136,14 +20337,245 @@ func (c *Client) StreamProjectEvents(ctx context.Context, projectId openapi_type
 	return c.Client.Do(req)
 }
 
+// ReadIncidentReport Read Incident Report
+//
+// An incident report, with the whole of it as Markdown and as plain text to download.
+//
+// Corresponds with GET /v1/projects/{project_id}/incident-reports/{report_id} (the `ReadIncidentReport` operationId).
+func (c *Client) ReadIncidentReport(ctx context.Context, projectId openapi_types.UUID, reportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadIncidentReportRequest(c.Server, projectId, reportId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// LiftLockdown Lift Lockdown
+//
+// Lifts lockdown mode. The project's addresses reach its services again within seconds, and nothing is restarted.
+//
+// Corresponds with DELETE /v1/projects/{project_id}/lockdown (the `LiftLockdown` operationId).
+func (c *Client) LiftLockdown(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewLiftLockdownRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReadLockdown Read Lockdown
+//
+// Whether the project is in lockdown mode, and what each environment's seal covers.
+//
+// Corresponds with GET /v1/projects/{project_id}/lockdown (the `ReadLockdown` operationId).
+func (c *Client) ReadLockdown(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadLockdownRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartLockdownWithBody Start Lockdown
+//
+// Puts the project into lockdown mode. Nothing outside reaches its
+// services, databases or caches, its public addresses show the maintenance
+// page, and each service is restarted once to drop open connections.
+// Everything keeps running inside. Sending it again changes the lockdown
+// in force and restarts nothing.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/projects/{project_id}/lockdown (the `StartLockdown` operationId).
+func (c *Client) StartLockdownWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartLockdownRequestWithBody(c.Server, projectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartLockdown Start Lockdown
+//
+// Puts the project into lockdown mode. Nothing outside reaches its
+// services, databases or caches, its public addresses show the maintenance
+// page, and each service is restarted once to drop open connections.
+// Everything keeps running inside. Sending it again changes the lockdown
+// in force and restarts nothing.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/projects/{project_id}/lockdown (the `StartLockdown` operationId).
+func (c *Client) StartLockdown(ctx context.Context, projectId openapi_types.UUID, body StartLockdownJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartLockdownRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListProjectLockdowns List Project Lockdowns
+//
+// The project's lockdowns, the newest first, with the incident reports written about each.
+//
+// Corresponds with GET /v1/projects/{project_id}/lockdowns (the `ListProjectLockdowns` operationId).
+func (c *Client) ListProjectLockdowns(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListProjectLockdownsRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// WriteIncidentReport Write Incident Report
+//
+// Writes an incident report on one of the project's lockdowns, from an hour before it began until it was
+// lifted, or until now while it is in force. It sets out the lockdown, what Dekka Sentry found, the
+// project's requests and errors minute by minute, and the organization's activity in that span. It is
+// written only when an owner or an admin signed in to the dashboard asks, and only they can read it.
+//
+// Corresponds with POST /v1/projects/{project_id}/lockdowns/{lockdown_id}/report (the `WriteIncidentReport` operationId).
+func (c *Client) WriteIncidentReport(ctx context.Context, projectId openapi_types.UUID, lockdownId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewWriteIncidentReportRequest(c.Server, projectId, lockdownId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SearchLogs Search Logs
 //
-// Deployment and job run log lines in the project, newest first, paged
-// with a keyset cursor.
+// Deployment, job run and service runtime log lines in the project,
+// newest first, paged with a keyset cursor.
 //
 // Corresponds with GET /v1/projects/{project_id}/logs/search (the `SearchLogs` operationId).
 func (c *Client) SearchLogs(ctx context.Context, projectId openapi_types.UUID, params *SearchLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSearchLogsRequest(c.Server, projectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReadMaintenancePage Read Maintenance Page
+//
+// The page the project's public addresses show in lockdown mode.
+//
+// Corresponds with GET /v1/projects/{project_id}/maintenance-page (the `ReadMaintenancePage` operationId).
+func (c *Client) ReadMaintenancePage(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadMaintenancePageRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SaveMaintenancePageWithBody Save Maintenance Page
+//
+// Saves the page: Dekka's default, the project's own title, message and
+// logo, or its own HTML. It is served with a policy that runs no script. A
+// project in lockdown mode shows the new page at once.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/projects/{project_id}/maintenance-page (the `SaveMaintenancePage` operationId).
+func (c *Client) SaveMaintenancePageWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSaveMaintenancePageRequestWithBody(c.Server, projectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SaveMaintenancePage Save Maintenance Page
+//
+// Saves the page: Dekka's default, the project's own title, message and
+// logo, or its own HTML. It is served with a policy that runs no script. A
+// project in lockdown mode shows the new page at once.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/projects/{project_id}/maintenance-page (the `SaveMaintenancePage` operationId).
+func (c *Client) SaveMaintenancePage(ctx context.Context, projectId openapi_types.UUID, body SaveMaintenancePageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSaveMaintenancePageRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewMaintenancePageWithBody Preview Maintenance Page
+//
+// The page as it would be sent, without saving it.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/projects/{project_id}/maintenance-page/preview (the `PreviewMaintenancePage` operationId).
+func (c *Client) PreviewMaintenancePageWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewMaintenancePageRequestWithBody(c.Server, projectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewMaintenancePage Preview Maintenance Page
+//
+// The page as it would be sent, without saving it.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/projects/{project_id}/maintenance-page/preview (the `PreviewMaintenancePage` operationId).
+func (c *Client) PreviewMaintenancePage(ctx context.Context, projectId openapi_types.UUID, body PreviewMaintenancePageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewMaintenancePageRequest(c.Server, projectId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -15225,6 +20657,138 @@ func (c *Client) CreateResourceWithBody(ctx context.Context, projectId openapi_t
 // Corresponds with POST /v1/projects/{project_id}/resources (the `CreateResource` operationId).
 func (c *Client) CreateResource(ctx context.Context, projectId openapi_types.UUID, body CreateResourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateResourceRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReadSentry Read Sentry
+//
+// Whether Dekka Sentry is watching the project, and how many findings are open.
+//
+// Corresponds with GET /v1/projects/{project_id}/sentry (the `ReadSentry` operationId).
+func (c *Client) ReadSentry(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadSentryRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetSentryWithBody Set Sentry
+//
+// Turns Dekka Sentry on or off for the project. On, it watches every app
+// and service in the project for as long as they run, and reports what
+// looks wrong. It never stops a service and never turns on lockdown mode.
+// It needs a paid plan, and turning it off needs a person signed in to the
+// dashboard, so a stolen API key cannot silence it.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/projects/{project_id}/sentry (the `SetSentry` operationId).
+func (c *Client) SetSentryWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetSentryRequestWithBody(c.Server, projectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetSentry Set Sentry
+//
+// Turns Dekka Sentry on or off for the project. On, it watches every app
+// and service in the project for as long as they run, and reports what
+// looks wrong. It never stops a service and never turns on lockdown mode.
+// It needs a paid plan, and turning it off needs a person signed in to the
+// dashboard, so a stolen API key cannot silence it.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/projects/{project_id}/sentry (the `SetSentry` operationId).
+func (c *Client) SetSentry(ctx context.Context, projectId openapi_types.UUID, body SetSentryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetSentryRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAgents List Agents
+//
+// Each virtual server of the project, and whether the Sentry agent is installed on it and reporting.
+//
+// Corresponds with GET /v1/projects/{project_id}/sentry/agents (the `ListAgents` operationId).
+func (c *Client) ListAgents(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAgentsRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListFindings List Findings
+//
+// What Dekka Sentry has found in the project, the most recent first.
+//
+// Corresponds with GET /v1/projects/{project_id}/sentry/findings (the `ListFindings` operationId).
+func (c *Client) ListFindings(ctx context.Context, projectId openapi_types.UUID, params *ListFindingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListFindingsRequest(c.Server, projectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CloseFinding Close Finding
+//
+// Closes a finding that has been dealt with. If the same thing happens again it is a new finding.
+//
+// Corresponds with POST /v1/projects/{project_id}/sentry/findings/{finding_id}/close (the `CloseFinding` operationId).
+func (c *Client) CloseFinding(ctx context.Context, projectId openapi_types.UUID, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCloseFindingRequest(c.Server, projectId, findingId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarkExpected Mark Expected
+//
+// Says a finding is expected. Its rule stays quiet about the same subject
+// for thirty days and then speaks again, so an old answer cannot hide a new attack.
+//
+// Corresponds with POST /v1/projects/{project_id}/sentry/findings/{finding_id}/expected (the `MarkExpected` operationId).
+func (c *Client) MarkExpected(ctx context.Context, projectId openapi_types.UUID, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkExpectedRequest(c.Server, projectId, findingId)
 	if err != nil {
 		return nil, err
 	}
@@ -15416,6 +20980,24 @@ func (c *Client) CreateProjectWebhook(ctx context.Context, projectId openapi_typ
 	return c.Client.Do(req)
 }
 
+// PublicFeatures Public Features
+//
+// Which features are on for everyone, for pages anyone can open. A feature on only for some
+// organisations reads as off here.
+//
+// Corresponds with GET /v1/public/features (the `PublicFeatures` operationId).
+func (c *Client) PublicFeatures(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicFeaturesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // Readyz Readyz
 //
 // Corresponds with GET /v1/readyz (the `Readyz` operationId).
@@ -15539,6 +21121,24 @@ func (c *Client) RunResourceAction(ctx context.Context, resourceId openapi_types
 	return c.Client.Do(req)
 }
 
+// GetAppAnalytics Get App Analytics
+//
+// Visitors, page views, top pages, the sites that linked here and devices for an application, counted from its request log with no
+// script and no cookies. Crawlers and scripts are left out, and nothing personal is kept.
+//
+// Corresponds with GET /v1/resources/{resource_id}/analytics (the `GetAppAnalytics` operationId).
+func (c *Client) GetAppAnalytics(ctx context.Context, resourceId openapi_types.UUID, params *GetAppAnalyticsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAppAnalyticsRequest(c.Server, resourceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListDatabaseBackups List Database Backups
 //
 // A Postgres database's or a Redis cache's backups, newest first: the
@@ -15566,6 +21166,356 @@ func (c *Client) ListDatabaseBackups(ctx context.Context, resourceId openapi_typ
 // Corresponds with POST /v1/resources/{resource_id}/backups (the `CreateDatabaseBackup` operationId).
 func (c *Client) CreateDatabaseBackup(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateDatabaseBackupRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetBucketCors Get Bucket Cors
+//
+// The sites that may read from the bucket or upload to it from a browser, as CORS rules in the order they are tried.
+//
+// Corresponds with GET /v1/resources/{resource_id}/bucket/cors (the `GetBucketCors` operationId).
+func (c *Client) GetBucketCors(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBucketCorsRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutBucketCorsWithBody Put Bucket Cors
+//
+// Replaces the bucket's CORS rules with the ones sent. An empty list
+// removes them all, and then no browser on another site can call the bucket.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/resources/{resource_id}/bucket/cors (the `PutBucketCors` operationId).
+func (c *Client) PutBucketCorsWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutBucketCorsRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutBucketCors Put Bucket Cors
+//
+// Replaces the bucket's CORS rules with the ones sent. An empty list
+// removes them all, and then no browser on another site can call the bucket.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/resources/{resource_id}/bucket/cors (the `PutBucketCors` operationId).
+func (c *Client) PutBucketCors(ctx context.Context, resourceId openapi_types.UUID, body PutBucketCorsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutBucketCorsRequest(c.Server, resourceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetBucketImport Get Bucket Import
+//
+// The latest import into this bucket and how far it has got, or null when there has been none.
+//
+// Corresponds with GET /v1/resources/{resource_id}/bucket/import (the `GetBucketImport` operationId).
+func (c *Client) GetBucketImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBucketImportRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartBucketImportWithBody Start Bucket Import
+//
+// Starts copying another S3-compatible bucket into this one, keeping each object's content type and metadata.
+// The old bucket keeps working throughout. Once the first copy is done, sync again to copy what is new or changed,
+// and switch over when nothing writes to the old bucket any more.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/import (the `StartBucketImport` operationId).
+func (c *Client) StartBucketImportWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartBucketImportRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartBucketImport Start Bucket Import
+//
+// Starts copying another S3-compatible bucket into this one, keeping each object's content type and metadata.
+// The old bucket keeps working throughout. Once the first copy is done, sync again to copy what is new or changed,
+// and switch over when nothing writes to the old bucket any more.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/import (the `StartBucketImport` operationId).
+func (c *Client) StartBucketImport(ctx context.Context, resourceId openapi_types.UUID, body StartBucketImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartBucketImportRequest(c.Server, resourceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CancelBucketImport Cancel Bucket Import
+//
+// Stops the import without another copy. What was copied stays in this bucket.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/import/cancel (the `CancelBucketImport` operationId).
+func (c *Client) CancelBucketImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCancelBucketImportRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FinishBucketImport Finish Bucket Import
+//
+// Switches over: copies what changed one last time, then ends the import and forgets the old bucket's key.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/import/finish (the `FinishBucketImport` operationId).
+func (c *Client) FinishBucketImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFinishBucketImportRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SyncBucketImport Sync Bucket Import
+//
+// Copies again only the objects that are new or changed in the old bucket since the last copy.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/import/sync (the `SyncBucketImport` operationId).
+func (c *Client) SyncBucketImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSyncBucketImportRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListBucketKeys List Bucket Keys
+//
+// The keys people made for the bucket itself, oldest first. The keys of
+// connected services are not here; they are in each service's variables.
+//
+// Corresponds with GET /v1/resources/{resource_id}/bucket/keys (the `ListBucketKeys` operationId).
+func (c *Client) ListBucketKeys(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBucketKeysRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateBucketKeyWithBody Create Bucket Key
+//
+// Makes a key for the bucket itself, for something outside Dekka's
+// connections such as a laptop, a backup job or an app that runs somewhere
+// else. The secret is in this answer and cannot be read again. Only a
+// signed-in member can make one, never an API key.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/keys (the `CreateBucketKey` operationId).
+func (c *Client) CreateBucketKeyWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateBucketKeyRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateBucketKey Create Bucket Key
+//
+// Makes a key for the bucket itself, for something outside Dekka's
+// connections such as a laptop, a backup job or an app that runs somewhere
+// else. The secret is in this answer and cannot be read again. Only a
+// signed-in member can make one, never an API key.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/keys (the `CreateBucketKey` operationId).
+func (c *Client) CreateBucketKey(ctx context.Context, resourceId openapi_types.UUID, body CreateBucketKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateBucketKeyRequest(c.Server, resourceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeBucketKey Revoke Bucket Key
+//
+// Revokes one of the bucket's own keys at once. Whatever used it is
+// refused from then on, and the key cannot be brought back.
+//
+// Corresponds with DELETE /v1/resources/{resource_id}/bucket/keys/{key_id} (the `RevokeBucketKey` operationId).
+func (c *Client) RevokeBucketKey(ctx context.Context, resourceId openapi_types.UUID, keyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeBucketKeyRequest(c.Server, resourceId, keyId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateBucketLinkWithBody Create Bucket Link
+//
+// A link that reads (`GET`) or writes (`PUT`) one object until it
+// expires, with no other credential. Anyone who has the link can use it, so
+// give it the shortest life that does the job. A link to read an object
+// that is not there is still made, and answers 404 when opened.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/links (the `CreateBucketLink` operationId).
+func (c *Client) CreateBucketLinkWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateBucketLinkRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateBucketLink Create Bucket Link
+//
+// A link that reads (`GET`) or writes (`PUT`) one object until it
+// expires, with no other credential. Anyone who has the link can use it, so
+// give it the shortest life that does the job. A link to read an object
+// that is not there is still made, and answers 404 when opened.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/links (the `CreateBucketLink` operationId).
+func (c *Client) CreateBucketLink(ctx context.Context, resourceId openapi_types.UUID, body CreateBucketLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateBucketLinkRequest(c.Server, resourceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListBucketObjects List Bucket Objects
+//
+// One page of what a bucket holds under `prefix`, read as folders: the
+// folders one level down, then the objects beside them, in key order. Pass
+// a folder back as `prefix` to open it.
+//
+// Corresponds with GET /v1/resources/{resource_id}/bucket/objects (the `ListBucketObjects` operationId).
+func (c *Client) ListBucketObjects(ctx context.Context, resourceId openapi_types.UUID, params *ListBucketObjectsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBucketObjectsRequest(c.Server, resourceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteBucketObjectsWithBody Delete Bucket Objects
+//
+// Deletes the objects named in `keys` and everything under each folder
+// in `prefixes`. Nothing deleted can be brought back.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/objects/delete (the `DeleteBucketObjects` operationId).
+func (c *Client) DeleteBucketObjectsWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteBucketObjectsRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteBucketObjects Delete Bucket Objects
+//
+// Deletes the objects named in `keys` and everything under each folder
+// in `prefixes`. Nothing deleted can be brought back.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/objects/delete (the `DeleteBucketObjects` operationId).
+func (c *Client) DeleteBucketObjects(ctx context.Context, resourceId openapi_types.UUID, body DeleteBucketObjectsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteBucketObjectsRequest(c.Server, resourceId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -15994,6 +21944,112 @@ func (c *Client) RevealEnvVar(ctx context.Context, resourceId openapi_types.UUID
 	return c.Client.Do(req)
 }
 
+// GetGitSource Get Git Source
+//
+// The deploy webhook address of a service built from a Git repository address, and whether it has an access token.
+//
+// Corresponds with GET /v1/resources/{resource_id}/git-source (the `GetGitSource` operationId).
+func (c *Client) GetGitSource(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetGitSourceRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ClearGitToken Clear Git Token
+//
+// Removes the access token, so the repository is cloned without one.
+//
+// Corresponds with DELETE /v1/resources/{resource_id}/git-source/token (the `ClearGitToken` operationId).
+func (c *Client) ClearGitToken(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewClearGitTokenRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetGitTokenWithBody Set Git Token
+//
+// Sets the access token Dekka clones a private repository with. It is sealed and never shown again.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/resources/{resource_id}/git-source/token (the `SetGitToken` operationId).
+func (c *Client) SetGitTokenWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetGitTokenRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetGitToken Set Git Token
+//
+// Sets the access token Dekka clones a private repository with. It is sealed and never shown again.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/resources/{resource_id}/git-source/token (the `SetGitToken` operationId).
+func (c *Client) SetGitToken(ctx context.Context, resourceId openapi_types.UUID, body SetGitTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetGitTokenRequest(c.Server, resourceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevealWebhookSecret Reveal Webhook Secret
+//
+// The deploy webhook's secret, to paste into the Git host. Every reveal is audited.
+//
+// Corresponds with POST /v1/resources/{resource_id}/git-source/webhook-secret (the `RevealWebhookSecret` operationId).
+func (c *Client) RevealWebhookSecret(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevealWebhookSecretRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RotateGitWebhookSecret Rotate Git Webhook Secret
+//
+// Replaces the deploy webhook's secret. Pushes signed with the old one are refused from now on.
+//
+// Corresponds with POST /v1/resources/{resource_id}/git-source/webhook-secret/rotate (the `RotateGitWebhookSecret` operationId).
+func (c *Client) RotateGitWebhookSecret(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRotateGitWebhookSecretRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetResourceHttpLogs Get Resource Http Logs
 //
 // HTTP request logs for an application, read from the engine, oldest
@@ -16012,9 +22068,106 @@ func (c *Client) GetResourceHttpLogs(ctx context.Context, resourceId openapi_typ
 	return c.Client.Do(req)
 }
 
+// GetImport Get Import
+//
+// The latest import into this database and how far it has got, or null when there has been none.
+//
+// Corresponds with GET /v1/resources/{resource_id}/import (the `GetImport` operationId).
+func (c *Client) GetImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetImportRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartImportWithBody Start Import
+//
+// Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
+// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
+// when the old database doesn't allow replication. The old database keeps working throughout.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
+func (c *Client) StartImportWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartImportRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartImport Start Import
+//
+// Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
+// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
+// when the old database doesn't allow replication. The old database keeps working throughout.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
+func (c *Client) StartImport(ctx context.Context, resourceId openapi_types.UUID, body StartImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartImportRequest(c.Server, resourceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CancelImport Cancel Import
+//
+// Stops the import without switching over. What was copied stays in this database.
+//
+// Corresponds with POST /v1/resources/{resource_id}/import/cancel (the `CancelImport` operationId).
+func (c *Client) CancelImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCancelImportRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FinishImport Finish Import
+//
+// Switches over, once writes to the old database have stopped: Dekka waits until its copy has caught up,
+// sets each sequence to the old database's value, and ends the replication. A copy made by a dump is made
+// once more.
+//
+// Corresponds with POST /v1/resources/{resource_id}/import/finish (the `FinishImport` operationId).
+func (c *Client) FinishImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFinishImportRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetResourceLogs Get Resource Logs
 //
-// Runtime logs, read from the engine.
+// Runtime logs, read from the engine, oldest first after `after`. A
+// reader that wants the latest output starts with `tail` and then follows
+// with `after=next_after`.
 //
 // Corresponds with GET /v1/resources/{resource_id}/logs (the `GetResourceLogs` operationId).
 func (c *Client) GetResourceLogs(ctx context.Context, resourceId openapi_types.UUID, params *GetResourceLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16046,9 +22199,73 @@ func (c *Client) GetResourceMetrics(ctx context.Context, resourceId openapi_type
 	return c.Client.Do(req)
 }
 
+// RemoveResourcePassword Remove Resource Password
+//
+// Stops asking visitors for a password, so anyone can open the site again. Removing one that isn't set
+// changes nothing.
+//
+// Corresponds with DELETE /v1/resources/{resource_id}/password (the `RemoveResourcePassword` operationId).
+func (c *Client) RemoveResourcePassword(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveResourcePasswordRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetResourcePasswordWithBody Set Resource Password
+//
+// Asks every visitor to an application's addresses for a password before the site loads, checked at the
+// ingress before a request reaches the service. Setting it again replaces it. The password is stored hashed
+// and never shown, and a running service gets it within a minute without a deploy. Only an application can
+// have one (422 not_an_application).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/resources/{resource_id}/password (the `SetResourcePassword` operationId).
+func (c *Client) SetResourcePasswordWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetResourcePasswordRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetResourcePassword Set Resource Password
+//
+// Asks every visitor to an application's addresses for a password before the site loads, checked at the
+// ingress before a request reaches the service. Setting it again replaces it. The password is stored hashed
+// and never shown, and a running service gets it within a minute without a deploy. Only an application can
+// have one (422 not_an_application).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/resources/{resource_id}/password (the `SetResourcePassword` operationId).
+func (c *Client) SetResourcePassword(ctx context.Context, resourceId openapi_types.UUID, body SetResourcePasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetResourcePasswordRequest(c.Server, resourceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListRedisKeys List Redis Keys
 //
-// A page of keys matching `pattern` (glob syntax), read with SCAN.
+// A page of keys matching `pattern` (glob syntax), read with SCAN. Each
+// key comes with the start of its value, which can be a session or a code,
+// so this needs the role the SQL console needs and is audited as it is.
 //
 // Corresponds with GET /v1/resources/{resource_id}/redis/keys (the `ListRedisKeys` operationId).
 func (c *Client) ListRedisKeys(ctx context.Context, resourceId openapi_types.UUID, params *ListRedisKeysParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16164,6 +22381,197 @@ func (c *Client) CreateJobRun(ctx context.Context, resourceId openapi_types.UUID
 	return c.Client.Do(req)
 }
 
+// ShareDatabaseOwnership Share Database Ownership
+//
+// Has every service connected to a Postgres database create its objects as the database's owner, `app`, and
+// hands `app` what each one created before, so every connected service can use and migrate every table. A
+// connection made since this arrived does so already, and running it again is harmless. Each table is locked
+// for a moment while it changes hands. The operation fails with `share_incomplete`, naming each service whose
+// connection could not be changed, and the others stay changed.
+//
+// Corresponds with POST /v1/resources/{resource_id}/share-ownership (the `ShareDatabaseOwnership` operationId).
+func (c *Client) ShareDatabaseOwnership(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewShareDatabaseOwnershipRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAppTraffic Get App Traffic
+//
+// An application's traffic over the last `days`: requests by status class and response time percentiles
+// over time, the hours of the week requests arrive in, visitors, top pages and the sites that linked here,
+// all counted from its request log on the platform, with nothing personal kept.
+//
+// Corresponds with GET /v1/resources/{resource_id}/traffic (the `GetAppTraffic` operationId).
+func (c *Client) GetAppTraffic(ctx context.Context, resourceId openapi_types.UUID, params *GetAppTrafficParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAppTrafficRequest(c.Server, resourceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetVeil Get Veil
+//
+// Corresponds with GET /v1/resources/{resource_id}/veil (the `GetVeil` operationId).
+func (c *Client) GetVeil(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVeilRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateVeilWithBody Update Veil
+//
+// Changes the fields sent and redeploys the Veil with them. A policy is checked by Veil first and
+// refused with 422 invalid_policy, naming each error's path. Saving policy_yaml makes it the policy that
+// runs and clears policy_rules.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/resources/{resource_id}/veil (the `UpdateVeil` operationId).
+func (c *Client) UpdateVeilWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVeilRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateVeil Update Veil
+//
+// Changes the fields sent and redeploys the Veil with them. A policy is checked by Veil first and
+// refused with 422 invalid_policy, naming each error's path. Saving policy_yaml makes it the policy that
+// runs and clears policy_rules.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/resources/{resource_id}/veil (the `UpdateVeil` operationId).
+func (c *Client) UpdateVeil(ctx context.Context, resourceId openapi_types.UUID, body UpdateVeilJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVeilRequest(c.Server, resourceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VeilFindings Veil Findings
+//
+// The details the Veil caught, newest first, read from the Veil itself as they are asked for. Dekka
+// neither stores nor logs them. Page with `before=next_before`. 503 veil_unreachable when the Veil can't be
+// reached.
+//
+// Corresponds with GET /v1/resources/{resource_id}/veil/findings (the `VeilFindings` operationId).
+func (c *Client) VeilFindings(ctx context.Context, resourceId openapi_types.UUID, params *VeilFindingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVeilFindingsRequest(c.Server, resourceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VeilInsights Veil Insights
+//
+// Counts from the Veil's hourly reports, read every ten minutes. Never a value it caught.
+//
+// Corresponds with GET /v1/resources/{resource_id}/veil/insights (the `VeilInsights` operationId).
+func (c *Client) VeilInsights(ctx context.Context, resourceId openapi_types.UUID, params *VeilInsightsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVeilInsightsRequest(c.Server, resourceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateVeilKeyWithBody Create Veil Key
+//
+// A new key for the Veil, in full in `key` this once, and only its prefix afterwards. The Veil is
+// redeployed so it accepts the key.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/veil/keys (the `CreateVeilKey` operationId).
+func (c *Client) CreateVeilKeyWithBody(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVeilKeyRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateVeilKey Create Veil Key
+//
+// A new key for the Veil, in full in `key` this once, and only its prefix afterwards. The Veil is
+// redeployed so it accepts the key.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/resources/{resource_id}/veil/keys (the `CreateVeilKey` operationId).
+func (c *Client) CreateVeilKey(ctx context.Context, resourceId openapi_types.UUID, body CreateVeilKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVeilKeyRequest(c.Server, resourceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeVeilKey Revoke Veil Key
+//
+// Revokes a key, and redeploys the Veil so it stops accepting it. Services connected to the Veil are
+// given its first key that is still live.
+//
+// Corresponds with DELETE /v1/resources/{resource_id}/veil/keys/{key_id} (the `RevokeVeilKey` operationId).
+func (c *Client) RevokeVeilKey(ctx context.Context, resourceId openapi_types.UUID, keyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeVeilKeyRequest(c.Server, resourceId, keyId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetVolume Get Volume
 //
 // The service's volume, or null when it has none.
@@ -16260,6 +22668,86 @@ func (c *Client) GetServer(ctx context.Context, serverId openapi_types.UUID, req
 // Corresponds with POST /v1/servers/{server_id}/actions/{action} (the `RunServerAction` operationId).
 func (c *Client) RunServerAction(ctx context.Context, serverId openapi_types.UUID, action RunServerActionParamsAction, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRunServerActionRequest(c.Server, serverId, action)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PayForServer Pay For Server
+//
+// Starts a checkout for what a server paid for a month ahead owes: its first month while it waits to be
+// made, or its next month when it is paid by hand or its month has ended unpaid. Send the browser to
+// `checkout_url`. A server stopped for an unpaid month starts again once it is paid for.
+//
+// Corresponds with POST /v1/servers/{server_id}/checkout (the `PayForServer` operationId).
+func (c *Client) PayForServer(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPayForServerRequest(c.Server, serverId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetServerDomains Get Server Domains
+//
+// A server's domains with the state of each one's certificate: active, issuing while the certificate is
+// being obtained, or waiting_for_dns until the domain's A record points at the server. Dekka asks for a missing
+// certificate again by itself, every quarter hour at most.
+//
+// Corresponds with GET /v1/servers/{server_id}/domains (the `GetServerDomains` operationId).
+func (c *Client) GetServerDomains(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetServerDomainsRequest(c.Server, serverId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetServerDomainsWithBody Set Server Domains
+//
+// Replaces the domains a server answers on. Each domain reaches one of the ports the server publishes, and
+// answers over HTTPS once its DNS has an A record pointing at the server's public address. A domain that
+// something else on Dekka answers on is refused with 409 domain_taken.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/servers/{server_id}/domains (the `SetServerDomains` operationId).
+func (c *Client) SetServerDomainsWithBody(ctx context.Context, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetServerDomainsRequestWithBody(c.Server, serverId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetServerDomains Set Server Domains
+//
+// Replaces the domains a server answers on. Each domain reaches one of the ports the server publishes, and
+// answers over HTTPS once its DNS has an A record pointing at the server's public address. A domain that
+// something else on Dekka answers on is refused with 409 domain_taken.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/servers/{server_id}/domains (the `SetServerDomains` operationId).
+func (c *Client) SetServerDomains(ctx context.Context, serverId openapi_types.UUID, body SetServerDomainsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetServerDomainsRequest(c.Server, serverId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -16388,6 +22876,45 @@ func (c *Client) SetServerRootPasswordWithBody(ctx context.Context, serverId ope
 // Corresponds with PUT /v1/servers/{server_id}/root-password (the `SetServerRootPassword` operationId).
 func (c *Client) SetServerRootPassword(ctx context.Context, serverId openapi_types.UUID, body SetServerRootPasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetServerRootPasswordRequest(c.Server, serverId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveAgent Remove Agent
+//
+// Forgets a server's agent, so that its token stops working. It needs a
+// person signed in to the dashboard.
+//
+// Corresponds with DELETE /v1/servers/{server_id}/sentry-agent (the `RemoveAgent` operationId).
+func (c *Client) RemoveAgent(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveAgentRequest(c.Server, serverId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IssueAgentCode Issue Agent Code
+//
+// Makes a one-time code for installing the Sentry agent on a virtual
+// server, with the command to run there. The agent reports the programs
+// running on the server, its listening ports and its sign-ins once a
+// minute. It sends no command-line arguments, takes no commands and opens
+// no port. Running the command again on a server replaces its token.
+//
+// Corresponds with POST /v1/servers/{server_id}/sentry-agent (the `IssueAgentCode` operationId).
+func (c *Client) IssueAgentCode(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIssueAgentCodeRequest(c.Server, serverId)
 	if err != nil {
 		return nil, err
 	}
@@ -16682,6 +23209,40 @@ func (c *Client) GetSupportTicket(ctx context.Context, ticketId openapi_types.UU
 	return c.Client.Do(req)
 }
 
+// StopSharingWithSupport Stop Sharing With Support
+//
+// Corresponds with DELETE /v1/support/tickets/{ticket_id}/access (the `StopSharingWithSupport` operationId).
+func (c *Client) StopSharingWithSupport(ctx context.Context, ticketId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStopSharingWithSupportRequest(c.Server, ticketId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ShareWithSupport Share With Support
+//
+// Lets Dekka's staff look at the request's organisation for 24 hours, read only and with variables'
+// values hidden. It ends sooner when stopped or when the request is closed. Only a person signed in to
+// the dashboard can give it, never an API key.
+//
+// Corresponds with POST /v1/support/tickets/{ticket_id}/access (the `ShareWithSupport` operationId).
+func (c *Client) ShareWithSupport(ctx context.Context, ticketId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewShareWithSupportRequest(c.Server, ticketId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CloseSupportTicket Close Support Ticket
 //
 // Corresponds with POST /v1/support/tickets/{ticket_id}/close (the `CloseSupportTicket` operationId).
@@ -16735,6 +23296,41 @@ func (c *Client) ReplySupportTicket(ctx context.Context, ticketId openapi_types.
 	return c.Client.Do(req)
 }
 
+// UnreadSupport Unread Support
+//
+// How many of the person's requests have a reply from Dekka they haven't opened, for the sidebar's count.
+//
+// Corresponds with GET /v1/support/unread (the `UnreadSupport` operationId).
+func (c *Client) UnreadSupport(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnreadSupportRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VeilEntities Veil Entities
+//
+// The kinds of detail Veil finds, as Veil lists them, for choosing what a policy does with each.
+// Answers 404 unless managed Veil is on for the organisation named, or for one the caller belongs to.
+//
+// Corresponds with GET /v1/veil/entities (the `VeilEntities` operationId).
+func (c *Client) VeilEntities(ctx context.Context, params *VeilEntitiesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVeilEntitiesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DeleteVolume Delete Volume
 //
 // Starts deleting the volume and its data. It disappears once the engine confirms.
@@ -16778,6 +23374,84 @@ func (c *Client) ListVolumeBackups(ctx context.Context, volumeId openapi_types.U
 // Corresponds with POST /v1/volumes/{volume_id}/backups (the `CreateVolumeBackup` operationId).
 func (c *Client) CreateVolumeBackup(ctx context.Context, volumeId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateVolumeBackupRequest(c.Server, volumeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetVolumeImport Get Volume Import
+//
+// The latest import into this volume, or null when there has been none.
+//
+// Corresponds with GET /v1/volumes/{volume_id}/import (the `GetVolumeImport` operationId).
+func (c *Client) GetVolumeImport(ctx context.Context, volumeId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVolumeImportRequest(c.Server, volumeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartVolumeImportWithBody Start Volume Import
+//
+// Fills the volume from a .tar.gz, replacing what it holds. From a link, Dekka stops the service, fetches and
+// unpacks the archive and starts the service again. For an upload, the answer carries a link to send the archive
+// to, and POST .../import/{import_id}/start unpacks it once it is there. If the archive can't be fetched or
+// unpacked, the volume is left as it was.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/volumes/{volume_id}/import (the `StartVolumeImport` operationId).
+func (c *Client) StartVolumeImportWithBody(ctx context.Context, volumeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartVolumeImportRequestWithBody(c.Server, volumeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartVolumeImport Start Volume Import
+//
+// Fills the volume from a .tar.gz, replacing what it holds. From a link, Dekka stops the service, fetches and
+// unpacks the archive and starts the service again. For an upload, the answer carries a link to send the archive
+// to, and POST .../import/{import_id}/start unpacks it once it is there. If the archive can't be fetched or
+// unpacked, the volume is left as it was.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/volumes/{volume_id}/import (the `StartVolumeImport` operationId).
+func (c *Client) StartVolumeImport(ctx context.Context, volumeId openapi_types.UUID, body StartVolumeImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartVolumeImportRequest(c.Server, volumeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartVolumeUpload Start Volume Upload
+//
+// Unpacks an uploaded archive into the volume, once the upload has finished.
+//
+// Corresponds with POST /v1/volumes/{volume_id}/import/{import_id}/start (the `StartVolumeUpload` operationId).
+func (c *Client) StartVolumeUpload(ctx context.Context, volumeId openapi_types.UUID, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartVolumeUploadRequest(c.Server, volumeId, importId)
 	if err != nil {
 		return nil, err
 	}
@@ -16942,6 +23616,86 @@ func (c *Client) TestWebhook(ctx context.Context, webhookId openapi_types.UUID, 
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// NewEnrolAgentRequest calls the generic EnrolAgent builder with application/json body
+func NewEnrolAgentRequest(server string, body EnrolAgentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEnrolAgentRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewEnrolAgentRequestWithBody constructs an http.Request for the EnrolAgent method, with any body, and a specified content type
+func NewEnrolAgentRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/agent/v1/enrol")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAgentReportRequest calls the generic AgentReport builder with application/json body
+func NewAgentReportRequest(server string, body AgentReportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAgentReportRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAgentReportRequestWithBody constructs an http.Request for the AgentReport method, with any body, and a specified content type
+func NewAgentReportRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/agent/v1/report")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
 }
 
 // NewCreateSpeechRequest calls the generic CreateSpeech builder with application/json body
@@ -19795,6 +26549,100 @@ func NewReplaceEnvironmentFirewallRequestWithBody(server string, environmentId o
 	return req, nil
 }
 
+// NewPlanImportRequest calls the generic PlanImport builder with application/json body
+func NewPlanImportRequest(server string, environmentId openapi_types.UUID, body PlanImportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPlanImportRequestWithBody(server, environmentId, "application/json", bodyReader)
+}
+
+// NewPlanImportRequestWithBody constructs an http.Request for the PlanImport method, with any body, and a specified content type
+func NewPlanImportRequestWithBody(server string, environmentId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment_id", environmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/environments/%s/imports/plan", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReadImportRequest calls the generic ReadImport builder with application/json body
+func NewReadImportRequest(server string, environmentId openapi_types.UUID, body ReadImportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReadImportRequestWithBody(server, environmentId, "application/json", bodyReader)
+}
+
+// NewReadImportRequestWithBody constructs an http.Request for the ReadImport method, with any body, and a specified content type
+func NewReadImportRequestWithBody(server string, environmentId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment_id", environmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/environments/%s/imports/read", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewPlanTemplateRequest calls the generic PlanTemplate builder with application/json body
 func NewPlanTemplateRequest(server string, environmentId openapi_types.UUID, templateId string, body PlanTemplateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -20123,6 +26971,53 @@ func NewRevealSharedVariableRequest(server string, environmentId openapi_types.U
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewCreateVeilRequest calls the generic CreateVeil builder with application/json body
+func NewCreateVeilRequest(server string, environmentId openapi_types.UUID, body CreateVeilJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateVeilRequestWithBody(server, environmentId, "application/json", bodyReader)
+}
+
+// NewCreateVeilRequestWithBody constructs an http.Request for the CreateVeil method, with any body, and a specified content type
+func NewCreateVeilRequestWithBody(server string, environmentId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment_id", environmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/environments/%s/veils", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -20530,6 +27425,80 @@ func NewHealthzRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewReceiveGitPushRequest constructs an http.Request for the ReceiveGitPush method
+func NewReceiveGitPushRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/hooks/git/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTranslateImportRequest calls the generic TranslateImport builder with application/json body
+func NewTranslateImportRequest(server string, body TranslateImportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTranslateImportRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewTranslateImportRequestWithBody constructs an http.Request for the TranslateImport method, with any body, and a specified content type
+func NewTranslateImportRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/imports/translate")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -20998,6 +27967,46 @@ func NewPutNotificationPreferencesRequestWithBody(server string, contentType str
 	return req, nil
 }
 
+// NewFinishOnboardingRequest calls the generic FinishOnboarding builder with application/json body
+func NewFinishOnboardingRequest(server string, body FinishOnboardingJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFinishOnboardingRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewFinishOnboardingRequestWithBody constructs an http.Request for the FinishOnboarding method, with any body, and a specified content type
+func NewFinishOnboardingRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/onboarding")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListMyPasskeysRequest constructs an http.Request for the ListMyPasskeys method
 func NewListMyPasskeysRequest(server string) (*http.Request, error) {
 	var err error
@@ -21244,6 +28253,40 @@ func NewGetOperationRequest(server string, operationId openapi_types.UUID) (*htt
 	}
 
 	operationPath := fmt.Sprintf("/v1/operations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOrganizationFeaturesRequest constructs an http.Request for the OrganizationFeatures method
+func NewOrganizationFeaturesRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/organizations/%s/features", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -21900,6 +28943,134 @@ func NewVerifyBillingCheckoutRequest(server string, orgId openapi_types.UUID, re
 	return req, nil
 }
 
+// NewGetCreditRequest constructs an http.Request for the GetCredit method
+func NewGetCreditRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/billing/credit", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetAutoTopUpRequest calls the generic SetAutoTopUp builder with application/json body
+func NewSetAutoTopUpRequest(server string, orgId openapi_types.UUID, body SetAutoTopUpJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetAutoTopUpRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewSetAutoTopUpRequestWithBody constructs an http.Request for the SetAutoTopUp method, with any body, and a specified content type
+func NewSetAutoTopUpRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/billing/credit/auto-top-up", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewStartTopUpRequest calls the generic StartTopUp builder with application/json body
+func NewStartTopUpRequest(server string, orgId openapi_types.UUID, body StartTopUpJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewStartTopUpRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewStartTopUpRequestWithBody constructs an http.Request for the StartTopUp method, with any body, and a specified content type
+func NewStartTopUpRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/billing/credit/top-up", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetBillingDetailsRequest constructs an http.Request for the GetBillingDetails method
 func NewGetBillingDetailsRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -21977,6 +29148,40 @@ func NewPutBillingDetailsRequestWithBody(server string, orgId openapi_types.UUID
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetBillForecastRequest constructs an http.Request for the GetBillForecast method
+func NewGetBillForecastRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/billing/forecast", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -22091,6 +29296,60 @@ func NewGetInvoiceRequest(server string, orgId openapi_types.UUID, invoiceId ope
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewStartInvoiceCheckoutRequest calls the generic StartInvoiceCheckout builder with application/json body
+func NewStartInvoiceCheckoutRequest(server string, orgId openapi_types.UUID, invoiceId openapi_types.UUID, body StartInvoiceCheckoutJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewStartInvoiceCheckoutRequestWithBody(server, orgId, invoiceId, "application/json", bodyReader)
+}
+
+// NewStartInvoiceCheckoutRequestWithBody constructs an http.Request for the StartInvoiceCheckout method, with any body, and a specified content type
+func NewStartInvoiceCheckoutRequestWithBody(server string, orgId openapi_types.UUID, invoiceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "invoice_id", invoiceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/billing/invoices/%s/checkout", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -22252,6 +29511,53 @@ func NewSetDefaultPaymentMethodRequest(server string, orgId openapi_types.UUID, 
 	return req, nil
 }
 
+// NewStartRenewalCheckoutRequest calls the generic StartRenewalCheckout builder with application/json body
+func NewStartRenewalCheckoutRequest(server string, orgId openapi_types.UUID, body StartRenewalCheckoutJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewStartRenewalCheckoutRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewStartRenewalCheckoutRequestWithBody constructs an http.Request for the StartRenewalCheckout method, with any body, and a specified content type
+func NewStartRenewalCheckoutRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/billing/renewal-checkout", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetSpendLimitRequest constructs an http.Request for the GetSpendLimit method
 func NewGetSpendLimitRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -22333,8 +29639,19 @@ func NewPutSpendLimitRequestWithBody(server string, orgId openapi_types.UUID, co
 	return req, nil
 }
 
-// NewCancelSubscriptionRequest constructs an http.Request for the CancelSubscription method
-func NewCancelSubscriptionRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+// NewCancelSubscriptionRequest calls the generic CancelSubscription builder with application/json body
+func NewCancelSubscriptionRequest(server string, orgId openapi_types.UUID, body CancelSubscriptionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCancelSubscriptionRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewCancelSubscriptionRequestWithBody constructs an http.Request for the CancelSubscription method, with any body, and a specified content type
+func NewCancelSubscriptionRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -22359,10 +29676,12 @@ func NewCancelSubscriptionRequest(server string, orgId openapi_types.UUID) (*htt
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -22482,6 +29801,53 @@ func NewGetUpcomingInvoiceRequest(server string, orgId openapi_types.UUID) (*htt
 	return req, nil
 }
 
+// NewRequestUpgradeRequest calls the generic RequestUpgrade builder with application/json body
+func NewRequestUpgradeRequest(server string, orgId openapi_types.UUID, body RequestUpgradeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRequestUpgradeRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewRequestUpgradeRequestWithBody constructs an http.Request for the RequestUpgrade method, with any body, and a specified content type
+func NewRequestUpgradeRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/billing/upgrade-request", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetUsageSummaryRequest constructs an http.Request for the GetUsageSummary method
 func NewGetUsageSummaryRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -22589,6 +29955,87 @@ func NewListUsageRecordsRequest(server string, orgId openapi_types.UUID, params 
 	return req, nil
 }
 
+// NewKeepOrgRequest constructs an http.Request for the KeepOrg method
+func NewKeepOrgRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/deletion", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteOrgRequest calls the generic DeleteOrg builder with application/json body
+func NewDeleteOrgRequest(server string, orgId openapi_types.UUID, body DeleteOrgJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDeleteOrgRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewDeleteOrgRequestWithBody constructs an http.Request for the DeleteOrg method, with any body, and a specified content type
+func NewDeleteOrgRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/deletion", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetGithubInstallUrlRequest constructs an http.Request for the GetGithubInstallUrl method
 func NewGetGithubInstallUrlRequest(server string, orgId openapi_types.UUID, params *GetGithubInstallUrlParams) (*http.Request, error) {
 	var err error
@@ -22677,6 +30124,47 @@ func NewListGithubInstallationsRequest(server string, orgId openapi_types.UUID) 
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUnlinkGithubInstallationRequest constructs an http.Request for the UnlinkGithubInstallation method
+func NewUnlinkGithubInstallationRequest(server string, orgId openapi_types.UUID, installationId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "installation_id", installationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/github/installations/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -22923,6 +30411,121 @@ func NewCreateOrgInvitationRequestWithBody(server string, orgId openapi_types.UU
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewLiftOrgLockdownRequest constructs an http.Request for the LiftOrgLockdown method
+func NewLiftOrgLockdownRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/lockdown", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewStartOrgLockdownRequest calls the generic StartOrgLockdown builder with application/json body
+func NewStartOrgLockdownRequest(server string, orgId openapi_types.UUID, body StartOrgLockdownJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewStartOrgLockdownRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewStartOrgLockdownRequestWithBody constructs an http.Request for the StartOrgLockdown method, with any body, and a specified content type
+func NewStartOrgLockdownRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/lockdown", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListLockdownsRequest constructs an http.Request for the ListLockdowns method
+func NewListLockdownsRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/lockdowns", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -23293,6 +30896,40 @@ func NewDeleteRegistryCredentialRequest(server string, orgId openapi_types.UUID,
 	return req, nil
 }
 
+// NewReadOrgSentryRequest constructs an http.Request for the ReadOrgSentry method
+func NewReadOrgSentryRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/sentry", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListSshKeysRequest constructs an http.Request for the ListSshKeys method
 func NewListSshKeysRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -23391,6 +31028,40 @@ func NewGetOrgSubscriptionRequest(server string, orgId openapi_types.UUID) (*htt
 	}
 
 	operationPath := fmt.Sprintf("/v1/orgs/%s/subscription", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListOrgVeilsRequest constructs an http.Request for the ListOrgVeils method
+func NewListOrgVeilsRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/veils", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -23834,6 +31505,128 @@ func NewPreviewAiPrivacyRequestWithBody(server string, projectId openapi_types.U
 	return req, nil
 }
 
+// NewListBlockedRequest constructs an http.Request for the ListBlocked method
+func NewListBlockedRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/blocked-sources", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewBlockSourceRequest calls the generic BlockSource builder with application/json body
+func NewBlockSourceRequest(server string, projectId openapi_types.UUID, body BlockSourceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewBlockSourceRequestWithBody(server, projectId, "application/json", bodyReader)
+}
+
+// NewBlockSourceRequestWithBody constructs an http.Request for the BlockSource method, with any body, and a specified content type
+func NewBlockSourceRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/blocked-sources", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUnblockSourceRequest constructs an http.Request for the UnblockSource method
+func NewUnblockSourceRequest(server string, projectId openapi_types.UUID, blockId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "block_id", blockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/blocked-sources/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetCanvasRequest constructs an http.Request for the GetCanvas method
 func NewGetCanvasRequest(server string, projectId openapi_types.UUID, params *GetCanvasParams) (*http.Request, error) {
 	var err error
@@ -24097,6 +31890,30 @@ func NewListProjectDeploymentsRequest(server string, projectId openapi_types.UUI
 
 		}
 
+		if params.IncludeDeletedServices != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_deleted_services", *params.IncludeDeletedServices, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Before != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -24219,6 +32036,237 @@ func NewStreamProjectEventsRequest(server string, projectId openapi_types.UUID) 
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReadIncidentReportRequest constructs an http.Request for the ReadIncidentReport method
+func NewReadIncidentReportRequest(server string, projectId openapi_types.UUID, reportId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "report_id", reportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/incident-reports/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewLiftLockdownRequest constructs an http.Request for the LiftLockdown method
+func NewLiftLockdownRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/lockdown", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReadLockdownRequest constructs an http.Request for the ReadLockdown method
+func NewReadLockdownRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/lockdown", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewStartLockdownRequest calls the generic StartLockdown builder with application/json body
+func NewStartLockdownRequest(server string, projectId openapi_types.UUID, body StartLockdownJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewStartLockdownRequestWithBody(server, projectId, "application/json", bodyReader)
+}
+
+// NewStartLockdownRequestWithBody constructs an http.Request for the StartLockdown method, with any body, and a specified content type
+func NewStartLockdownRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/lockdown", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListProjectLockdownsRequest constructs an http.Request for the ListProjectLockdowns method
+func NewListProjectLockdownsRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/lockdowns", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewWriteIncidentReportRequest constructs an http.Request for the WriteIncidentReport method
+func NewWriteIncidentReportRequest(server string, projectId openapi_types.UUID, lockdownId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "lockdown_id", lockdownId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/lockdowns/%s/report", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -24367,6 +32415,134 @@ func NewSearchLogsRequest(server string, projectId openapi_types.UUID, params *S
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewReadMaintenancePageRequest constructs an http.Request for the ReadMaintenancePage method
+func NewReadMaintenancePageRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/maintenance-page", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSaveMaintenancePageRequest calls the generic SaveMaintenancePage builder with application/json body
+func NewSaveMaintenancePageRequest(server string, projectId openapi_types.UUID, body SaveMaintenancePageJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSaveMaintenancePageRequestWithBody(server, projectId, "application/json", bodyReader)
+}
+
+// NewSaveMaintenancePageRequestWithBody constructs an http.Request for the SaveMaintenancePage method, with any body, and a specified content type
+func NewSaveMaintenancePageRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/maintenance-page", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPreviewMaintenancePageRequest calls the generic PreviewMaintenancePage builder with application/json body
+func NewPreviewMaintenancePageRequest(server string, projectId openapi_types.UUID, body PreviewMaintenancePageJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPreviewMaintenancePageRequestWithBody(server, projectId, "application/json", bodyReader)
+}
+
+// NewPreviewMaintenancePageRequestWithBody constructs an http.Request for the PreviewMaintenancePage method, with any body, and a specified content type
+func NewPreviewMaintenancePageRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/maintenance-page/preview", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -24582,6 +32758,264 @@ func NewCreateResourceRequestWithBody(server string, projectId openapi_types.UUI
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReadSentryRequest constructs an http.Request for the ReadSentry method
+func NewReadSentryRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetSentryRequest calls the generic SetSentry builder with application/json body
+func NewSetSentryRequest(server string, projectId openapi_types.UUID, body SetSentryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetSentryRequestWithBody(server, projectId, "application/json", bodyReader)
+}
+
+// NewSetSentryRequestWithBody constructs an http.Request for the SetSentry method, with any body, and a specified content type
+func NewSetSentryRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListAgentsRequest constructs an http.Request for the ListAgents method
+func NewListAgentsRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry/agents", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListFindingsRequest constructs an http.Request for the ListFindings method
+func NewListFindingsRequest(server string, projectId openapi_types.UUID, params *ListFindingsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry/findings", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCloseFindingRequest constructs an http.Request for the CloseFinding method
+func NewCloseFindingRequest(server string, projectId openapi_types.UUID, findingId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "finding_id", findingId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry/findings/%s/close", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarkExpectedRequest constructs an http.Request for the MarkExpected method
+func NewMarkExpectedRequest(server string, projectId openapi_types.UUID, findingId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "finding_id", findingId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry/findings/%s/expected", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -24829,6 +33263,33 @@ func NewCreateProjectWebhookRequestWithBody(server string, projectId openapi_typ
 	return req, nil
 }
 
+// NewPublicFeaturesRequest constructs an http.Request for the PublicFeatures method
+func NewPublicFeaturesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/public/features")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewReadyzRequest constructs an http.Request for the Readyz method
 func NewReadyzRequest(server string) (*http.Request, error) {
 	var err error
@@ -25066,6 +33527,79 @@ func NewRunResourceActionRequest(server string, resourceId openapi_types.UUID, a
 	return req, nil
 }
 
+// NewGetAppAnalyticsRequest constructs an http.Request for the GetAppAnalytics method
+func NewGetAppAnalyticsRequest(server string, resourceId openapi_types.UUID, params *GetAppAnalyticsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/analytics", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Days != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "days", *params.Days, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Top != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "top", *params.Top, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListDatabaseBackupsRequest constructs an http.Request for the ListDatabaseBackups method
 func NewListDatabaseBackupsRequest(server string, resourceId openapi_types.UUID, params *ListDatabaseBackupsParams) (*http.Request, error) {
 	var err error
@@ -25157,6 +33691,571 @@ func NewCreateDatabaseBackupRequest(server string, resourceId openapi_types.UUID
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewGetBucketCorsRequest constructs an http.Request for the GetBucketCors method
+func NewGetBucketCorsRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/cors", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutBucketCorsRequest calls the generic PutBucketCors builder with application/json body
+func NewPutBucketCorsRequest(server string, resourceId openapi_types.UUID, body PutBucketCorsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutBucketCorsRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewPutBucketCorsRequestWithBody constructs an http.Request for the PutBucketCors method, with any body, and a specified content type
+func NewPutBucketCorsRequestWithBody(server string, resourceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/cors", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetBucketImportRequest constructs an http.Request for the GetBucketImport method
+func NewGetBucketImportRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/import", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewStartBucketImportRequest calls the generic StartBucketImport builder with application/json body
+func NewStartBucketImportRequest(server string, resourceId openapi_types.UUID, body StartBucketImportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewStartBucketImportRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewStartBucketImportRequestWithBody constructs an http.Request for the StartBucketImport method, with any body, and a specified content type
+func NewStartBucketImportRequestWithBody(server string, resourceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/import", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCancelBucketImportRequest constructs an http.Request for the CancelBucketImport method
+func NewCancelBucketImportRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/import/cancel", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFinishBucketImportRequest constructs an http.Request for the FinishBucketImport method
+func NewFinishBucketImportRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/import/finish", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSyncBucketImportRequest constructs an http.Request for the SyncBucketImport method
+func NewSyncBucketImportRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/import/sync", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListBucketKeysRequest constructs an http.Request for the ListBucketKeys method
+func NewListBucketKeysRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/keys", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateBucketKeyRequest calls the generic CreateBucketKey builder with application/json body
+func NewCreateBucketKeyRequest(server string, resourceId openapi_types.UUID, body CreateBucketKeyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateBucketKeyRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewCreateBucketKeyRequestWithBody constructs an http.Request for the CreateBucketKey method, with any body, and a specified content type
+func NewCreateBucketKeyRequestWithBody(server string, resourceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/keys", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeBucketKeyRequest constructs an http.Request for the RevokeBucketKey method
+func NewRevokeBucketKeyRequest(server string, resourceId openapi_types.UUID, keyId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "key_id", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/keys/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateBucketLinkRequest calls the generic CreateBucketLink builder with application/json body
+func NewCreateBucketLinkRequest(server string, resourceId openapi_types.UUID, body CreateBucketLinkJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateBucketLinkRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewCreateBucketLinkRequestWithBody constructs an http.Request for the CreateBucketLink method, with any body, and a specified content type
+func NewCreateBucketLinkRequestWithBody(server string, resourceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/links", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListBucketObjectsRequest constructs an http.Request for the ListBucketObjects method
+func NewListBucketObjectsRequest(server string, resourceId openapi_types.UUID, params *ListBucketObjectsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/objects", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Prefix != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "prefix", *params.Prefix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteBucketObjectsRequest calls the generic DeleteBucketObjects builder with application/json body
+func NewDeleteBucketObjectsRequest(server string, resourceId openapi_types.UUID, body DeleteBucketObjectsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDeleteBucketObjectsRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewDeleteBucketObjectsRequestWithBody constructs an http.Request for the DeleteBucketObjects method, with any body, and a specified content type
+func NewDeleteBucketObjectsRequestWithBody(server string, resourceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/bucket/objects/delete", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -25845,6 +34944,189 @@ func NewRevealEnvVarRequest(server string, resourceId openapi_types.UUID, key st
 	return req, nil
 }
 
+// NewGetGitSourceRequest constructs an http.Request for the GetGitSource method
+func NewGetGitSourceRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/git-source", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewClearGitTokenRequest constructs an http.Request for the ClearGitToken method
+func NewClearGitTokenRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/git-source/token", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetGitTokenRequest calls the generic SetGitToken builder with application/json body
+func NewSetGitTokenRequest(server string, resourceId openapi_types.UUID, body SetGitTokenJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetGitTokenRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewSetGitTokenRequestWithBody constructs an http.Request for the SetGitToken method, with any body, and a specified content type
+func NewSetGitTokenRequestWithBody(server string, resourceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/git-source/token", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevealWebhookSecretRequest constructs an http.Request for the RevealWebhookSecret method
+func NewRevealWebhookSecretRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/git-source/webhook-secret", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRotateGitWebhookSecretRequest constructs an http.Request for the RotateGitWebhookSecret method
+func NewRotateGitWebhookSecretRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/git-source/webhook-secret/rotate", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetResourceHttpLogsRequest constructs an http.Request for the GetResourceHttpLogs method
 func NewGetResourceHttpLogsRequest(server string, resourceId openapi_types.UUID, params *GetResourceHttpLogsParams) (*http.Request, error) {
 	var err error
@@ -25942,6 +35224,155 @@ func NewGetResourceHttpLogsRequest(server string, resourceId openapi_types.UUID,
 	return req, nil
 }
 
+// NewGetImportRequest constructs an http.Request for the GetImport method
+func NewGetImportRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/import", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewStartImportRequest calls the generic StartImport builder with application/json body
+func NewStartImportRequest(server string, resourceId openapi_types.UUID, body StartImportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewStartImportRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewStartImportRequestWithBody constructs an http.Request for the StartImport method, with any body, and a specified content type
+func NewStartImportRequestWithBody(server string, resourceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/import", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCancelImportRequest constructs an http.Request for the CancelImport method
+func NewCancelImportRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/import/cancel", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFinishImportRequest constructs an http.Request for the FinishImport method
+func NewFinishImportRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/import/finish", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetResourceLogsRequest constructs an http.Request for the GetResourceLogs method
 func NewGetResourceLogsRequest(server string, resourceId openapi_types.UUID, params *GetResourceLogsParams) (*http.Request, error) {
 	var err error
@@ -25992,6 +35423,18 @@ func NewGetResourceLogsRequest(server string, resourceId openapi_types.UUID, par
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tail != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tail", *params.Tail, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -26072,6 +35515,87 @@ func NewGetResourceMetricsRequest(server string, resourceId openapi_types.UUID, 
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewRemoveResourcePasswordRequest constructs an http.Request for the RemoveResourcePassword method
+func NewRemoveResourcePasswordRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/password", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetResourcePasswordRequest calls the generic SetResourcePassword builder with application/json body
+func NewSetResourcePasswordRequest(server string, resourceId openapi_types.UUID, body SetResourcePasswordJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetResourcePasswordRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewSetResourcePasswordRequestWithBody constructs an http.Request for the SetResourcePassword method, with any body, and a specified content type
+func NewSetResourcePasswordRequestWithBody(server string, resourceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/password", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -26337,6 +35861,452 @@ func NewCreateJobRunRequest(server string, resourceId openapi_types.UUID) (*http
 	return req, nil
 }
 
+// NewShareDatabaseOwnershipRequest constructs an http.Request for the ShareDatabaseOwnership method
+func NewShareDatabaseOwnershipRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/share-ownership", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetAppTrafficRequest constructs an http.Request for the GetAppTraffic method
+func NewGetAppTrafficRequest(server string, resourceId openapi_types.UUID, params *GetAppTrafficParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/traffic", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Days != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "days", *params.Days, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Top != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "top", *params.Top, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetVeilRequest constructs an http.Request for the GetVeil method
+func NewGetVeilRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/veil", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateVeilRequest calls the generic UpdateVeil builder with application/json body
+func NewUpdateVeilRequest(server string, resourceId openapi_types.UUID, body UpdateVeilJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateVeilRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewUpdateVeilRequestWithBody constructs an http.Request for the UpdateVeil method, with any body, and a specified content type
+func NewUpdateVeilRequestWithBody(server string, resourceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/veil", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewVeilFindingsRequest constructs an http.Request for the VeilFindings method
+func NewVeilFindingsRequest(server string, resourceId openapi_types.UUID, params *VeilFindingsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/veil/findings", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Before != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "before", *params.Before, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Entity != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "entity", *params.Entity, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Action != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "action", *params.Action, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Route != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "route", *params.Route, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewVeilInsightsRequest constructs an http.Request for the VeilInsights method
+func NewVeilInsightsRequest(server string, resourceId openapi_types.UUID, params *VeilInsightsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/veil/insights", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Range != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "range", *params.Range, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateVeilKeyRequest calls the generic CreateVeilKey builder with application/json body
+func NewCreateVeilKeyRequest(server string, resourceId openapi_types.UUID, body CreateVeilKeyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateVeilKeyRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewCreateVeilKeyRequestWithBody constructs an http.Request for the CreateVeilKey method, with any body, and a specified content type
+func NewCreateVeilKeyRequestWithBody(server string, resourceId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/veil/keys", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeVeilKeyRequest constructs an http.Request for the RevokeVeilKey method
+func NewRevokeVeilKeyRequest(server string, resourceId openapi_types.UUID, keyId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "key_id", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/veil/keys/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetVolumeRequest constructs an http.Request for the GetVolume method
 func NewGetVolumeRequest(server string, resourceId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -26554,6 +36524,121 @@ func NewRunServerActionRequest(server string, serverId openapi_types.UUID, actio
 	return req, nil
 }
 
+// NewPayForServerRequest constructs an http.Request for the PayForServer method
+func NewPayForServerRequest(server string, serverId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/servers/%s/checkout", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetServerDomainsRequest constructs an http.Request for the GetServerDomains method
+func NewGetServerDomainsRequest(server string, serverId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/servers/%s/domains", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetServerDomainsRequest calls the generic SetServerDomains builder with application/json body
+func NewSetServerDomainsRequest(server string, serverId openapi_types.UUID, body SetServerDomainsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetServerDomainsRequestWithBody(server, serverId, "application/json", bodyReader)
+}
+
+// NewSetServerDomainsRequestWithBody constructs an http.Request for the SetServerDomains method, with any body, and a specified content type
+func NewSetServerDomainsRequestWithBody(server string, serverId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/servers/%s/domains", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewRebuildServerRequest calls the generic RebuildServer builder with application/json body
 func NewRebuildServerRequest(server string, serverId openapi_types.UUID, body RebuildServerJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -26691,6 +36776,74 @@ func NewSetServerRootPasswordRequestWithBody(server string, serverId openapi_typ
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRemoveAgentRequest constructs an http.Request for the RemoveAgent method
+func NewRemoveAgentRequest(server string, serverId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/servers/%s/sentry-agent", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewIssueAgentCodeRequest constructs an http.Request for the IssueAgentCode method
+func NewIssueAgentCodeRequest(server string, serverId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "server_id", serverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/servers/%s/sentry-agent", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -27121,6 +37274,74 @@ func NewGetSupportTicketRequest(server string, ticketId openapi_types.UUID) (*ht
 	return req, nil
 }
 
+// NewStopSharingWithSupportRequest constructs an http.Request for the StopSharingWithSupport method
+func NewStopSharingWithSupportRequest(server string, ticketId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ticket_id", ticketId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/support/tickets/%s/access", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewShareWithSupportRequest constructs an http.Request for the ShareWithSupport method
+func NewShareWithSupportRequest(server string, ticketId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ticket_id", ticketId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/support/tickets/%s/access", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCloseSupportTicketRequest constructs an http.Request for the CloseSupportTicket method
 func NewCloseSupportTicketRequest(server string, ticketId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -27198,6 +37419,87 @@ func NewReplySupportTicketRequestWithBody(server string, ticketId openapi_types.
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUnreadSupportRequest constructs an http.Request for the UnreadSupport method
+func NewUnreadSupportRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/support/unread")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewVeilEntitiesRequest constructs an http.Request for the VeilEntities method
+func NewVeilEntitiesRequest(server string, params *VeilEntitiesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/veil/entities")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization_id", *params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -27314,6 +37616,128 @@ func NewCreateVolumeBackupRequest(server string, volumeId openapi_types.UUID) (*
 	}
 
 	operationPath := fmt.Sprintf("/v1/volumes/%s/backups", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetVolumeImportRequest constructs an http.Request for the GetVolumeImport method
+func NewGetVolumeImportRequest(server string, volumeId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "volume_id", volumeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/volumes/%s/import", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewStartVolumeImportRequest calls the generic StartVolumeImport builder with application/json body
+func NewStartVolumeImportRequest(server string, volumeId openapi_types.UUID, body StartVolumeImportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewStartVolumeImportRequestWithBody(server, volumeId, "application/json", bodyReader)
+}
+
+// NewStartVolumeImportRequestWithBody constructs an http.Request for the StartVolumeImport method, with any body, and a specified content type
+func NewStartVolumeImportRequestWithBody(server string, volumeId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "volume_id", volumeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/volumes/%s/import", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewStartVolumeUploadRequest constructs an http.Request for the StartVolumeUpload method
+func NewStartVolumeUploadRequest(server string, volumeId openapi_types.UUID, importId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "volume_id", volumeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "import_id", importId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/volumes/%s/import/%s/start", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -27666,6 +38090,44 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// EnrolAgentWithBodyWithResponse Enrol Agent
+	//
+	// Called by the agent itself, once, to swap its one-time code for the token it reports with.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/agent/v1/enrol (the `EnrolAgent` operationId).
+	EnrolAgentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EnrolAgentResponse, error)
+
+	// EnrolAgentWithResponse Enrol Agent
+	//
+	// Called by the agent itself, once, to swap its one-time code for the token it reports with.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/agent/v1/enrol (the `EnrolAgent` operationId).
+	EnrolAgentWithResponse(ctx context.Context, body EnrolAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*EnrolAgentResponse, error)
+
+	// AgentReportWithBodyWithResponse Agent Report
+	//
+	// Called by the agent once a minute with what the server is running. Which
+	// server it is about comes from the token and never from the report.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/agent/v1/report (the `AgentReport` operationId).
+	AgentReportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgentReportResponse, error)
+
+	// AgentReportWithResponse Agent Report
+	//
+	// Called by the agent once a minute with what the server is running. Which
+	// server it is about comes from the token and never from the report.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/agent/v1/report (the `AgentReport` operationId).
+	AgentReportWithResponse(ctx context.Context, body AgentReportJSONRequestBody, reqEditors ...RequestEditorFn) (*AgentReportResponse, error)
+
 	// CreateSpeechWithBodyWithResponse Create Speech
 	//
 	// OpenAI-compatible text to speech with a speech model such as
@@ -27827,9 +38289,9 @@ type ClientWithResponsesInterface interface {
 
 	// StartEmailSignInWithBodyWithResponse Start Email Sign In
 	//
-	// Emails a link to `WEB_URL/magic?token=…`. For an existing account the
-	// link signs in; otherwise it creates the account (with `name`, if given)
-	// when opened. The response is always 202 `{"sent": true}`, so it does not
+	// Emails a link to `WEB_URL/magic?token=…`, with `&next=…` when `next` is a
+	// path on this site. For an existing account the link signs in; otherwise it
+	// creates the account (with `name`, if given) when opened. The response is always 202 `{"sent": true}`, so it does not
 	// reveal whether an account exists.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -27839,9 +38301,9 @@ type ClientWithResponsesInterface interface {
 
 	// StartEmailSignInWithResponse Start Email Sign In
 	//
-	// Emails a link to `WEB_URL/magic?token=…`. For an existing account the
-	// link signs in; otherwise it creates the account (with `name`, if given)
-	// when opened. The response is always 202 `{"sent": true}`, so it does not
+	// Emails a link to `WEB_URL/magic?token=…`, with `&next=…` when `next` is a
+	// path on this site. For an existing account the link signs in; otherwise it
+	// creates the account (with `name`, if given) when opened. The response is always 202 `{"sent": true}`, so it does not
 	// reveal whether an account exists.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -27921,7 +38383,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Opens a sign-in or sign-up link and sets the session cookie. A sign-up
 	// link creates the account first (verified email, personal organization,
-	// Free plan), and `new_account` is true. Opened in a browser other than the one
+	// seven-day trial), and `new_account` is true. Opened in a browser other than the one
 	// that asked for it, the link answers 409 `confirm_sign_in` with the account's
 	// `email` in details until it is sent again with `confirm: true`.
 	//
@@ -27934,7 +38396,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Opens a sign-in or sign-up link and sets the session cookie. A sign-up
 	// link creates the account first (verified email, personal organization,
-	// Free plan), and `new_account` is true. Opened in a browser other than the one
+	// seven-day trial), and `new_account` is true. Opened in a browser other than the one
 	// that asked for it, the link answers 409 `confirm_sign_in` with the account's
 	// `email` in details until it is sent again with `confirm: true`.
 	//
@@ -28030,8 +38492,9 @@ type ClientWithResponsesInterface interface {
 
 	// ReceivePaystackWebhookWithResponse Receive Paystack Webhook
 	//
-	// Paystack webhook. Verified with `x-paystack-signature` (HMAC-SHA512 of the
-	// raw body under the secret key) and deduplicated on the body's hash.
+	// Paystack webhook. Verified with the `Paystack-Signature` header (a time and an HMAC-SHA512 of the time
+	// and the raw body under the webhook signing secret, refused when more than five minutes old), or with
+	// `x-paystack-signature` on an event that has no newer header, and deduplicated on the body's hash.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -28704,6 +39167,50 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /v1/environments/{environment_id}/firewall (the `ReplaceEnvironmentFirewall` operationId).
 	ReplaceEnvironmentFirewallWithResponse(ctx context.Context, environmentId openapi_types.UUID, body ReplaceEnvironmentFirewallJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplaceEnvironmentFirewallResponse, error)
 
+	// PlanImportWithBodyWithResponse Plan Import
+	//
+	// Reads and translates the platform's config file as .../imports/read does, then plans it into the
+	// environment as a changeset, to confirm with POST /v1/changesets/{id}/deploy.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/imports/plan (the `PlanImport` operationId).
+	PlanImportWithBodyWithResponse(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PlanImportResponse, error)
+
+	// PlanImportWithResponse Plan Import
+	//
+	// Reads and translates the platform's config file as .../imports/read does, then plans it into the
+	// environment as a changeset, to confirm with POST /v1/changesets/{id}/deploy.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/imports/plan (the `PlanImport` operationId).
+	PlanImportWithResponse(ctx context.Context, environmentId openapi_types.UUID, body PlanImportJSONRequestBody, reqEditors ...RequestEditorFn) (*PlanImportResponse, error)
+
+	// ReadImportWithBodyWithResponse Read Import
+	//
+	// Reads the platform's config file from a connected GitHub repository and translates it. Without `path`
+	// the platform's usual names are tried at the root; none found answers 422 import_file_missing. A Heroku
+	// app.json is read with the Procfile beside it. Memory, vCPU and replicas are capped at what the organisation's
+	// plan allows one service, and the report says so.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/imports/read (the `ReadImport` operationId).
+	ReadImportWithBodyWithResponse(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReadImportResponse, error)
+
+	// ReadImportWithResponse Read Import
+	//
+	// Reads the platform's config file from a connected GitHub repository and translates it. Without `path`
+	// the platform's usual names are tried at the root; none found answers 422 import_file_missing. A Heroku
+	// app.json is read with the Procfile beside it. Memory, vCPU and replicas are capped at what the organisation's
+	// plan allows one service, and the report says so.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/imports/read (the `ReadImport` operationId).
+	ReadImportWithResponse(ctx context.Context, environmentId openapi_types.UUID, body ReadImportJSONRequestBody, reqEditors ...RequestEditorFn) (*ReadImportResponse, error)
+
 	// PlanTemplateWithBodyWithResponse Plan Template
 	//
 	// Plans a template into the environment as a changeset (source template)
@@ -28806,6 +39313,26 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/environments/{environment_id}/variables/{key}/reveal (the `RevealSharedVariable` operationId).
 	RevealSharedVariableWithResponse(ctx context.Context, environmentId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*RevealSharedVariableResponse, error)
 
+	// CreateVeilWithBodyWithResponse Create Veil
+	//
+	// Adds a managed Veil to the environment and deploys it. Its first key is in `key`, in full, this once.
+	// A managed Veil runs on a paid plan, so the trial answers 402 plan_required.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/veils (the `CreateVeil` operationId).
+	CreateVeilWithBodyWithResponse(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVeilResponse, error)
+
+	// CreateVeilWithResponse Create Veil
+	//
+	// Adds a managed Veil to the environment and deploys it. Its first key is in `key`, in full, this once.
+	// A managed Veil runs on a paid plan, so the trial answers 402 plan_required.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/veils (the `CreateVeil` operationId).
+	CreateVeilWithResponse(ctx context.Context, environmentId openapi_types.UUID, body CreateVeilJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateVeilResponse, error)
+
 	// EstimateWithBodyWithResponse Estimate
 	//
 	// What a proposed resource, a resize or a changeset costs, as a monthly
@@ -28900,6 +39427,44 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/healthz (the `Healthz` operationId).
 	HealthzWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HealthzResponse, error)
+
+	// ReceiveGitPushWithResponse Receive Git Push
+	//
+	// A service's deploy webhook, for GitLab, Bitbucket, Gitea, Forgejo or any host that sends a push webhook.
+	// It needs the service's webhook secret, as GitLab's secret token, a signature of the body or a bearer token.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/hooks/git/{resource_id} (the `ReceiveGitPush` operationId).
+	ReceiveGitPushWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReceiveGitPushResponse, error)
+
+	// TranslateImportWithBodyWithResponse Translate Import
+	//
+	// Translates another platform's config file into a dekka.yaml, with the same report as a Compose
+	// translation: render.yaml, railway.toml or railway.json, fly.toml, Heroku's app.json or Procfile (with
+	// `procfile` for the Procfile beside an app.json), DigitalOcean's app spec, vercel.json, netlify.toml, or for
+	// aws an App Runner apprunner.yaml or an ECS task definition. Each service gets the memory and vCPU nearest to
+	// what it ran with, uncapped, since no plan is in view here. Nothing is created, and nothing is read from the
+	// other platform. A file that can't be read answers 422 invalid_import.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/imports/translate (the `TranslateImport` operationId).
+	TranslateImportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TranslateImportResponse, error)
+
+	// TranslateImportWithResponse Translate Import
+	//
+	// Translates another platform's config file into a dekka.yaml, with the same report as a Compose
+	// translation: render.yaml, railway.toml or railway.json, fly.toml, Heroku's app.json or Procfile (with
+	// `procfile` for the Procfile beside an app.json), DigitalOcean's app spec, vercel.json, netlify.toml, or for
+	// aws an App Runner apprunner.yaml or an ECS task definition. Each service gets the memory and vCPU nearest to
+	// what it ran with, uncapped, since no plan is in view here. Nothing is created, and nothing is read from the
+	// other platform. A file that can't be read answers 422 invalid_import.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/imports/translate (the `TranslateImport` operationId).
+	TranslateImportWithResponse(ctx context.Context, body TranslateImportJSONRequestBody, reqEditors ...RequestEditorFn) (*TranslateImportResponse, error)
 
 	// DeleteInferenceEndpointWithResponse Delete Inference Endpoint
 	//
@@ -29019,7 +39584,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetNotificationPreferencesWithResponse Get Notification Preferences
 	//
-	// Both are on until the user turns them off.
+	// Each is on until the user turns it off.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -29039,6 +39604,26 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/me/notifications (the `PutNotificationPreferences` operationId).
 	PutNotificationPreferencesWithResponse(ctx context.Context, body PutNotificationPreferencesJSONRequestBody, reqEditors ...RequestEditorFn) (*PutNotificationPreferencesResponse, error)
+
+	// FinishOnboardingWithBodyWithResponse Finish Onboarding
+	//
+	// Record that the person finished or closed the welcome, with whichever answers they gave. Sending it again
+	// keeps the first time and fills in answers that were left out before.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/onboarding (the `FinishOnboarding` operationId).
+	FinishOnboardingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FinishOnboardingResponse, error)
+
+	// FinishOnboardingWithResponse Finish Onboarding
+	//
+	// Record that the person finished or closed the welcome, with whichever answers they gave. Sending it again
+	// keeps the first time and fills in answers that were left out before.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/onboarding (the `FinishOnboarding` operationId).
+	FinishOnboardingWithResponse(ctx context.Context, body FinishOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*FinishOnboardingResponse, error)
 
 	// ListMyPasskeysWithResponse List My Passkeys
 	//
@@ -29119,6 +39704,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/operations/{operation_id} (the `GetOperation` operationId).
 	GetOperationWithResponse(ctx context.Context, operationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetOperationResponse, error)
+
+	// OrganizationFeaturesWithResponse Organization Features
+	//
+	// Which features are on for this organisation, whether for everyone or for it alone.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/organizations/{org_id}/features (the `OrganizationFeatures` operationId).
+	OrganizationFeaturesWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*OrganizationFeaturesResponse, error)
 
 	// GetOrgWithResponse Get Org
 	//
@@ -29236,7 +39830,12 @@ type ClientWithResponsesInterface interface {
 	// StartBillingCheckoutWithBodyWithResponse Start Billing Checkout
 	//
 	// Starts a hosted checkout to move to a more expensive plan. Send the
-	// browser to `authorization_url`; Paystack returns it to the callback.
+	// browser to `authorization_url`; Paystack returns it to the callback. The
+	// page takes a card or mobile money. A card renews the plan by itself, and a
+	// plan paid for with mobile money is paid month by month. The organisation's
+	// credit pays first: the checkout asks only for the rest, and when the credit
+	// covers the whole price the plan changes at once, `paid_with_credit` is true
+	// and there is no `authorization_url`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29246,7 +39845,12 @@ type ClientWithResponsesInterface interface {
 	// StartBillingCheckoutWithResponse Start Billing Checkout
 	//
 	// Starts a hosted checkout to move to a more expensive plan. Send the
-	// browser to `authorization_url`; Paystack returns it to the callback.
+	// browser to `authorization_url`; Paystack returns it to the callback. The
+	// page takes a card or mobile money. A card renews the plan by itself, and a
+	// plan paid for with mobile money is paid month by month. The organisation's
+	// credit pays first: the checkout asks only for the rest, and when the credit
+	// covers the whole price the plan changes at once, `paid_with_credit` is true
+	// and there is no `authorization_url`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -29269,6 +39873,57 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/orgs/{org_id}/billing/checkout/{reference}/verify (the `VerifyBillingCheckout` operationId).
 	VerifyBillingCheckoutWithResponse(ctx context.Context, orgId openapi_types.UUID, reference string, reqEditors ...RequestEditorFn) (*VerifyBillingCheckoutResponse, error)
 
+	// GetCreditWithResponse Get Credit
+	//
+	// The organisation's credit balance, which pays its invoices before any card, and its last movements.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/billing/credit (the `GetCredit` operationId).
+	GetCreditWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetCreditResponse, error)
+
+	// SetAutoTopUpWithBodyWithResponse Set Auto Top Up
+	//
+	// Turns auto top-up on or off. While on, the saved card is charged `top_up_minor` whenever the balance falls
+	// below `below_minor`, at most once an hour. It needs a saved card, and saving it again resumes it after a
+	// charge that failed.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/orgs/{org_id}/billing/credit/auto-top-up (the `SetAutoTopUp` operationId).
+	SetAutoTopUpWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAutoTopUpResponse, error)
+
+	// SetAutoTopUpWithResponse Set Auto Top Up
+	//
+	// Turns auto top-up on or off. While on, the saved card is charged `top_up_minor` whenever the balance falls
+	// below `below_minor`, at most once an hour. It needs a saved card, and saving it again resumes it after a
+	// charge that failed.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/orgs/{org_id}/billing/credit/auto-top-up (the `SetAutoTopUp` operationId).
+	SetAutoTopUpWithResponse(ctx context.Context, orgId openapi_types.UUID, body SetAutoTopUpJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAutoTopUpResponse, error)
+
+	// StartTopUpWithBodyWithResponse Start Top Up
+	//
+	// Starts a hosted checkout that adds cash to the organisation's credit, by card or mobile money. Send the
+	// browser to `authorization_url`. Once paid, the credit pays any invoice left open straight away.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/credit/top-up (the `StartTopUp` operationId).
+	StartTopUpWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartTopUpResponse, error)
+
+	// StartTopUpWithResponse Start Top Up
+	//
+	// Starts a hosted checkout that adds cash to the organisation's credit, by card or mobile money. Send the
+	// browser to `authorization_url`. Once paid, the credit pays any invoice left open straight away.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/credit/top-up (the `StartTopUp` operationId).
+	StartTopUpWithResponse(ctx context.Context, orgId openapi_types.UUID, body StartTopUpJSONRequestBody, reqEditors ...RequestEditorFn) (*StartTopUpResponse, error)
+
 	// GetBillingDetailsWithResponse Get Billing Details
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -29290,6 +39945,17 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /v1/orgs/{org_id}/billing/details (the `PutBillingDetails` operationId).
 	PutBillingDetailsWithResponse(ctx context.Context, orgId openapi_types.UUID, body PutBillingDetailsJSONRequestBody, reqEditors ...RequestEditorFn) (*PutBillingDetailsResponse, error)
 
+	// GetBillForecastWithResponse Get Bill Forecast
+	//
+	// What the bill at the end of the current period is likely to come to: the plan's next month, usage so far,
+	// and usage expected by the period's end from what is allocated now. Null for a trial, a plan Dekka set, and
+	// an organisation that is locked or cancelled. Nothing is stored.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/billing/forecast (the `GetBillForecast` operationId).
+	GetBillForecastWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetBillForecastResponse, error)
+
 	// ListInvoicesWithResponse List Invoices
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -29303,6 +39969,26 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/orgs/{org_id}/billing/invoices/{invoice_id} (the `GetInvoice` operationId).
 	GetInvoiceWithResponse(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetInvoiceResponse, error)
+
+	// StartInvoiceCheckoutWithBodyWithResponse Start Invoice Checkout
+	//
+	// Starts a hosted checkout for an open invoice, which is one no saved card could be charged for. Credit
+	// pays first, and the checkout asks only for what it leaves.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/invoices/{invoice_id}/checkout (the `StartInvoiceCheckout` operationId).
+	StartInvoiceCheckoutWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartInvoiceCheckoutResponse, error)
+
+	// StartInvoiceCheckoutWithResponse Start Invoice Checkout
+	//
+	// Starts a hosted checkout for an open invoice, which is one no saved card could be charged for. Credit
+	// pays first, and the checkout asks only for what it leaves.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/invoices/{invoice_id}/checkout (the `StartInvoiceCheckout` operationId).
+	StartInvoiceCheckoutWithResponse(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, body StartInvoiceCheckoutJSONRequestBody, reqEditors ...RequestEditorFn) (*StartInvoiceCheckoutResponse, error)
 
 	// DownloadInvoiceWithResponse Download Invoice
 	//
@@ -29338,6 +40024,30 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/orgs/{org_id}/billing/payment-methods/{payment_method_id}/default (the `SetDefaultPaymentMethod` operationId).
 	SetDefaultPaymentMethodWithResponse(ctx context.Context, orgId openapi_types.UUID, paymentMethodId openapi_types.UUID, reqEditors ...RequestEditorFn) (*SetDefaultPaymentMethodResponse, error)
 
+	// StartRenewalCheckoutWithBodyWithResponse Start Renewal Checkout
+	//
+	// Starts a hosted checkout for the next unpaid month of the plan the organization has. It is for an
+	// organization that pays month by month, as with mobile money, and for one whose payment is overdue. The
+	// subscription's `payment_due_at` and `payment_due_minor` say when a payment is owed and how much. A card
+	// used here renews the plan by itself from then on. Credit pays first, as for a plan.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/renewal-checkout (the `StartRenewalCheckout` operationId).
+	StartRenewalCheckoutWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartRenewalCheckoutResponse, error)
+
+	// StartRenewalCheckoutWithResponse Start Renewal Checkout
+	//
+	// Starts a hosted checkout for the next unpaid month of the plan the organization has. It is for an
+	// organization that pays month by month, as with mobile money, and for one whose payment is overdue. The
+	// subscription's `payment_due_at` and `payment_due_minor` say when a payment is owed and how much. A card
+	// used here renews the plan by itself from then on. Credit pays first, as for a plan.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/renewal-checkout (the `StartRenewalCheckout` operationId).
+	StartRenewalCheckoutWithResponse(ctx context.Context, orgId openapi_types.UUID, body StartRenewalCheckoutJSONRequestBody, reqEditors ...RequestEditorFn) (*StartRenewalCheckoutResponse, error)
+
 	// GetSpendLimitWithResponse Get Spend Limit
 	//
 	// Usage alerts, the hard spend limit, this period's estimate and whether the limit is reached.
@@ -29367,14 +40077,25 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /v1/orgs/{org_id}/billing/spend-limit (the `PutSpendLimit` operationId).
 	PutSpendLimitWithResponse(ctx context.Context, orgId openapi_types.UUID, body PutSpendLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*PutSpendLimitResponse, error)
 
-	// CancelSubscriptionWithResponse Cancel Subscription
+	// CancelSubscriptionWithBodyWithResponse Cancel Subscription
 	//
-	// Ends the paid plan when the current period ends; the org then moves to Free.
+	// Ends the paid plan when the current period ends, and records why. Without another paid plan the
+	// organization is then locked: its services stop and its data is deleted seven days later.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/orgs/{org_id}/billing/subscription/cancel (the `CancelSubscription` operationId).
-	CancelSubscriptionWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelSubscriptionResponse, error)
+	CancelSubscriptionWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CancelSubscriptionResponse, error)
+
+	// CancelSubscriptionWithResponse Cancel Subscription
+	//
+	// Ends the paid plan when the current period ends, and records why. Without another paid plan the
+	// organization is then locked: its services stop and its data is deleted seven days later.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/subscription/cancel (the `CancelSubscription` operationId).
+	CancelSubscriptionWithResponse(ctx context.Context, orgId openapi_types.UUID, body CancelSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CancelSubscriptionResponse, error)
 
 	// DowngradeSubscriptionWithBodyWithResponse Downgrade Subscription
 	//
@@ -29412,6 +40133,28 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/orgs/{org_id}/billing/upcoming-invoice (the `GetUpcomingInvoice` operationId).
 	GetUpcomingInvoiceWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetUpcomingInvoiceResponse, error)
 
+	// RequestUpgradeWithBodyWithResponse Request Upgrade
+	//
+	// Asks Dekka for a paid plan, paid by invoice, while the dashboard can't take payment. Dekka sends
+	// an invoice and sets the plan once it's paid. A request holds the deletion of a locked organization's data
+	// until then. Asking again changes the plan asked for.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/upgrade-request (the `RequestUpgrade` operationId).
+	RequestUpgradeWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestUpgradeResponse, error)
+
+	// RequestUpgradeWithResponse Request Upgrade
+	//
+	// Asks Dekka for a paid plan, paid by invoice, while the dashboard can't take payment. Dekka sends
+	// an invoice and sets the plan once it's paid. A request holds the deletion of a locked organization's data
+	// until then. Asking again changes the plan asked for.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/billing/upgrade-request (the `RequestUpgrade` operationId).
+	RequestUpgradeWithResponse(ctx context.Context, orgId openapi_types.UUID, body RequestUpgradeJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestUpgradeResponse, error)
+
 	// GetUsageSummaryWithResponse Get Usage Summary
 	//
 	// Each meter for the current period: quantity, included allowance and estimated charge.
@@ -29430,6 +40173,37 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/orgs/{org_id}/billing/usage/records (the `ListUsageRecords` operationId).
 	ListUsageRecordsWithResponse(ctx context.Context, orgId openapi_types.UUID, params *ListUsageRecordsParams, reqEditors ...RequestEditorFn) (*ListUsageRecordsResponse, error)
 
+	// KeepOrgWithResponse Keep Org
+	//
+	// Keeps an organization that was set to be deleted, and starts again what the request stopped.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/orgs/{org_id}/deletion (the `KeepOrg` operationId).
+	KeepOrgWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*KeepOrgResponse, error)
+
+	// DeleteOrgWithBodyWithResponse Delete Org
+	//
+	// Asks for the organization to be deleted. Its services and servers stop
+	// at once, and everything in it is deleted seven days later unless an owner
+	// or admin keeps it first. Only a person who is signed in can ask.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/deletion (the `DeleteOrg` operationId).
+	DeleteOrgWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteOrgResponse, error)
+
+	// DeleteOrgWithResponse Delete Org
+	//
+	// Asks for the organization to be deleted. Its services and servers stop
+	// at once, and everything in it is deleted seven days later unless an owner
+	// or admin keeps it first. Only a person who is signed in can ask.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/deletion (the `DeleteOrg` operationId).
+	DeleteOrgWithResponse(ctx context.Context, orgId openapi_types.UUID, body DeleteOrgJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteOrgResponse, error)
+
 	// GetGithubInstallUrlWithResponse Get Github Install Url
 	//
 	// Where to send the browser to install the GitHub App for this org. It
@@ -29446,6 +40220,18 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/orgs/{org_id}/github/installations (the `ListGithubInstallations` operationId).
 	ListGithubInstallationsWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListGithubInstallationsResponse, error)
+
+	// UnlinkGithubInstallationWithResponse Unlink Github Installation
+	//
+	// Ends this organization's use of a GitHub account's installation. The
+	// App stays installed on GitHub, and other organizations that linked it
+	// keep it. Services here that build from its repositories stop building
+	// until an installation that can see them is linked again.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/orgs/{org_id}/github/installations/{installation_id} (the `UnlinkGithubInstallation` operationId).
+	UnlinkGithubInstallationWithResponse(ctx context.Context, orgId openapi_types.UUID, installationId int, reqEditors ...RequestEditorFn) (*UnlinkGithubInstallationResponse, error)
 
 	// ListGpuRequestsWithResponse List Gpu Requests
 	//
@@ -29543,6 +40329,42 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/orgs/{org_id}/invitations (the `CreateOrgInvitation` operationId).
 	CreateOrgInvitationWithResponse(ctx context.Context, orgId openapi_types.UUID, body CreateOrgInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrgInvitationResponse, error)
+
+	// LiftOrgLockdownWithResponse Lift Org Lockdown
+	//
+	// Lifts lockdown mode on every project of the organization that is in it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/orgs/{org_id}/lockdown (the `LiftOrgLockdown` operationId).
+	LiftOrgLockdownWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*LiftOrgLockdownResponse, error)
+
+	// StartOrgLockdownWithBodyWithResponse Start Org Lockdown
+	//
+	// Puts every project of the organization into lockdown mode.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/lockdown (the `StartOrgLockdown` operationId).
+	StartOrgLockdownWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartOrgLockdownResponse, error)
+
+	// StartOrgLockdownWithResponse Start Org Lockdown
+	//
+	// Puts every project of the organization into lockdown mode.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/lockdown (the `StartOrgLockdown` operationId).
+	StartOrgLockdownWithResponse(ctx context.Context, orgId openapi_types.UUID, body StartOrgLockdownJSONRequestBody, reqEditors ...RequestEditorFn) (*StartOrgLockdownResponse, error)
+
+	// ListLockdownsWithResponse List Lockdowns
+	//
+	// The organization's projects that are in lockdown mode.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/lockdowns (the `ListLockdowns` operationId).
+	ListLockdownsWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListLockdownsResponse, error)
 
 	// ListMembersWithResponse List Members
 	//
@@ -29646,6 +40468,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /v1/orgs/{org_id}/registry-credentials/{credential_id} (the `DeleteRegistryCredential` operationId).
 	DeleteRegistryCredentialWithResponse(ctx context.Context, orgId openapi_types.UUID, credentialId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteRegistryCredentialResponse, error)
 
+	// ReadOrgSentryWithResponse Read Org Sentry
+	//
+	// Dekka Sentry's state for every project in the organization that has it on.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/sentry (the `ReadOrgSentry` operationId).
+	ReadOrgSentryWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReadOrgSentryResponse, error)
+
 	// ListSshKeysWithResponse List Ssh Keys
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -29682,6 +40513,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/orgs/{org_id}/subscription (the `GetOrgSubscription` operationId).
 	GetOrgSubscriptionWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetOrgSubscriptionResponse, error)
+
+	// ListOrgVeilsWithResponse List Org Veils
+	//
+	// The organisation's Veils, newest first, with this month's scans and what each caught in the last week.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/veils (the `ListOrgVeils` operationId).
+	ListOrgVeilsWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListOrgVeilsResponse, error)
 
 	// DeletePreviewWithResponse Delete Preview
 	//
@@ -29818,6 +40658,48 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/projects/{project_id}/ai/privacy/preview (the `PreviewAiPrivacy` operationId).
 	PreviewAiPrivacyWithResponse(ctx context.Context, projectId openapi_types.UUID, body PreviewAiPrivacyJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewAiPrivacyResponse, error)
 
+	// ListBlockedWithResponse List Blocked
+	//
+	// The addresses and ranges the project refuses at the ingress, the newest first. Ended blocks are left out.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/projects/{project_id}/blocked-sources (the `ListBlocked` operationId).
+	ListBlockedWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListBlockedResponse, error)
+
+	// BlockSourceWithBodyWithResponse Block Source
+	//
+	// Refuses every request from an address or range to the project's web services, with 403 at the ingress,
+	// within seconds. Many people can share one mobile network address, so a block may refuse others behind it.
+	// Blocking a source that is already blocked gives it the new end. Needs an admin signed in to the dashboard;
+	// an API key gets 403 session_required.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/blocked-sources (the `BlockSource` operationId).
+	BlockSourceWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BlockSourceResponse, error)
+
+	// BlockSourceWithResponse Block Source
+	//
+	// Refuses every request from an address or range to the project's web services, with 403 at the ingress,
+	// within seconds. Many people can share one mobile network address, so a block may refuse others behind it.
+	// Blocking a source that is already blocked gives it the new end. Needs an admin signed in to the dashboard;
+	// an API key gets 403 session_required.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/blocked-sources (the `BlockSource` operationId).
+	BlockSourceWithResponse(ctx context.Context, projectId openapi_types.UUID, body BlockSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*BlockSourceResponse, error)
+
+	// UnblockSourceWithResponse Unblock Source
+	//
+	// Serves the source again, within seconds. Needs an admin signed in to the dashboard.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/projects/{project_id}/blocked-sources/{block_id} (the `UnblockSource` operationId).
+	UnblockSourceWithResponse(ctx context.Context, projectId openapi_types.UUID, blockId openapi_types.UUID, reqEditors ...RequestEditorFn) (*UnblockSourceResponse, error)
+
 	// GetCanvasWithResponse Get Canvas
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -29866,6 +40748,12 @@ type ClientWithResponsesInterface interface {
 
 	// ListProjectDeploymentsWithResponse List Project Deployments
 	//
+	// The newest deployments of the project, those of deleted services
+	// among them as history. With `include_deleted_services=false` the list
+	// leaves out every service that is deleted or being deleted, which is what
+	// a summary of the services that exist wants. `before` takes the id of
+	// the last deployment of a page and returns the deployments older than it.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/projects/{project_id}/deployments (the `ListProjectDeployments` operationId).
@@ -29911,15 +40799,138 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/projects/{project_id}/events (the `StreamProjectEvents` operationId).
 	StreamProjectEventsWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*StreamProjectEventsResponse, error)
 
+	// ReadIncidentReportWithResponse Read Incident Report
+	//
+	// An incident report, with the whole of it as Markdown and as plain text to download.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/projects/{project_id}/incident-reports/{report_id} (the `ReadIncidentReport` operationId).
+	ReadIncidentReportWithResponse(ctx context.Context, projectId openapi_types.UUID, reportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReadIncidentReportResponse, error)
+
+	// LiftLockdownWithResponse Lift Lockdown
+	//
+	// Lifts lockdown mode. The project's addresses reach its services again within seconds, and nothing is restarted.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/projects/{project_id}/lockdown (the `LiftLockdown` operationId).
+	LiftLockdownWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*LiftLockdownResponse, error)
+
+	// ReadLockdownWithResponse Read Lockdown
+	//
+	// Whether the project is in lockdown mode, and what each environment's seal covers.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/projects/{project_id}/lockdown (the `ReadLockdown` operationId).
+	ReadLockdownWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReadLockdownResponse, error)
+
+	// StartLockdownWithBodyWithResponse Start Lockdown
+	//
+	// Puts the project into lockdown mode. Nothing outside reaches its
+	// services, databases or caches, its public addresses show the maintenance
+	// page, and each service is restarted once to drop open connections.
+	// Everything keeps running inside. Sending it again changes the lockdown
+	// in force and restarts nothing.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/lockdown (the `StartLockdown` operationId).
+	StartLockdownWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartLockdownResponse, error)
+
+	// StartLockdownWithResponse Start Lockdown
+	//
+	// Puts the project into lockdown mode. Nothing outside reaches its
+	// services, databases or caches, its public addresses show the maintenance
+	// page, and each service is restarted once to drop open connections.
+	// Everything keeps running inside. Sending it again changes the lockdown
+	// in force and restarts nothing.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/lockdown (the `StartLockdown` operationId).
+	StartLockdownWithResponse(ctx context.Context, projectId openapi_types.UUID, body StartLockdownJSONRequestBody, reqEditors ...RequestEditorFn) (*StartLockdownResponse, error)
+
+	// ListProjectLockdownsWithResponse List Project Lockdowns
+	//
+	// The project's lockdowns, the newest first, with the incident reports written about each.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/projects/{project_id}/lockdowns (the `ListProjectLockdowns` operationId).
+	ListProjectLockdownsWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListProjectLockdownsResponse, error)
+
+	// WriteIncidentReportWithResponse Write Incident Report
+	//
+	// Writes an incident report on one of the project's lockdowns, from an hour before it began until it was
+	// lifted, or until now while it is in force. It sets out the lockdown, what Dekka Sentry found, the
+	// project's requests and errors minute by minute, and the organization's activity in that span. It is
+	// written only when an owner or an admin signed in to the dashboard asks, and only they can read it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/lockdowns/{lockdown_id}/report (the `WriteIncidentReport` operationId).
+	WriteIncidentReportWithResponse(ctx context.Context, projectId openapi_types.UUID, lockdownId openapi_types.UUID, reqEditors ...RequestEditorFn) (*WriteIncidentReportResponse, error)
+
 	// SearchLogsWithResponse Search Logs
 	//
-	// Deployment and job run log lines in the project, newest first, paged
-	// with a keyset cursor.
+	// Deployment, job run and service runtime log lines in the project,
+	// newest first, paged with a keyset cursor.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/projects/{project_id}/logs/search (the `SearchLogs` operationId).
 	SearchLogsWithResponse(ctx context.Context, projectId openapi_types.UUID, params *SearchLogsParams, reqEditors ...RequestEditorFn) (*SearchLogsResponse, error)
+
+	// ReadMaintenancePageWithResponse Read Maintenance Page
+	//
+	// The page the project's public addresses show in lockdown mode.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/projects/{project_id}/maintenance-page (the `ReadMaintenancePage` operationId).
+	ReadMaintenancePageWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReadMaintenancePageResponse, error)
+
+	// SaveMaintenancePageWithBodyWithResponse Save Maintenance Page
+	//
+	// Saves the page: Dekka's default, the project's own title, message and
+	// logo, or its own HTML. It is served with a policy that runs no script. A
+	// project in lockdown mode shows the new page at once.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/projects/{project_id}/maintenance-page (the `SaveMaintenancePage` operationId).
+	SaveMaintenancePageWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SaveMaintenancePageResponse, error)
+
+	// SaveMaintenancePageWithResponse Save Maintenance Page
+	//
+	// Saves the page: Dekka's default, the project's own title, message and
+	// logo, or its own HTML. It is served with a policy that runs no script. A
+	// project in lockdown mode shows the new page at once.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/projects/{project_id}/maintenance-page (the `SaveMaintenancePage` operationId).
+	SaveMaintenancePageWithResponse(ctx context.Context, projectId openapi_types.UUID, body SaveMaintenancePageJSONRequestBody, reqEditors ...RequestEditorFn) (*SaveMaintenancePageResponse, error)
+
+	// PreviewMaintenancePageWithBodyWithResponse Preview Maintenance Page
+	//
+	// The page as it would be sent, without saving it.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/maintenance-page/preview (the `PreviewMaintenancePage` operationId).
+	PreviewMaintenancePageWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewMaintenancePageResponse, error)
+
+	// PreviewMaintenancePageWithResponse Preview Maintenance Page
+	//
+	// The page as it would be sent, without saving it.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/maintenance-page/preview (the `PreviewMaintenancePage` operationId).
+	PreviewMaintenancePageWithResponse(ctx context.Context, projectId openapi_types.UUID, body PreviewMaintenancePageJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewMaintenancePageResponse, error)
 
 	// ListProjectOperationsWithResponse List Project Operations
 	//
@@ -29957,6 +40968,78 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/projects/{project_id}/resources (the `CreateResource` operationId).
 	CreateResourceWithResponse(ctx context.Context, projectId openapi_types.UUID, body CreateResourceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateResourceResponse, error)
+
+	// ReadSentryWithResponse Read Sentry
+	//
+	// Whether Dekka Sentry is watching the project, and how many findings are open.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/projects/{project_id}/sentry (the `ReadSentry` operationId).
+	ReadSentryWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReadSentryResponse, error)
+
+	// SetSentryWithBodyWithResponse Set Sentry
+	//
+	// Turns Dekka Sentry on or off for the project. On, it watches every app
+	// and service in the project for as long as they run, and reports what
+	// looks wrong. It never stops a service and never turns on lockdown mode.
+	// It needs a paid plan, and turning it off needs a person signed in to the
+	// dashboard, so a stolen API key cannot silence it.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/projects/{project_id}/sentry (the `SetSentry` operationId).
+	SetSentryWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetSentryResponse, error)
+
+	// SetSentryWithResponse Set Sentry
+	//
+	// Turns Dekka Sentry on or off for the project. On, it watches every app
+	// and service in the project for as long as they run, and reports what
+	// looks wrong. It never stops a service and never turns on lockdown mode.
+	// It needs a paid plan, and turning it off needs a person signed in to the
+	// dashboard, so a stolen API key cannot silence it.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/projects/{project_id}/sentry (the `SetSentry` operationId).
+	SetSentryWithResponse(ctx context.Context, projectId openapi_types.UUID, body SetSentryJSONRequestBody, reqEditors ...RequestEditorFn) (*SetSentryResponse, error)
+
+	// ListAgentsWithResponse List Agents
+	//
+	// Each virtual server of the project, and whether the Sentry agent is installed on it and reporting.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/projects/{project_id}/sentry/agents (the `ListAgents` operationId).
+	ListAgentsWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListAgentsResponse, error)
+
+	// ListFindingsWithResponse List Findings
+	//
+	// What Dekka Sentry has found in the project, the most recent first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/projects/{project_id}/sentry/findings (the `ListFindings` operationId).
+	ListFindingsWithResponse(ctx context.Context, projectId openapi_types.UUID, params *ListFindingsParams, reqEditors ...RequestEditorFn) (*ListFindingsResponse, error)
+
+	// CloseFindingWithResponse Close Finding
+	//
+	// Closes a finding that has been dealt with. If the same thing happens again it is a new finding.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/sentry/findings/{finding_id}/close (the `CloseFinding` operationId).
+	CloseFindingWithResponse(ctx context.Context, projectId openapi_types.UUID, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CloseFindingResponse, error)
+
+	// MarkExpectedWithResponse Mark Expected
+	//
+	// Says a finding is expected. Its rule stays quiet about the same subject
+	// for thirty days and then speaks again, so an old answer cannot hide a new attack.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/sentry/findings/{finding_id}/expected (the `MarkExpected` operationId).
+	MarkExpectedWithResponse(ctx context.Context, projectId openapi_types.UUID, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarkExpectedResponse, error)
 
 	// ListServersWithResponse List Servers
 	//
@@ -30055,6 +41138,16 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/projects/{project_id}/webhooks (the `CreateProjectWebhook` operationId).
 	CreateProjectWebhookWithResponse(ctx context.Context, projectId openapi_types.UUID, body CreateProjectWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProjectWebhookResponse, error)
 
+	// PublicFeaturesWithResponse Public Features
+	//
+	// Which features are on for everyone, for pages anyone can open. A feature on only for some
+	// organisations reads as off here.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/public/features (the `PublicFeatures` operationId).
+	PublicFeaturesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*PublicFeaturesResponse, error)
+
 	// ReadyzWithResponse Readyz
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -30118,6 +41211,16 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/resources/{resource_id}/actions/{action} (the `RunResourceAction` operationId).
 	RunResourceActionWithResponse(ctx context.Context, resourceId openapi_types.UUID, action RunResourceActionParamsAction, reqEditors ...RequestEditorFn) (*RunResourceActionResponse, error)
 
+	// GetAppAnalyticsWithResponse Get App Analytics
+	//
+	// Visitors, page views, top pages, the sites that linked here and devices for an application, counted from its request log with no
+	// script and no cookies. Crawlers and scripts are left out, and nothing personal is kept.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/analytics (the `GetAppAnalytics` operationId).
+	GetAppAnalyticsWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *GetAppAnalyticsParams, reqEditors ...RequestEditorFn) (*GetAppAnalyticsResponse, error)
+
 	// ListDatabaseBackupsWithResponse List Database Backups
 	//
 	// A Postgres database's or a Redis cache's backups, newest first: the
@@ -30138,6 +41241,192 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/resources/{resource_id}/backups (the `CreateDatabaseBackup` operationId).
 	CreateDatabaseBackupWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CreateDatabaseBackupResponse, error)
+
+	// GetBucketCorsWithResponse Get Bucket Cors
+	//
+	// The sites that may read from the bucket or upload to it from a browser, as CORS rules in the order they are tried.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/bucket/cors (the `GetBucketCors` operationId).
+	GetBucketCorsWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetBucketCorsResponse, error)
+
+	// PutBucketCorsWithBodyWithResponse Put Bucket Cors
+	//
+	// Replaces the bucket's CORS rules with the ones sent. An empty list
+	// removes them all, and then no browser on another site can call the bucket.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/bucket/cors (the `PutBucketCors` operationId).
+	PutBucketCorsWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutBucketCorsResponse, error)
+
+	// PutBucketCorsWithResponse Put Bucket Cors
+	//
+	// Replaces the bucket's CORS rules with the ones sent. An empty list
+	// removes them all, and then no browser on another site can call the bucket.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/bucket/cors (the `PutBucketCors` operationId).
+	PutBucketCorsWithResponse(ctx context.Context, resourceId openapi_types.UUID, body PutBucketCorsJSONRequestBody, reqEditors ...RequestEditorFn) (*PutBucketCorsResponse, error)
+
+	// GetBucketImportWithResponse Get Bucket Import
+	//
+	// The latest import into this bucket and how far it has got, or null when there has been none.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/bucket/import (the `GetBucketImport` operationId).
+	GetBucketImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetBucketImportResponse, error)
+
+	// StartBucketImportWithBodyWithResponse Start Bucket Import
+	//
+	// Starts copying another S3-compatible bucket into this one, keeping each object's content type and metadata.
+	// The old bucket keeps working throughout. Once the first copy is done, sync again to copy what is new or changed,
+	// and switch over when nothing writes to the old bucket any more.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/import (the `StartBucketImport` operationId).
+	StartBucketImportWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartBucketImportResponse, error)
+
+	// StartBucketImportWithResponse Start Bucket Import
+	//
+	// Starts copying another S3-compatible bucket into this one, keeping each object's content type and metadata.
+	// The old bucket keeps working throughout. Once the first copy is done, sync again to copy what is new or changed,
+	// and switch over when nothing writes to the old bucket any more.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/import (the `StartBucketImport` operationId).
+	StartBucketImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, body StartBucketImportJSONRequestBody, reqEditors ...RequestEditorFn) (*StartBucketImportResponse, error)
+
+	// CancelBucketImportWithResponse Cancel Bucket Import
+	//
+	// Stops the import without another copy. What was copied stays in this bucket.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/import/cancel (the `CancelBucketImport` operationId).
+	CancelBucketImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelBucketImportResponse, error)
+
+	// FinishBucketImportWithResponse Finish Bucket Import
+	//
+	// Switches over: copies what changed one last time, then ends the import and forgets the old bucket's key.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/import/finish (the `FinishBucketImport` operationId).
+	FinishBucketImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*FinishBucketImportResponse, error)
+
+	// SyncBucketImportWithResponse Sync Bucket Import
+	//
+	// Copies again only the objects that are new or changed in the old bucket since the last copy.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/import/sync (the `SyncBucketImport` operationId).
+	SyncBucketImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*SyncBucketImportResponse, error)
+
+	// ListBucketKeysWithResponse List Bucket Keys
+	//
+	// The keys people made for the bucket itself, oldest first. The keys of
+	// connected services are not here; they are in each service's variables.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/bucket/keys (the `ListBucketKeys` operationId).
+	ListBucketKeysWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListBucketKeysResponse, error)
+
+	// CreateBucketKeyWithBodyWithResponse Create Bucket Key
+	//
+	// Makes a key for the bucket itself, for something outside Dekka's
+	// connections such as a laptop, a backup job or an app that runs somewhere
+	// else. The secret is in this answer and cannot be read again. Only a
+	// signed-in member can make one, never an API key.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/keys (the `CreateBucketKey` operationId).
+	CreateBucketKeyWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBucketKeyResponse, error)
+
+	// CreateBucketKeyWithResponse Create Bucket Key
+	//
+	// Makes a key for the bucket itself, for something outside Dekka's
+	// connections such as a laptop, a backup job or an app that runs somewhere
+	// else. The secret is in this answer and cannot be read again. Only a
+	// signed-in member can make one, never an API key.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/keys (the `CreateBucketKey` operationId).
+	CreateBucketKeyWithResponse(ctx context.Context, resourceId openapi_types.UUID, body CreateBucketKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateBucketKeyResponse, error)
+
+	// RevokeBucketKeyWithResponse Revoke Bucket Key
+	//
+	// Revokes one of the bucket's own keys at once. Whatever used it is
+	// refused from then on, and the key cannot be brought back.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/resources/{resource_id}/bucket/keys/{key_id} (the `RevokeBucketKey` operationId).
+	RevokeBucketKeyWithResponse(ctx context.Context, resourceId openapi_types.UUID, keyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeBucketKeyResponse, error)
+
+	// CreateBucketLinkWithBodyWithResponse Create Bucket Link
+	//
+	// A link that reads (`GET`) or writes (`PUT`) one object until it
+	// expires, with no other credential. Anyone who has the link can use it, so
+	// give it the shortest life that does the job. A link to read an object
+	// that is not there is still made, and answers 404 when opened.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/links (the `CreateBucketLink` operationId).
+	CreateBucketLinkWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBucketLinkResponse, error)
+
+	// CreateBucketLinkWithResponse Create Bucket Link
+	//
+	// A link that reads (`GET`) or writes (`PUT`) one object until it
+	// expires, with no other credential. Anyone who has the link can use it, so
+	// give it the shortest life that does the job. A link to read an object
+	// that is not there is still made, and answers 404 when opened.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/links (the `CreateBucketLink` operationId).
+	CreateBucketLinkWithResponse(ctx context.Context, resourceId openapi_types.UUID, body CreateBucketLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateBucketLinkResponse, error)
+
+	// ListBucketObjectsWithResponse List Bucket Objects
+	//
+	// One page of what a bucket holds under `prefix`, read as folders: the
+	// folders one level down, then the objects beside them, in key order. Pass
+	// a folder back as `prefix` to open it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/bucket/objects (the `ListBucketObjects` operationId).
+	ListBucketObjectsWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *ListBucketObjectsParams, reqEditors ...RequestEditorFn) (*ListBucketObjectsResponse, error)
+
+	// DeleteBucketObjectsWithBodyWithResponse Delete Bucket Objects
+	//
+	// Deletes the objects named in `keys` and everything under each folder
+	// in `prefixes`. Nothing deleted can be brought back.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/objects/delete (the `DeleteBucketObjects` operationId).
+	DeleteBucketObjectsWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteBucketObjectsResponse, error)
+
+	// DeleteBucketObjectsWithResponse Delete Bucket Objects
+	//
+	// Deletes the objects named in `keys` and everything under each folder
+	// in `prefixes`. Nothing deleted can be brought back.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/bucket/objects/delete (the `DeleteBucketObjects` operationId).
+	DeleteBucketObjectsWithResponse(ctx context.Context, resourceId openapi_types.UUID, body DeleteBucketObjectsJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteBucketObjectsResponse, error)
 
 	// PlanDeclaredServicesWithResponse Plan Declared Services
 	//
@@ -30361,6 +41650,60 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/resources/{resource_id}/env/{key}/reveal (the `RevealEnvVar` operationId).
 	RevealEnvVarWithResponse(ctx context.Context, resourceId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*RevealEnvVarResponse, error)
 
+	// GetGitSourceWithResponse Get Git Source
+	//
+	// The deploy webhook address of a service built from a Git repository address, and whether it has an access token.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/git-source (the `GetGitSource` operationId).
+	GetGitSourceWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetGitSourceResponse, error)
+
+	// ClearGitTokenWithResponse Clear Git Token
+	//
+	// Removes the access token, so the repository is cloned without one.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/resources/{resource_id}/git-source/token (the `ClearGitToken` operationId).
+	ClearGitTokenWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ClearGitTokenResponse, error)
+
+	// SetGitTokenWithBodyWithResponse Set Git Token
+	//
+	// Sets the access token Dekka clones a private repository with. It is sealed and never shown again.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/git-source/token (the `SetGitToken` operationId).
+	SetGitTokenWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetGitTokenResponse, error)
+
+	// SetGitTokenWithResponse Set Git Token
+	//
+	// Sets the access token Dekka clones a private repository with. It is sealed and never shown again.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/git-source/token (the `SetGitToken` operationId).
+	SetGitTokenWithResponse(ctx context.Context, resourceId openapi_types.UUID, body SetGitTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*SetGitTokenResponse, error)
+
+	// RevealWebhookSecretWithResponse Reveal Webhook Secret
+	//
+	// The deploy webhook's secret, to paste into the Git host. Every reveal is audited.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/git-source/webhook-secret (the `RevealWebhookSecret` operationId).
+	RevealWebhookSecretWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevealWebhookSecretResponse, error)
+
+	// RotateGitWebhookSecretWithResponse Rotate Git Webhook Secret
+	//
+	// Replaces the deploy webhook's secret. Pushes signed with the old one are refused from now on.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/git-source/webhook-secret/rotate (the `RotateGitWebhookSecret` operationId).
+	RotateGitWebhookSecretWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RotateGitWebhookSecretResponse, error)
+
 	// GetResourceHttpLogsWithResponse Get Resource Http Logs
 	//
 	// HTTP request logs for an application, read from the engine, oldest
@@ -30371,9 +41714,62 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/resources/{resource_id}/http-logs (the `GetResourceHttpLogs` operationId).
 	GetResourceHttpLogsWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *GetResourceHttpLogsParams, reqEditors ...RequestEditorFn) (*GetResourceHttpLogsResponse, error)
 
+	// GetImportWithResponse Get Import
+	//
+	// The latest import into this database and how far it has got, or null when there has been none.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/import (the `GetImport` operationId).
+	GetImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetImportResponse, error)
+
+	// StartImportWithBodyWithResponse Start Import
+	//
+	// Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
+	// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
+	// when the old database doesn't allow replication. The old database keeps working throughout.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
+	StartImportWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartImportResponse, error)
+
+	// StartImportWithResponse Start Import
+	//
+	// Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
+	// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
+	// when the old database doesn't allow replication. The old database keeps working throughout.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
+	StartImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, body StartImportJSONRequestBody, reqEditors ...RequestEditorFn) (*StartImportResponse, error)
+
+	// CancelImportWithResponse Cancel Import
+	//
+	// Stops the import without switching over. What was copied stays in this database.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/import/cancel (the `CancelImport` operationId).
+	CancelImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelImportResponse, error)
+
+	// FinishImportWithResponse Finish Import
+	//
+	// Switches over, once writes to the old database have stopped: Dekka waits until its copy has caught up,
+	// sets each sequence to the old database's value, and ends the replication. A copy made by a dump is made
+	// once more.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/import/finish (the `FinishImport` operationId).
+	FinishImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*FinishImportResponse, error)
+
 	// GetResourceLogsWithResponse Get Resource Logs
 	//
-	// Runtime logs, read from the engine.
+	// Runtime logs, read from the engine, oldest first after `after`. A
+	// reader that wants the latest output starts with `tail` and then follows
+	// with `after=next_after`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30389,9 +41785,45 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/resources/{resource_id}/metrics (the `GetResourceMetrics` operationId).
 	GetResourceMetricsWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *GetResourceMetricsParams, reqEditors ...RequestEditorFn) (*GetResourceMetricsResponse, error)
 
+	// RemoveResourcePasswordWithResponse Remove Resource Password
+	//
+	// Stops asking visitors for a password, so anyone can open the site again. Removing one that isn't set
+	// changes nothing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/resources/{resource_id}/password (the `RemoveResourcePassword` operationId).
+	RemoveResourcePasswordWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemoveResourcePasswordResponse, error)
+
+	// SetResourcePasswordWithBodyWithResponse Set Resource Password
+	//
+	// Asks every visitor to an application's addresses for a password before the site loads, checked at the
+	// ingress before a request reaches the service. Setting it again replaces it. The password is stored hashed
+	// and never shown, and a running service gets it within a minute without a deploy. Only an application can
+	// have one (422 not_an_application).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/password (the `SetResourcePassword` operationId).
+	SetResourcePasswordWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetResourcePasswordResponse, error)
+
+	// SetResourcePasswordWithResponse Set Resource Password
+	//
+	// Asks every visitor to an application's addresses for a password before the site loads, checked at the
+	// ingress before a request reaches the service. Setting it again replaces it. The password is stored hashed
+	// and never shown, and a running service gets it within a minute without a deploy. Only an application can
+	// have one (422 not_an_application).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/resources/{resource_id}/password (the `SetResourcePassword` operationId).
+	SetResourcePasswordWithResponse(ctx context.Context, resourceId openapi_types.UUID, body SetResourcePasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*SetResourcePasswordResponse, error)
+
 	// ListRedisKeysWithResponse List Redis Keys
 	//
-	// A page of keys matching `pattern` (glob syntax), read with SCAN.
+	// A page of keys matching `pattern` (glob syntax), read with SCAN. Each
+	// key comes with the start of its value, which can be a session or a code,
+	// so this needs the role the SQL console needs and is audited as it is.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -30455,6 +41887,109 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/resources/{resource_id}/runs (the `CreateJobRun` operationId).
 	CreateJobRunWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CreateJobRunResponse, error)
 
+	// ShareDatabaseOwnershipWithResponse Share Database Ownership
+	//
+	// Has every service connected to a Postgres database create its objects as the database's owner, `app`, and
+	// hands `app` what each one created before, so every connected service can use and migrate every table. A
+	// connection made since this arrived does so already, and running it again is harmless. Each table is locked
+	// for a moment while it changes hands. The operation fails with `share_incomplete`, naming each service whose
+	// connection could not be changed, and the others stay changed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/share-ownership (the `ShareDatabaseOwnership` operationId).
+	ShareDatabaseOwnershipWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ShareDatabaseOwnershipResponse, error)
+
+	// GetAppTrafficWithResponse Get App Traffic
+	//
+	// An application's traffic over the last `days`: requests by status class and response time percentiles
+	// over time, the hours of the week requests arrive in, visitors, top pages and the sites that linked here,
+	// all counted from its request log on the platform, with nothing personal kept.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/traffic (the `GetAppTraffic` operationId).
+	GetAppTrafficWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *GetAppTrafficParams, reqEditors ...RequestEditorFn) (*GetAppTrafficResponse, error)
+
+	// GetVeilWithResponse Get Veil
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/veil (the `GetVeil` operationId).
+	GetVeilWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetVeilResponse, error)
+
+	// UpdateVeilWithBodyWithResponse Update Veil
+	//
+	// Changes the fields sent and redeploys the Veil with them. A policy is checked by Veil first and
+	// refused with 422 invalid_policy, naming each error's path. Saving policy_yaml makes it the policy that
+	// runs and clears policy_rules.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/resources/{resource_id}/veil (the `UpdateVeil` operationId).
+	UpdateVeilWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVeilResponse, error)
+
+	// UpdateVeilWithResponse Update Veil
+	//
+	// Changes the fields sent and redeploys the Veil with them. A policy is checked by Veil first and
+	// refused with 422 invalid_policy, naming each error's path. Saving policy_yaml makes it the policy that
+	// runs and clears policy_rules.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/resources/{resource_id}/veil (the `UpdateVeil` operationId).
+	UpdateVeilWithResponse(ctx context.Context, resourceId openapi_types.UUID, body UpdateVeilJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVeilResponse, error)
+
+	// VeilFindingsWithResponse Veil Findings
+	//
+	// The details the Veil caught, newest first, read from the Veil itself as they are asked for. Dekka
+	// neither stores nor logs them. Page with `before=next_before`. 503 veil_unreachable when the Veil can't be
+	// reached.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/veil/findings (the `VeilFindings` operationId).
+	VeilFindingsWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *VeilFindingsParams, reqEditors ...RequestEditorFn) (*VeilFindingsResponse, error)
+
+	// VeilInsightsWithResponse Veil Insights
+	//
+	// Counts from the Veil's hourly reports, read every ten minutes. Never a value it caught.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/{resource_id}/veil/insights (the `VeilInsights` operationId).
+	VeilInsightsWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *VeilInsightsParams, reqEditors ...RequestEditorFn) (*VeilInsightsResponse, error)
+
+	// CreateVeilKeyWithBodyWithResponse Create Veil Key
+	//
+	// A new key for the Veil, in full in `key` this once, and only its prefix afterwards. The Veil is
+	// redeployed so it accepts the key.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/veil/keys (the `CreateVeilKey` operationId).
+	CreateVeilKeyWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVeilKeyResponse, error)
+
+	// CreateVeilKeyWithResponse Create Veil Key
+	//
+	// A new key for the Veil, in full in `key` this once, and only its prefix afterwards. The Veil is
+	// redeployed so it accepts the key.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/veil/keys (the `CreateVeilKey` operationId).
+	CreateVeilKeyWithResponse(ctx context.Context, resourceId openapi_types.UUID, body CreateVeilKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateVeilKeyResponse, error)
+
+	// RevokeVeilKeyWithResponse Revoke Veil Key
+	//
+	// Revokes a key, and redeploys the Veil so it stops accepting it. Services connected to the Veil are
+	// given its first key that is still live.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/resources/{resource_id}/veil/keys/{key_id} (the `RevokeVeilKey` operationId).
+	RevokeVeilKeyWithResponse(ctx context.Context, resourceId openapi_types.UUID, keyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeVeilKeyResponse, error)
+
 	// GetVolumeWithResponse Get Volume
 	//
 	// The service's volume, or null when it has none.
@@ -30508,6 +42043,50 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/servers/{server_id}/actions/{action} (the `RunServerAction` operationId).
 	RunServerActionWithResponse(ctx context.Context, serverId openapi_types.UUID, action RunServerActionParamsAction, reqEditors ...RequestEditorFn) (*RunServerActionResponse, error)
+
+	// PayForServerWithResponse Pay For Server
+	//
+	// Starts a checkout for what a server paid for a month ahead owes: its first month while it waits to be
+	// made, or its next month when it is paid by hand or its month has ended unpaid. Send the browser to
+	// `checkout_url`. A server stopped for an unpaid month starts again once it is paid for.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/servers/{server_id}/checkout (the `PayForServer` operationId).
+	PayForServerWithResponse(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PayForServerResponse, error)
+
+	// GetServerDomainsWithResponse Get Server Domains
+	//
+	// A server's domains with the state of each one's certificate: active, issuing while the certificate is
+	// being obtained, or waiting_for_dns until the domain's A record points at the server. Dekka asks for a missing
+	// certificate again by itself, every quarter hour at most.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/servers/{server_id}/domains (the `GetServerDomains` operationId).
+	GetServerDomainsWithResponse(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetServerDomainsResponse, error)
+
+	// SetServerDomainsWithBodyWithResponse Set Server Domains
+	//
+	// Replaces the domains a server answers on. Each domain reaches one of the ports the server publishes, and
+	// answers over HTTPS once its DNS has an A record pointing at the server's public address. A domain that
+	// something else on Dekka answers on is refused with 409 domain_taken.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/servers/{server_id}/domains (the `SetServerDomains` operationId).
+	SetServerDomainsWithBodyWithResponse(ctx context.Context, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServerDomainsResponse, error)
+
+	// SetServerDomainsWithResponse Set Server Domains
+	//
+	// Replaces the domains a server answers on. Each domain reaches one of the ports the server publishes, and
+	// answers over HTTPS once its DNS has an A record pointing at the server's public address. A domain that
+	// something else on Dekka answers on is refused with 409 domain_taken.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/servers/{server_id}/domains (the `SetServerDomains` operationId).
+	SetServerDomainsWithResponse(ctx context.Context, serverId openapi_types.UUID, body SetServerDomainsJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServerDomainsResponse, error)
 
 	// RebuildServerWithBodyWithResponse Rebuild Server
 	//
@@ -30576,6 +42155,29 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/servers/{server_id}/root-password (the `SetServerRootPassword` operationId).
 	SetServerRootPasswordWithResponse(ctx context.Context, serverId openapi_types.UUID, body SetServerRootPasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServerRootPasswordResponse, error)
+
+	// RemoveAgentWithResponse Remove Agent
+	//
+	// Forgets a server's agent, so that its token stops working. It needs a
+	// person signed in to the dashboard.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/servers/{server_id}/sentry-agent (the `RemoveAgent` operationId).
+	RemoveAgentWithResponse(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemoveAgentResponse, error)
+
+	// IssueAgentCodeWithResponse Issue Agent Code
+	//
+	// Makes a one-time code for installing the Sentry agent on a virtual
+	// server, with the command to run there. The agent reports the programs
+	// running on the server, its listening ports and its sign-ins once a
+	// minute. It sends no command-line arguments, takes no commands and opens
+	// no port. Running the command again on a server replaces its token.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/servers/{server_id}/sentry-agent (the `IssueAgentCode` operationId).
+	IssueAgentCodeWithResponse(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*IssueAgentCodeResponse, error)
 
 	// SwitchServerShellOffWithResponse Switch Server Shell Off
 	//
@@ -30725,6 +42327,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/support/tickets/{ticket_id} (the `GetSupportTicket` operationId).
 	GetSupportTicketWithResponse(ctx context.Context, ticketId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetSupportTicketResponse, error)
 
+	// StopSharingWithSupportWithResponse Stop Sharing With Support
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/support/tickets/{ticket_id}/access (the `StopSharingWithSupport` operationId).
+	StopSharingWithSupportWithResponse(ctx context.Context, ticketId openapi_types.UUID, reqEditors ...RequestEditorFn) (*StopSharingWithSupportResponse, error)
+
+	// ShareWithSupportWithResponse Share With Support
+	//
+	// Lets Dekka's staff look at the request's organisation for 24 hours, read only and with variables'
+	// values hidden. It ends sooner when stopped or when the request is closed. Only a person signed in to
+	// the dashboard can give it, never an API key.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/support/tickets/{ticket_id}/access (the `ShareWithSupport` operationId).
+	ShareWithSupportWithResponse(ctx context.Context, ticketId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ShareWithSupportResponse, error)
+
 	// CloseSupportTicketWithResponse Close Support Ticket
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -30749,6 +42369,25 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/support/tickets/{ticket_id}/messages (the `ReplySupportTicket` operationId).
 	ReplySupportTicketWithResponse(ctx context.Context, ticketId openapi_types.UUID, body ReplySupportTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplySupportTicketResponse, error)
+
+	// UnreadSupportWithResponse Unread Support
+	//
+	// How many of the person's requests have a reply from Dekka they haven't opened, for the sidebar's count.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/support/unread (the `UnreadSupport` operationId).
+	UnreadSupportWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UnreadSupportResponse, error)
+
+	// VeilEntitiesWithResponse Veil Entities
+	//
+	// The kinds of detail Veil finds, as Veil lists them, for choosing what a policy does with each.
+	// Answers 404 unless managed Veil is on for the organisation named, or for one the caller belongs to.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/veil/entities (the `VeilEntities` operationId).
+	VeilEntitiesWithResponse(ctx context.Context, params *VeilEntitiesParams, reqEditors ...RequestEditorFn) (*VeilEntitiesResponse, error)
 
 	// DeleteVolumeWithResponse Delete Volume
 	//
@@ -30778,6 +42417,48 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/volumes/{volume_id}/backups (the `CreateVolumeBackup` operationId).
 	CreateVolumeBackupWithResponse(ctx context.Context, volumeId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CreateVolumeBackupResponse, error)
+
+	// GetVolumeImportWithResponse Get Volume Import
+	//
+	// The latest import into this volume, or null when there has been none.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/volumes/{volume_id}/import (the `GetVolumeImport` operationId).
+	GetVolumeImportWithResponse(ctx context.Context, volumeId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetVolumeImportResponse, error)
+
+	// StartVolumeImportWithBodyWithResponse Start Volume Import
+	//
+	// Fills the volume from a .tar.gz, replacing what it holds. From a link, Dekka stops the service, fetches and
+	// unpacks the archive and starts the service again. For an upload, the answer carries a link to send the archive
+	// to, and POST .../import/{import_id}/start unpacks it once it is there. If the archive can't be fetched or
+	// unpacked, the volume is left as it was.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/volumes/{volume_id}/import (the `StartVolumeImport` operationId).
+	StartVolumeImportWithBodyWithResponse(ctx context.Context, volumeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartVolumeImportResponse, error)
+
+	// StartVolumeImportWithResponse Start Volume Import
+	//
+	// Fills the volume from a .tar.gz, replacing what it holds. From a link, Dekka stops the service, fetches and
+	// unpacks the archive and starts the service again. For an upload, the answer carries a link to send the archive
+	// to, and POST .../import/{import_id}/start unpacks it once it is there. If the archive can't be fetched or
+	// unpacked, the volume is left as it was.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/volumes/{volume_id}/import (the `StartVolumeImport` operationId).
+	StartVolumeImportWithResponse(ctx context.Context, volumeId openapi_types.UUID, body StartVolumeImportJSONRequestBody, reqEditors ...RequestEditorFn) (*StartVolumeImportResponse, error)
+
+	// StartVolumeUploadWithResponse Start Volume Upload
+	//
+	// Unpacks an uploaded archive into the volume, once the upload has finished.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/volumes/{volume_id}/import/{import_id}/start (the `StartVolumeUpload` operationId).
+	StartVolumeUploadWithResponse(ctx context.Context, volumeId openapi_types.UUID, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*StartVolumeUploadResponse, error)
 
 	// ResizeVolumeWithBodyWithResponse Resize Volume
 	//
@@ -30854,6 +42535,109 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/webhooks/{webhook_id}/test (the `TestWebhook` operationId).
 	TestWebhookWithResponse(ctx context.Context, webhookId openapi_types.UUID, reqEditors ...RequestEditorFn) (*TestWebhookResponse, error)
+}
+
+type EnrolAgentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EnrolOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EnrolAgentResponse) GetJSON200() *EnrolOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r EnrolAgentResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r EnrolAgentResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r EnrolAgentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EnrolAgentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EnrolAgentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EnrolAgentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AgentReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r AgentReportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r AgentReportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r AgentReportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgentReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgentReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgentReportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type CreateSpeechResponse struct {
@@ -34574,6 +46358,116 @@ func (r ReplaceEnvironmentFirewallResponse) ContentType() string {
 	return ""
 }
 
+type PlanImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ChangesetOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PlanImportResponse) GetJSON201() *ChangesetOut {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r PlanImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r PlanImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r PlanImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PlanImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PlanImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PlanImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReadImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ImportTranslation
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReadImportResponse) GetJSON200() *ImportTranslation {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ReadImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ReadImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ReadImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PlanTemplateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -35001,6 +46895,61 @@ func (r RevealSharedVariableResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RevealSharedVariableResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateVeilResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *CreatedVeilOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateVeilResponse) GetJSON201() *CreatedVeilOut {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r CreateVeilResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r CreateVeilResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateVeilResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateVeilResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateVeilResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateVeilResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -35475,6 +47424,116 @@ func (r HealthzResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HealthzResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReceiveGitPushResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WebhookResult
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReceiveGitPushResponse) GetJSON200() *WebhookResult {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ReceiveGitPushResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ReceiveGitPushResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ReceiveGitPushResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReceiveGitPushResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReceiveGitPushResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReceiveGitPushResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TranslateImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ImportTranslation
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TranslateImportResponse) GetJSON200() *ImportTranslation {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r TranslateImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r TranslateImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r TranslateImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TranslateImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TranslateImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TranslateImportResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -36127,6 +48186,61 @@ func (r PutNotificationPreferencesResponse) ContentType() string {
 	return ""
 }
 
+type FinishOnboardingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OnboardingStatus
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FinishOnboardingResponse) GetJSON200() *OnboardingStatus {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r FinishOnboardingResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r FinishOnboardingResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r FinishOnboardingResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FinishOnboardingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FinishOnboardingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FinishOnboardingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListMyPasskeysResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -36547,6 +48661,61 @@ func (r GetOperationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetOperationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OrganizationFeaturesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeaturesOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OrganizationFeaturesResponse) GetJSON200() *FeaturesOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r OrganizationFeaturesResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r OrganizationFeaturesResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r OrganizationFeaturesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrganizationFeaturesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrganizationFeaturesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrganizationFeaturesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -37213,6 +49382,171 @@ func (r VerifyBillingCheckoutResponse) ContentType() string {
 	return ""
 }
 
+type GetCreditResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CreditOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCreditResponse) GetJSON200() *CreditOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetCreditResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetCreditResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCreditResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCreditResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCreditResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCreditResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetAutoTopUpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CreditOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetAutoTopUpResponse) GetJSON200() *CreditOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r SetAutoTopUpResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r SetAutoTopUpResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r SetAutoTopUpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetAutoTopUpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetAutoTopUpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetAutoTopUpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StartTopUpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *CheckoutOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r StartTopUpResponse) GetJSON201() *CheckoutOut {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StartTopUpResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StartTopUpResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StartTopUpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StartTopUpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartTopUpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StartTopUpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetBillingDetailsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -37323,6 +49657,61 @@ func (r PutBillingDetailsResponse) ContentType() string {
 	return ""
 }
 
+type GetBillForecastResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ForecastOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetBillForecastResponse) GetJSON200() *ForecastOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetBillForecastResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetBillForecastResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetBillForecastResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetBillForecastResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBillForecastResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetBillForecastResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListInvoicesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -37427,6 +49816,61 @@ func (r GetInvoiceResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetInvoiceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StartInvoiceCheckoutResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *CheckoutOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r StartInvoiceCheckoutResponse) GetJSON201() *CheckoutOut {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StartInvoiceCheckoutResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StartInvoiceCheckoutResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StartInvoiceCheckoutResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StartInvoiceCheckoutResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartInvoiceCheckoutResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StartInvoiceCheckoutResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -37619,6 +50063,61 @@ func (r SetDefaultPaymentMethodResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SetDefaultPaymentMethodResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StartRenewalCheckoutResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *CheckoutOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r StartRenewalCheckoutResponse) GetJSON201() *CheckoutOut {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StartRenewalCheckoutResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StartRenewalCheckoutResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StartRenewalCheckoutResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StartRenewalCheckoutResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartRenewalCheckoutResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StartRenewalCheckoutResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -37955,6 +50454,61 @@ func (r GetUpcomingInvoiceResponse) ContentType() string {
 	return ""
 }
 
+type RequestUpgradeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SubscriptionOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RequestUpgradeResponse) GetJSON200() *SubscriptionOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r RequestUpgradeResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r RequestUpgradeResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r RequestUpgradeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RequestUpgradeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RequestUpgradeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RequestUpgradeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetUsageSummaryResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -38065,6 +50619,116 @@ func (r ListUsageRecordsResponse) ContentType() string {
 	return ""
 }
 
+type KeepOrgResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrgOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r KeepOrgResponse) GetJSON200() *OrgOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r KeepOrgResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r KeepOrgResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r KeepOrgResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r KeepOrgResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KeepOrgResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r KeepOrgResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteOrgResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrgOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteOrgResponse) GetJSON200() *OrgOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r DeleteOrgResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r DeleteOrgResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteOrgResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteOrgResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteOrgResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteOrgResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetGithubInstallUrlResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -38169,6 +50833,54 @@ func (r ListGithubInstallationsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListGithubInstallationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UnlinkGithubInstallationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r UnlinkGithubInstallationResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r UnlinkGithubInstallationResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r UnlinkGithubInstallationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnlinkGithubInstallationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnlinkGithubInstallationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnlinkGithubInstallationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -38499,6 +51211,164 @@ func (r CreateOrgInvitationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateOrgInvitationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type LiftOrgLockdownResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r LiftOrgLockdownResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r LiftOrgLockdownResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r LiftOrgLockdownResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r LiftOrgLockdownResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r LiftOrgLockdownResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r LiftOrgLockdownResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StartOrgLockdownResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]LockdownState
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r StartOrgLockdownResponse) GetJSON200() *[]LockdownState {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StartOrgLockdownResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StartOrgLockdownResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StartOrgLockdownResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StartOrgLockdownResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartOrgLockdownResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StartOrgLockdownResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListLockdownsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]LockdownState
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListLockdownsResponse) GetJSON200() *[]LockdownState {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListLockdownsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListLockdownsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListLockdownsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListLockdownsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListLockdownsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListLockdownsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -38986,6 +51856,61 @@ func (r DeleteRegistryCredentialResponse) ContentType() string {
 	return ""
 }
 
+type ReadOrgSentryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrgSentryOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReadOrgSentryResponse) GetJSON200() *OrgSentryOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ReadOrgSentryResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ReadOrgSentryResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ReadOrgSentryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadOrgSentryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadOrgSentryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadOrgSentryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListSshKeysResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -39145,6 +52070,61 @@ func (r GetOrgSubscriptionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetOrgSubscriptionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListOrgVeilsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]OrgVeilOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListOrgVeilsResponse) GetJSON200() *[]OrgVeilOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListOrgVeilsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListOrgVeilsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListOrgVeilsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListOrgVeilsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListOrgVeilsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListOrgVeilsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -39742,6 +52722,164 @@ func (r PreviewAiPrivacyResponse) ContentType() string {
 	return ""
 }
 
+type ListBlockedResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]BlockedSourceOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListBlockedResponse) GetJSON200() *[]BlockedSourceOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListBlockedResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListBlockedResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListBlockedResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBlockedResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBlockedResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBlockedResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type BlockSourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *BlockedSourceOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r BlockSourceResponse) GetJSON201() *BlockedSourceOut {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r BlockSourceResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r BlockSourceResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r BlockSourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BlockSourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BlockSourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BlockSourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UnblockSourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r UnblockSourceResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r UnblockSourceResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r UnblockSourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnblockSourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnblockSourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnblockSourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetCanvasResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -40175,6 +53313,329 @@ func (r StreamProjectEventsResponse) ContentType() string {
 	return ""
 }
 
+type ReadIncidentReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *IncidentReportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReadIncidentReportResponse) GetJSON200() *IncidentReportOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ReadIncidentReportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ReadIncidentReportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ReadIncidentReportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadIncidentReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadIncidentReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadIncidentReportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type LiftLockdownResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r LiftLockdownResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r LiftLockdownResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r LiftLockdownResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r LiftLockdownResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r LiftLockdownResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r LiftLockdownResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReadLockdownResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LockdownState
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReadLockdownResponse) GetJSON200() *LockdownState {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ReadLockdownResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ReadLockdownResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ReadLockdownResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadLockdownResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadLockdownResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadLockdownResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StartLockdownResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LockdownState
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r StartLockdownResponse) GetJSON200() *LockdownState {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StartLockdownResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StartLockdownResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StartLockdownResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StartLockdownResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartLockdownResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StartLockdownResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListProjectLockdownsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]PastLockdown
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListProjectLockdownsResponse) GetJSON200() *[]PastLockdown {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListProjectLockdownsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListProjectLockdownsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListProjectLockdownsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListProjectLockdownsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListProjectLockdownsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListProjectLockdownsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type WriteIncidentReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *IncidentReportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r WriteIncidentReportResponse) GetJSON201() *IncidentReportOut {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r WriteIncidentReportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r WriteIncidentReportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r WriteIncidentReportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r WriteIncidentReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r WriteIncidentReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r WriteIncidentReportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SearchLogsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -40224,6 +53685,171 @@ func (r SearchLogsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SearchLogsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReadMaintenancePageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MaintenancePageOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReadMaintenancePageResponse) GetJSON200() *MaintenancePageOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ReadMaintenancePageResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ReadMaintenancePageResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ReadMaintenancePageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadMaintenancePageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadMaintenancePageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadMaintenancePageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SaveMaintenancePageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MaintenancePageOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SaveMaintenancePageResponse) GetJSON200() *MaintenancePageOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r SaveMaintenancePageResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r SaveMaintenancePageResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r SaveMaintenancePageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SaveMaintenancePageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SaveMaintenancePageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SaveMaintenancePageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PreviewMaintenancePageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PagePreview
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewMaintenancePageResponse) GetJSON200() *PagePreview {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r PreviewMaintenancePageResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r PreviewMaintenancePageResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewMaintenancePageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewMaintenancePageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewMaintenancePageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewMaintenancePageResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -40444,6 +54070,336 @@ func (r CreateResourceResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateResourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReadSentryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SentryOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReadSentryResponse) GetJSON200() *SentryOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ReadSentryResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ReadSentryResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ReadSentryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadSentryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadSentryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadSentryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetSentryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SentryOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetSentryResponse) GetJSON200() *SentryOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r SetSentryResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r SetSentryResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r SetSentryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetSentryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetSentryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetSentryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAgentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]AgentOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAgentsResponse) GetJSON200() *[]AgentOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListAgentsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListAgentsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAgentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAgentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAgentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAgentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListFindingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]AppDomainsSentrySchemasFindingOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListFindingsResponse) GetJSON200() *[]AppDomainsSentrySchemasFindingOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListFindingsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListFindingsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListFindingsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListFindingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListFindingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListFindingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CloseFindingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AppDomainsSentrySchemasFindingOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CloseFindingResponse) GetJSON200() *AppDomainsSentrySchemasFindingOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r CloseFindingResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r CloseFindingResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r CloseFindingResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CloseFindingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CloseFindingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CloseFindingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarkExpectedResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AppDomainsSentrySchemasFindingOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarkExpectedResponse) GetJSON200() *AppDomainsSentrySchemasFindingOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r MarkExpectedResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r MarkExpectedResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r MarkExpectedResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarkExpectedResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarkExpectedResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarkExpectedResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -40774,6 +54730,61 @@ func (r CreateProjectWebhookResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateProjectWebhookResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicFeaturesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeaturesOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicFeaturesResponse) GetJSON200() *FeaturesOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r PublicFeaturesResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r PublicFeaturesResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicFeaturesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicFeaturesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicFeaturesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicFeaturesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -41117,6 +55128,61 @@ func (r RunResourceActionResponse) ContentType() string {
 	return ""
 }
 
+type GetAppAnalyticsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AppAnalyticsOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAppAnalyticsResponse) GetJSON200() *AppAnalyticsOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetAppAnalyticsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetAppAnalyticsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAppAnalyticsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAppAnalyticsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAppAnalyticsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAppAnalyticsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListDatabaseBackupsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -41221,6 +55287,714 @@ func (r CreateDatabaseBackupResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateDatabaseBackupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetBucketCorsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CorsOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetBucketCorsResponse) GetJSON200() *CorsOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetBucketCorsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetBucketCorsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetBucketCorsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetBucketCorsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBucketCorsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetBucketCorsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutBucketCorsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CorsOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutBucketCorsResponse) GetJSON200() *CorsOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r PutBucketCorsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r PutBucketCorsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r PutBucketCorsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutBucketCorsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutBucketCorsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutBucketCorsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetBucketImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BucketImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetBucketImportResponse) GetJSON200() *BucketImportOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetBucketImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetBucketImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetBucketImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetBucketImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBucketImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetBucketImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StartBucketImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *BucketImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r StartBucketImportResponse) GetJSON202() *BucketImportOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StartBucketImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StartBucketImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StartBucketImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StartBucketImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartBucketImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StartBucketImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CancelBucketImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *BucketImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r CancelBucketImportResponse) GetJSON202() *BucketImportOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r CancelBucketImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r CancelBucketImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r CancelBucketImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CancelBucketImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CancelBucketImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CancelBucketImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FinishBucketImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *BucketImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r FinishBucketImportResponse) GetJSON202() *BucketImportOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r FinishBucketImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r FinishBucketImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r FinishBucketImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FinishBucketImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FinishBucketImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FinishBucketImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SyncBucketImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *BucketImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r SyncBucketImportResponse) GetJSON202() *BucketImportOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r SyncBucketImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r SyncBucketImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r SyncBucketImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SyncBucketImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SyncBucketImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SyncBucketImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBucketKeysResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]BucketKeyOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListBucketKeysResponse) GetJSON200() *[]BucketKeyOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListBucketKeysResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListBucketKeysResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListBucketKeysResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBucketKeysResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBucketKeysResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBucketKeysResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateBucketKeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *BucketKeyCreatedOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateBucketKeyResponse) GetJSON201() *BucketKeyCreatedOut {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r CreateBucketKeyResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r CreateBucketKeyResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateBucketKeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateBucketKeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateBucketKeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateBucketKeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeBucketKeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r RevokeBucketKeyResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r RevokeBucketKeyResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeBucketKeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeBucketKeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeBucketKeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeBucketKeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateBucketLinkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LinkOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateBucketLinkResponse) GetJSON200() *LinkOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r CreateBucketLinkResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r CreateBucketLinkResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateBucketLinkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateBucketLinkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateBucketLinkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateBucketLinkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBucketObjectsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ObjectsOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListBucketObjectsResponse) GetJSON200() *ObjectsOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListBucketObjectsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListBucketObjectsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListBucketObjectsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBucketObjectsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBucketObjectsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBucketObjectsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteBucketObjectsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ObjectsDeletedOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteBucketObjectsResponse) GetJSON200() *ObjectsDeletedOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r DeleteBucketObjectsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r DeleteBucketObjectsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteBucketObjectsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteBucketObjectsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteBucketObjectsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteBucketObjectsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -42155,6 +56929,281 @@ func (r RevealEnvVarResponse) ContentType() string {
 	return ""
 }
 
+type GetGitSourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GitSourceOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetGitSourceResponse) GetJSON200() *GitSourceOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetGitSourceResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetGitSourceResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetGitSourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetGitSourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetGitSourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetGitSourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ClearGitTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GitSourceOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ClearGitTokenResponse) GetJSON200() *GitSourceOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ClearGitTokenResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ClearGitTokenResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ClearGitTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ClearGitTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ClearGitTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ClearGitTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetGitTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GitSourceOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetGitTokenResponse) GetJSON200() *GitSourceOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r SetGitTokenResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r SetGitTokenResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r SetGitTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetGitTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetGitTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetGitTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevealWebhookSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WebhookSecretOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RevealWebhookSecretResponse) GetJSON200() *WebhookSecretOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r RevealWebhookSecretResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r RevealWebhookSecretResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r RevealWebhookSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevealWebhookSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevealWebhookSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevealWebhookSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RotateGitWebhookSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WebhookSecretOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RotateGitWebhookSecretResponse) GetJSON200() *WebhookSecretOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r RotateGitWebhookSecretResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r RotateGitWebhookSecretResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r RotateGitWebhookSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RotateGitWebhookSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RotateGitWebhookSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RotateGitWebhookSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetResourceHttpLogsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -42204,6 +57253,226 @@ func (r GetResourceHttpLogsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetResourceHttpLogsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetImportResponse) GetJSON200() *ImportOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StartImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r StartImportResponse) GetJSON202() *ImportOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StartImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StartImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StartImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StartImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StartImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CancelImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r CancelImportResponse) GetJSON202() *ImportOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r CancelImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r CancelImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r CancelImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CancelImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CancelImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CancelImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FinishImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r FinishImportResponse) GetJSON202() *ImportOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r FinishImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r FinishImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r FinishImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FinishImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FinishImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FinishImportResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -42314,6 +57583,116 @@ func (r GetResourceMetricsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetResourceMetricsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveResourcePasswordResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResourceOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RemoveResourcePasswordResponse) GetJSON200() *ResourceOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r RemoveResourcePasswordResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r RemoveResourcePasswordResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveResourcePasswordResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveResourcePasswordResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveResourcePasswordResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveResourcePasswordResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetResourcePasswordResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResourceOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetResourcePasswordResponse) GetJSON200() *ResourceOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r SetResourcePasswordResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r SetResourcePasswordResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r SetResourcePasswordResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetResourcePasswordResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetResourcePasswordResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetResourcePasswordResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -42595,6 +57974,439 @@ func (r CreateJobRunResponse) ContentType() string {
 	return ""
 }
 
+type ShareDatabaseOwnershipResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *OperationOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ShareDatabaseOwnershipResponse) GetJSON202() *OperationOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ShareDatabaseOwnershipResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ShareDatabaseOwnershipResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ShareDatabaseOwnershipResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ShareDatabaseOwnershipResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ShareDatabaseOwnershipResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ShareDatabaseOwnershipResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAppTrafficResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AppTrafficOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAppTrafficResponse) GetJSON200() *AppTrafficOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetAppTrafficResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetAppTrafficResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAppTrafficResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAppTrafficResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAppTrafficResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAppTrafficResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetVeilResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VeilOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetVeilResponse) GetJSON200() *VeilOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetVeilResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetVeilResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetVeilResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVeilResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVeilResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVeilResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateVeilResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VeilOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateVeilResponse) GetJSON200() *VeilOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r UpdateVeilResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r UpdateVeilResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateVeilResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateVeilResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateVeilResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateVeilResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type VeilFindingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FindingsOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r VeilFindingsResponse) GetJSON200() *FindingsOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r VeilFindingsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r VeilFindingsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r VeilFindingsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r VeilFindingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VeilFindingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r VeilFindingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type VeilInsightsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VeilInsightsOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r VeilInsightsResponse) GetJSON200() *VeilInsightsOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r VeilInsightsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r VeilInsightsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r VeilInsightsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r VeilInsightsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VeilInsightsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r VeilInsightsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateVeilKeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *NewVeilKeyOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateVeilKeyResponse) GetJSON201() *NewVeilKeyOut {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r CreateVeilKeyResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r CreateVeilKeyResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateVeilKeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateVeilKeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateVeilKeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateVeilKeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeVeilKeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r RevokeVeilKeyResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r RevokeVeilKeyResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeVeilKeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeVeilKeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeVeilKeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeVeilKeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetVolumeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -42870,6 +58682,171 @@ func (r RunServerActionResponse) ContentType() string {
 	return ""
 }
 
+type PayForServerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServerOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PayForServerResponse) GetJSON200() *ServerOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r PayForServerResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r PayForServerResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r PayForServerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PayForServerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PayForServerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PayForServerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetServerDomainsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ServerDomainCertificateOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetServerDomainsResponse) GetJSON200() *[]ServerDomainCertificateOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetServerDomainsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetServerDomainsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetServerDomainsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetServerDomainsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetServerDomainsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetServerDomainsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetServerDomainsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServerOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetServerDomainsResponse) GetJSON200() *ServerOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r SetServerDomainsResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r SetServerDomainsResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r SetServerDomainsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetServerDomainsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetServerDomainsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetServerDomainsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RebuildServerResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -43022,6 +58999,109 @@ func (r SetServerRootPasswordResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SetServerRootPasswordResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveAgentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r RemoveAgentResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r RemoveAgentResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveAgentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveAgentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveAgentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveAgentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type IssueAgentCodeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentCode
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r IssueAgentCodeResponse) GetJSON200() *AgentCode {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r IssueAgentCodeResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r IssueAgentCodeResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r IssueAgentCodeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r IssueAgentCodeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r IssueAgentCodeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r IssueAgentCodeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -43619,6 +59699,116 @@ func (r GetSupportTicketResponse) ContentType() string {
 	return ""
 }
 
+type StopSharingWithSupportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MyTicketDetail
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r StopSharingWithSupportResponse) GetJSON200() *MyTicketDetail {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StopSharingWithSupportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StopSharingWithSupportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StopSharingWithSupportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StopSharingWithSupportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StopSharingWithSupportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StopSharingWithSupportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ShareWithSupportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MyTicketDetail
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ShareWithSupportResponse) GetJSON200() *MyTicketDetail {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ShareWithSupportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ShareWithSupportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ShareWithSupportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ShareWithSupportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ShareWithSupportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ShareWithSupportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CloseSupportTicketResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -43723,6 +59913,116 @@ func (r ReplySupportTicketResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ReplySupportTicketResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UnreadSupportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UnreadOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UnreadSupportResponse) GetJSON200() *UnreadOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r UnreadSupportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r UnreadSupportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r UnreadSupportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnreadSupportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnreadSupportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnreadSupportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type VeilEntitiesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EntitiesOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r VeilEntitiesResponse) GetJSON200() *EntitiesOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r VeilEntitiesResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r VeilEntitiesResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r VeilEntitiesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r VeilEntitiesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VeilEntitiesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r VeilEntitiesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -43888,6 +60188,171 @@ func (r CreateVolumeBackupResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateVolumeBackupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetVolumeImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VolumeImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetVolumeImportResponse) GetJSON200() *VolumeImportOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetVolumeImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetVolumeImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetVolumeImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVolumeImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVolumeImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVolumeImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StartVolumeImportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *VolumeImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r StartVolumeImportResponse) GetJSON202() *VolumeImportOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StartVolumeImportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StartVolumeImportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StartVolumeImportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StartVolumeImportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartVolumeImportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StartVolumeImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StartVolumeUploadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *VolumeImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r StartVolumeUploadResponse) GetJSON202() *VolumeImportOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StartVolumeUploadResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StartVolumeUploadResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StartVolumeUploadResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StartVolumeUploadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartVolumeUploadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StartVolumeUploadResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -44272,6 +60737,68 @@ func (r TestWebhookResponse) ContentType() string {
 	return ""
 }
 
+// EnrolAgentWithBodyWithResponse Enrol Agent
+//
+// Called by the agent itself, once, to swap its one-time code for the token it reports with.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/agent/v1/enrol (the `EnrolAgent` operationId).
+func (c *ClientWithResponses) EnrolAgentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EnrolAgentResponse, error) {
+	rsp, err := c.EnrolAgentWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEnrolAgentResponse(rsp)
+}
+
+// EnrolAgentWithResponse Enrol Agent
+//
+// Called by the agent itself, once, to swap its one-time code for the token it reports with.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/agent/v1/enrol (the `EnrolAgent` operationId).
+func (c *ClientWithResponses) EnrolAgentWithResponse(ctx context.Context, body EnrolAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*EnrolAgentResponse, error) {
+	rsp, err := c.EnrolAgent(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEnrolAgentResponse(rsp)
+}
+
+// AgentReportWithBodyWithResponse Agent Report
+//
+// Called by the agent once a minute with what the server is running. Which
+// server it is about comes from the token and never from the report.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/agent/v1/report (the `AgentReport` operationId).
+func (c *ClientWithResponses) AgentReportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgentReportResponse, error) {
+	rsp, err := c.AgentReportWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgentReportResponse(rsp)
+}
+
+// AgentReportWithResponse Agent Report
+//
+// Called by the agent once a minute with what the server is running. Which
+// server it is about comes from the token and never from the report.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/agent/v1/report (the `AgentReport` operationId).
+func (c *ClientWithResponses) AgentReportWithResponse(ctx context.Context, body AgentReportJSONRequestBody, reqEditors ...RequestEditorFn) (*AgentReportResponse, error) {
+	rsp, err := c.AgentReport(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgentReportResponse(rsp)
+}
+
 // CreateSpeechWithBodyWithResponse Create Speech
 //
 // OpenAI-compatible text to speech with a speech model such as
@@ -44523,9 +61050,9 @@ func (c *ClientWithResponses) GetCsrfTokenWithResponse(ctx context.Context, reqE
 
 // StartEmailSignInWithBodyWithResponse Start Email Sign In
 //
-// Emails a link to `WEB_URL/magic?token=…`. For an existing account the
-// link signs in; otherwise it creates the account (with `name`, if given)
-// when opened. The response is always 202 `{"sent": true}`, so it does not
+// Emails a link to `WEB_URL/magic?token=…`, with `&next=…` when `next` is a
+// path on this site. For an existing account the link signs in; otherwise it
+// creates the account (with `name`, if given) when opened. The response is always 202 `{"sent": true}`, so it does not
 // reveal whether an account exists.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -44541,9 +61068,9 @@ func (c *ClientWithResponses) StartEmailSignInWithBodyWithResponse(ctx context.C
 
 // StartEmailSignInWithResponse Start Email Sign In
 //
-// Emails a link to `WEB_URL/magic?token=…`. For an existing account the
-// link signs in; otherwise it creates the account (with `name`, if given)
-// when opened. The response is always 202 `{"sent": true}`, so it does not
+// Emails a link to `WEB_URL/magic?token=…`, with `&next=…` when `next` is a
+// path on this site. For an existing account the link signs in; otherwise it
+// creates the account (with `name`, if given) when opened. The response is always 202 `{"sent": true}`, so it does not
 // reveal whether an account exists.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -44670,7 +61197,7 @@ func (c *ClientWithResponses) RequestMagicLinkWithResponse(ctx context.Context, 
 //
 // Opens a sign-in or sign-up link and sets the session cookie. A sign-up
 // link creates the account first (verified email, personal organization,
-// Free plan), and `new_account` is true. Opened in a browser other than the one
+// seven-day trial), and `new_account` is true. Opened in a browser other than the one
 // that asked for it, the link answers 409 `confirm_sign_in` with the account's
 // `email` in details until it is sent again with `confirm: true`.
 //
@@ -44689,7 +61216,7 @@ func (c *ClientWithResponses) ConsumeMagicLinkWithBodyWithResponse(ctx context.C
 //
 // Opens a sign-in or sign-up link and sets the session cookie. A sign-up
 // link creates the account first (verified email, personal organization,
-// Free plan), and `new_account` is true. Opened in a browser other than the one
+// seven-day trial), and `new_account` is true. Opened in a browser other than the one
 // that asked for it, the link answers 409 `confirm_sign_in` with the account's
 // `email` in details until it is sent again with `confirm: true`.
 //
@@ -44839,8 +61366,9 @@ func (c *ClientWithResponses) PaystackCheckoutCallbackWithResponse(ctx context.C
 
 // ReceivePaystackWebhookWithResponse Receive Paystack Webhook
 //
-// Paystack webhook. Verified with `x-paystack-signature` (HMAC-SHA512 of the
-// raw body under the secret key) and deduplicated on the body's hash.
+// Paystack webhook. Verified with the `Paystack-Signature` header (a time and an HMAC-SHA512 of the time
+// and the raw body under the webhook signing secret, refused when more than five minutes old), or with
+// `x-paystack-signature` on an event that has no newer header, and deduplicated on the body's hash.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45885,6 +62413,74 @@ func (c *ClientWithResponses) ReplaceEnvironmentFirewallWithResponse(ctx context
 	return ParseReplaceEnvironmentFirewallResponse(rsp)
 }
 
+// PlanImportWithBodyWithResponse Plan Import
+//
+// Reads and translates the platform's config file as .../imports/read does, then plans it into the
+// environment as a changeset, to confirm with POST /v1/changesets/{id}/deploy.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/environments/{environment_id}/imports/plan (the `PlanImport` operationId).
+func (c *ClientWithResponses) PlanImportWithBodyWithResponse(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PlanImportResponse, error) {
+	rsp, err := c.PlanImportWithBody(ctx, environmentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePlanImportResponse(rsp)
+}
+
+// PlanImportWithResponse Plan Import
+//
+// Reads and translates the platform's config file as .../imports/read does, then plans it into the
+// environment as a changeset, to confirm with POST /v1/changesets/{id}/deploy.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/environments/{environment_id}/imports/plan (the `PlanImport` operationId).
+func (c *ClientWithResponses) PlanImportWithResponse(ctx context.Context, environmentId openapi_types.UUID, body PlanImportJSONRequestBody, reqEditors ...RequestEditorFn) (*PlanImportResponse, error) {
+	rsp, err := c.PlanImport(ctx, environmentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePlanImportResponse(rsp)
+}
+
+// ReadImportWithBodyWithResponse Read Import
+//
+// Reads the platform's config file from a connected GitHub repository and translates it. Without `path`
+// the platform's usual names are tried at the root; none found answers 422 import_file_missing. A Heroku
+// app.json is read with the Procfile beside it. Memory, vCPU and replicas are capped at what the organisation's
+// plan allows one service, and the report says so.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/environments/{environment_id}/imports/read (the `ReadImport` operationId).
+func (c *ClientWithResponses) ReadImportWithBodyWithResponse(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReadImportResponse, error) {
+	rsp, err := c.ReadImportWithBody(ctx, environmentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadImportResponse(rsp)
+}
+
+// ReadImportWithResponse Read Import
+//
+// Reads the platform's config file from a connected GitHub repository and translates it. Without `path`
+// the platform's usual names are tried at the root; none found answers 422 import_file_missing. A Heroku
+// app.json is read with the Procfile beside it. Memory, vCPU and replicas are capped at what the organisation's
+// plan allows one service, and the report says so.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/environments/{environment_id}/imports/read (the `ReadImport` operationId).
+func (c *ClientWithResponses) ReadImportWithResponse(ctx context.Context, environmentId openapi_types.UUID, body ReadImportJSONRequestBody, reqEditors ...RequestEditorFn) (*ReadImportResponse, error) {
+	rsp, err := c.ReadImport(ctx, environmentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadImportResponse(rsp)
+}
+
 // PlanTemplateWithBodyWithResponse Plan Template
 //
 // Plans a template into the environment as a changeset (source template)
@@ -46053,6 +62649,38 @@ func (c *ClientWithResponses) RevealSharedVariableWithResponse(ctx context.Conte
 	return ParseRevealSharedVariableResponse(rsp)
 }
 
+// CreateVeilWithBodyWithResponse Create Veil
+//
+// Adds a managed Veil to the environment and deploys it. Its first key is in `key`, in full, this once.
+// A managed Veil runs on a paid plan, so the trial answers 402 plan_required.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/environments/{environment_id}/veils (the `CreateVeil` operationId).
+func (c *ClientWithResponses) CreateVeilWithBodyWithResponse(ctx context.Context, environmentId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVeilResponse, error) {
+	rsp, err := c.CreateVeilWithBody(ctx, environmentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateVeilResponse(rsp)
+}
+
+// CreateVeilWithResponse Create Veil
+//
+// Adds a managed Veil to the environment and deploys it. Its first key is in `key`, in full, this once.
+// A managed Veil runs on a paid plan, so the trial answers 402 plan_required.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/environments/{environment_id}/veils (the `CreateVeil` operationId).
+func (c *ClientWithResponses) CreateVeilWithResponse(ctx context.Context, environmentId openapi_types.UUID, body CreateVeilJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateVeilResponse, error) {
+	rsp, err := c.CreateVeil(ctx, environmentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateVeilResponse(rsp)
+}
+
 // EstimateWithBodyWithResponse Estimate
 //
 // What a proposed resource, a resize or a changeset costs, as a monthly
@@ -46206,6 +62834,62 @@ func (c *ClientWithResponses) HealthzWithResponse(ctx context.Context, reqEditor
 		return nil, err
 	}
 	return ParseHealthzResponse(rsp)
+}
+
+// ReceiveGitPushWithResponse Receive Git Push
+//
+// A service's deploy webhook, for GitLab, Bitbucket, Gitea, Forgejo or any host that sends a push webhook.
+// It needs the service's webhook secret, as GitLab's secret token, a signature of the body or a bearer token.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/hooks/git/{resource_id} (the `ReceiveGitPush` operationId).
+func (c *ClientWithResponses) ReceiveGitPushWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReceiveGitPushResponse, error) {
+	rsp, err := c.ReceiveGitPush(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReceiveGitPushResponse(rsp)
+}
+
+// TranslateImportWithBodyWithResponse Translate Import
+//
+// Translates another platform's config file into a dekka.yaml, with the same report as a Compose
+// translation: render.yaml, railway.toml or railway.json, fly.toml, Heroku's app.json or Procfile (with
+// `procfile` for the Procfile beside an app.json), DigitalOcean's app spec, vercel.json, netlify.toml, or for
+// aws an App Runner apprunner.yaml or an ECS task definition. Each service gets the memory and vCPU nearest to
+// what it ran with, uncapped, since no plan is in view here. Nothing is created, and nothing is read from the
+// other platform. A file that can't be read answers 422 invalid_import.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/imports/translate (the `TranslateImport` operationId).
+func (c *ClientWithResponses) TranslateImportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TranslateImportResponse, error) {
+	rsp, err := c.TranslateImportWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTranslateImportResponse(rsp)
+}
+
+// TranslateImportWithResponse Translate Import
+//
+// Translates another platform's config file into a dekka.yaml, with the same report as a Compose
+// translation: render.yaml, railway.toml or railway.json, fly.toml, Heroku's app.json or Procfile (with
+// `procfile` for the Procfile beside an app.json), DigitalOcean's app spec, vercel.json, netlify.toml, or for
+// aws an App Runner apprunner.yaml or an ECS task definition. Each service gets the memory and vCPU nearest to
+// what it ran with, uncapped, since no plan is in view here. Nothing is created, and nothing is read from the
+// other platform. A file that can't be read answers 422 invalid_import.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/imports/translate (the `TranslateImport` operationId).
+func (c *ClientWithResponses) TranslateImportWithResponse(ctx context.Context, body TranslateImportJSONRequestBody, reqEditors ...RequestEditorFn) (*TranslateImportResponse, error) {
+	rsp, err := c.TranslateImport(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTranslateImportResponse(rsp)
 }
 
 // DeleteInferenceEndpointWithResponse Delete Inference Endpoint
@@ -46404,7 +63088,7 @@ func (c *ClientWithResponses) UpdateMeWithResponse(ctx context.Context, body Upd
 
 // GetNotificationPreferencesWithResponse Get Notification Preferences
 //
-// Both are on until the user turns them off.
+// Each is on until the user turns it off.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -46441,6 +63125,38 @@ func (c *ClientWithResponses) PutNotificationPreferencesWithResponse(ctx context
 		return nil, err
 	}
 	return ParsePutNotificationPreferencesResponse(rsp)
+}
+
+// FinishOnboardingWithBodyWithResponse Finish Onboarding
+//
+// Record that the person finished or closed the welcome, with whichever answers they gave. Sending it again
+// keeps the first time and fills in answers that were left out before.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/onboarding (the `FinishOnboarding` operationId).
+func (c *ClientWithResponses) FinishOnboardingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FinishOnboardingResponse, error) {
+	rsp, err := c.FinishOnboardingWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFinishOnboardingResponse(rsp)
+}
+
+// FinishOnboardingWithResponse Finish Onboarding
+//
+// Record that the person finished or closed the welcome, with whichever answers they gave. Sending it again
+// keeps the first time and fills in answers that were left out before.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/onboarding (the `FinishOnboarding` operationId).
+func (c *ClientWithResponses) FinishOnboardingWithResponse(ctx context.Context, body FinishOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*FinishOnboardingResponse, error) {
+	rsp, err := c.FinishOnboarding(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFinishOnboardingResponse(rsp)
 }
 
 // ListMyPasskeysWithResponse List My Passkeys
@@ -46581,6 +63297,21 @@ func (c *ClientWithResponses) GetOperationWithResponse(ctx context.Context, oper
 		return nil, err
 	}
 	return ParseGetOperationResponse(rsp)
+}
+
+// OrganizationFeaturesWithResponse Organization Features
+//
+// Which features are on for this organisation, whether for everyone or for it alone.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/organizations/{org_id}/features (the `OrganizationFeatures` operationId).
+func (c *ClientWithResponses) OrganizationFeaturesWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*OrganizationFeaturesResponse, error) {
+	rsp, err := c.OrganizationFeatures(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrganizationFeaturesResponse(rsp)
 }
 
 // GetOrgWithResponse Get Org
@@ -46771,7 +63502,12 @@ func (c *ClientWithResponses) CreateApiKeyWithResponse(ctx context.Context, orgI
 // StartBillingCheckoutWithBodyWithResponse Start Billing Checkout
 //
 // Starts a hosted checkout to move to a more expensive plan. Send the
-// browser to `authorization_url`; Paystack returns it to the callback.
+// browser to `authorization_url`; Paystack returns it to the callback. The
+// page takes a card or mobile money. A card renews the plan by itself, and a
+// plan paid for with mobile money is paid month by month. The organisation's
+// credit pays first: the checkout asks only for the rest, and when the credit
+// covers the whole price the plan changes at once, `paid_with_credit` is true
+// and there is no `authorization_url`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46787,7 +63523,12 @@ func (c *ClientWithResponses) StartBillingCheckoutWithBodyWithResponse(ctx conte
 // StartBillingCheckoutWithResponse Start Billing Checkout
 //
 // Starts a hosted checkout to move to a more expensive plan. Send the
-// browser to `authorization_url`; Paystack returns it to the callback.
+// browser to `authorization_url`; Paystack returns it to the callback. The
+// page takes a card or mobile money. A card renews the plan by itself, and a
+// plan paid for with mobile money is paid month by month. The organisation's
+// credit pays first: the checkout asks only for the rest, and when the credit
+// covers the whole price the plan changes at once, `paid_with_credit` is true
+// and there is no `authorization_url`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -46826,6 +63567,87 @@ func (c *ClientWithResponses) VerifyBillingCheckoutWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseVerifyBillingCheckoutResponse(rsp)
+}
+
+// GetCreditWithResponse Get Credit
+//
+// The organisation's credit balance, which pays its invoices before any card, and its last movements.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/orgs/{org_id}/billing/credit (the `GetCredit` operationId).
+func (c *ClientWithResponses) GetCreditWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetCreditResponse, error) {
+	rsp, err := c.GetCredit(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCreditResponse(rsp)
+}
+
+// SetAutoTopUpWithBodyWithResponse Set Auto Top Up
+//
+// Turns auto top-up on or off. While on, the saved card is charged `top_up_minor` whenever the balance falls
+// below `below_minor`, at most once an hour. It needs a saved card, and saving it again resumes it after a
+// charge that failed.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/orgs/{org_id}/billing/credit/auto-top-up (the `SetAutoTopUp` operationId).
+func (c *ClientWithResponses) SetAutoTopUpWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAutoTopUpResponse, error) {
+	rsp, err := c.SetAutoTopUpWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetAutoTopUpResponse(rsp)
+}
+
+// SetAutoTopUpWithResponse Set Auto Top Up
+//
+// Turns auto top-up on or off. While on, the saved card is charged `top_up_minor` whenever the balance falls
+// below `below_minor`, at most once an hour. It needs a saved card, and saving it again resumes it after a
+// charge that failed.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/orgs/{org_id}/billing/credit/auto-top-up (the `SetAutoTopUp` operationId).
+func (c *ClientWithResponses) SetAutoTopUpWithResponse(ctx context.Context, orgId openapi_types.UUID, body SetAutoTopUpJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAutoTopUpResponse, error) {
+	rsp, err := c.SetAutoTopUp(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetAutoTopUpResponse(rsp)
+}
+
+// StartTopUpWithBodyWithResponse Start Top Up
+//
+// Starts a hosted checkout that adds cash to the organisation's credit, by card or mobile money. Send the
+// browser to `authorization_url`. Once paid, the credit pays any invoice left open straight away.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/credit/top-up (the `StartTopUp` operationId).
+func (c *ClientWithResponses) StartTopUpWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartTopUpResponse, error) {
+	rsp, err := c.StartTopUpWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartTopUpResponse(rsp)
+}
+
+// StartTopUpWithResponse Start Top Up
+//
+// Starts a hosted checkout that adds cash to the organisation's credit, by card or mobile money. Send the
+// browser to `authorization_url`. Once paid, the credit pays any invoice left open straight away.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/credit/top-up (the `StartTopUp` operationId).
+func (c *ClientWithResponses) StartTopUpWithResponse(ctx context.Context, orgId openapi_types.UUID, body StartTopUpJSONRequestBody, reqEditors ...RequestEditorFn) (*StartTopUpResponse, error) {
+	rsp, err := c.StartTopUp(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartTopUpResponse(rsp)
 }
 
 // GetBillingDetailsWithResponse Get Billing Details
@@ -46867,6 +63689,23 @@ func (c *ClientWithResponses) PutBillingDetailsWithResponse(ctx context.Context,
 	return ParsePutBillingDetailsResponse(rsp)
 }
 
+// GetBillForecastWithResponse Get Bill Forecast
+//
+// What the bill at the end of the current period is likely to come to: the plan's next month, usage so far,
+// and usage expected by the period's end from what is allocated now. Null for a trial, a plan Dekka set, and
+// an organisation that is locked or cancelled. Nothing is stored.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/orgs/{org_id}/billing/forecast (the `GetBillForecast` operationId).
+func (c *ClientWithResponses) GetBillForecastWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetBillForecastResponse, error) {
+	rsp, err := c.GetBillForecast(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBillForecastResponse(rsp)
+}
+
 // ListInvoicesWithResponse List Invoices
 //
 // Returns a wrapper object for the known response body format(s).
@@ -46891,6 +63730,38 @@ func (c *ClientWithResponses) GetInvoiceWithResponse(ctx context.Context, orgId 
 		return nil, err
 	}
 	return ParseGetInvoiceResponse(rsp)
+}
+
+// StartInvoiceCheckoutWithBodyWithResponse Start Invoice Checkout
+//
+// Starts a hosted checkout for an open invoice, which is one no saved card could be charged for. Credit
+// pays first, and the checkout asks only for what it leaves.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/invoices/{invoice_id}/checkout (the `StartInvoiceCheckout` operationId).
+func (c *ClientWithResponses) StartInvoiceCheckoutWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartInvoiceCheckoutResponse, error) {
+	rsp, err := c.StartInvoiceCheckoutWithBody(ctx, orgId, invoiceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartInvoiceCheckoutResponse(rsp)
+}
+
+// StartInvoiceCheckoutWithResponse Start Invoice Checkout
+//
+// Starts a hosted checkout for an open invoice, which is one no saved card could be charged for. Credit
+// pays first, and the checkout asks only for what it leaves.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/invoices/{invoice_id}/checkout (the `StartInvoiceCheckout` operationId).
+func (c *ClientWithResponses) StartInvoiceCheckoutWithResponse(ctx context.Context, orgId openapi_types.UUID, invoiceId openapi_types.UUID, body StartInvoiceCheckoutJSONRequestBody, reqEditors ...RequestEditorFn) (*StartInvoiceCheckoutResponse, error) {
+	rsp, err := c.StartInvoiceCheckout(ctx, orgId, invoiceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartInvoiceCheckoutResponse(rsp)
 }
 
 // DownloadInvoiceWithResponse Download Invoice
@@ -46951,6 +63822,42 @@ func (c *ClientWithResponses) SetDefaultPaymentMethodWithResponse(ctx context.Co
 	return ParseSetDefaultPaymentMethodResponse(rsp)
 }
 
+// StartRenewalCheckoutWithBodyWithResponse Start Renewal Checkout
+//
+// Starts a hosted checkout for the next unpaid month of the plan the organization has. It is for an
+// organization that pays month by month, as with mobile money, and for one whose payment is overdue. The
+// subscription's `payment_due_at` and `payment_due_minor` say when a payment is owed and how much. A card
+// used here renews the plan by itself from then on. Credit pays first, as for a plan.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/renewal-checkout (the `StartRenewalCheckout` operationId).
+func (c *ClientWithResponses) StartRenewalCheckoutWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartRenewalCheckoutResponse, error) {
+	rsp, err := c.StartRenewalCheckoutWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartRenewalCheckoutResponse(rsp)
+}
+
+// StartRenewalCheckoutWithResponse Start Renewal Checkout
+//
+// Starts a hosted checkout for the next unpaid month of the plan the organization has. It is for an
+// organization that pays month by month, as with mobile money, and for one whose payment is overdue. The
+// subscription's `payment_due_at` and `payment_due_minor` say when a payment is owed and how much. A card
+// used here renews the plan by itself from then on. Credit pays first, as for a plan.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/renewal-checkout (the `StartRenewalCheckout` operationId).
+func (c *ClientWithResponses) StartRenewalCheckoutWithResponse(ctx context.Context, orgId openapi_types.UUID, body StartRenewalCheckoutJSONRequestBody, reqEditors ...RequestEditorFn) (*StartRenewalCheckoutResponse, error) {
+	rsp, err := c.StartRenewalCheckout(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartRenewalCheckoutResponse(rsp)
+}
+
 // GetSpendLimitWithResponse Get Spend Limit
 //
 // Usage alerts, the hard spend limit, this period's estimate and whether the limit is reached.
@@ -46998,15 +63905,32 @@ func (c *ClientWithResponses) PutSpendLimitWithResponse(ctx context.Context, org
 	return ParsePutSpendLimitResponse(rsp)
 }
 
-// CancelSubscriptionWithResponse Cancel Subscription
+// CancelSubscriptionWithBodyWithResponse Cancel Subscription
 //
-// Ends the paid plan when the current period ends; the org then moves to Free.
+// Ends the paid plan when the current period ends, and records why. Without another paid plan the
+// organization is then locked: its services stop and its data is deleted seven days later.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/orgs/{org_id}/billing/subscription/cancel (the `CancelSubscription` operationId).
-func (c *ClientWithResponses) CancelSubscriptionWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelSubscriptionResponse, error) {
-	rsp, err := c.CancelSubscription(ctx, orgId, reqEditors...)
+func (c *ClientWithResponses) CancelSubscriptionWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CancelSubscriptionResponse, error) {
+	rsp, err := c.CancelSubscriptionWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCancelSubscriptionResponse(rsp)
+}
+
+// CancelSubscriptionWithResponse Cancel Subscription
+//
+// Ends the paid plan when the current period ends, and records why. Without another paid plan the
+// organization is then locked: its services stop and its data is deleted seven days later.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/subscription/cancel (the `CancelSubscription` operationId).
+func (c *ClientWithResponses) CancelSubscriptionWithResponse(ctx context.Context, orgId openapi_types.UUID, body CancelSubscriptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CancelSubscriptionResponse, error) {
+	rsp, err := c.CancelSubscription(ctx, orgId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -47073,6 +63997,40 @@ func (c *ClientWithResponses) GetUpcomingInvoiceWithResponse(ctx context.Context
 	return ParseGetUpcomingInvoiceResponse(rsp)
 }
 
+// RequestUpgradeWithBodyWithResponse Request Upgrade
+//
+// Asks Dekka for a paid plan, paid by invoice, while the dashboard can't take payment. Dekka sends
+// an invoice and sets the plan once it's paid. A request holds the deletion of a locked organization's data
+// until then. Asking again changes the plan asked for.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/upgrade-request (the `RequestUpgrade` operationId).
+func (c *ClientWithResponses) RequestUpgradeWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestUpgradeResponse, error) {
+	rsp, err := c.RequestUpgradeWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRequestUpgradeResponse(rsp)
+}
+
+// RequestUpgradeWithResponse Request Upgrade
+//
+// Asks Dekka for a paid plan, paid by invoice, while the dashboard can't take payment. Dekka sends
+// an invoice and sets the plan once it's paid. A request holds the deletion of a locked organization's data
+// until then. Asking again changes the plan asked for.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/billing/upgrade-request (the `RequestUpgrade` operationId).
+func (c *ClientWithResponses) RequestUpgradeWithResponse(ctx context.Context, orgId openapi_types.UUID, body RequestUpgradeJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestUpgradeResponse, error) {
+	rsp, err := c.RequestUpgrade(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRequestUpgradeResponse(rsp)
+}
+
 // GetUsageSummaryWithResponse Get Usage Summary
 //
 // Each meter for the current period: quantity, included allowance and estimated charge.
@@ -47103,6 +64061,55 @@ func (c *ClientWithResponses) ListUsageRecordsWithResponse(ctx context.Context, 
 	return ParseListUsageRecordsResponse(rsp)
 }
 
+// KeepOrgWithResponse Keep Org
+//
+// Keeps an organization that was set to be deleted, and starts again what the request stopped.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/orgs/{org_id}/deletion (the `KeepOrg` operationId).
+func (c *ClientWithResponses) KeepOrgWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*KeepOrgResponse, error) {
+	rsp, err := c.KeepOrg(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKeepOrgResponse(rsp)
+}
+
+// DeleteOrgWithBodyWithResponse Delete Org
+//
+// Asks for the organization to be deleted. Its services and servers stop
+// at once, and everything in it is deleted seven days later unless an owner
+// or admin keeps it first. Only a person who is signed in can ask.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/deletion (the `DeleteOrg` operationId).
+func (c *ClientWithResponses) DeleteOrgWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteOrgResponse, error) {
+	rsp, err := c.DeleteOrgWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteOrgResponse(rsp)
+}
+
+// DeleteOrgWithResponse Delete Org
+//
+// Asks for the organization to be deleted. Its services and servers stop
+// at once, and everything in it is deleted seven days later unless an owner
+// or admin keeps it first. Only a person who is signed in can ask.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/deletion (the `DeleteOrg` operationId).
+func (c *ClientWithResponses) DeleteOrgWithResponse(ctx context.Context, orgId openapi_types.UUID, body DeleteOrgJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteOrgResponse, error) {
+	rsp, err := c.DeleteOrg(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteOrgResponse(rsp)
+}
+
 // GetGithubInstallUrlWithResponse Get Github Install Url
 //
 // Where to send the browser to install the GitHub App for this org. It
@@ -47130,6 +64137,24 @@ func (c *ClientWithResponses) ListGithubInstallationsWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseListGithubInstallationsResponse(rsp)
+}
+
+// UnlinkGithubInstallationWithResponse Unlink Github Installation
+//
+// Ends this organization's use of a GitHub account's installation. The
+// App stays installed on GitHub, and other organizations that linked it
+// keep it. Services here that build from its repositories stop building
+// until an installation that can see them is linked again.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/orgs/{org_id}/github/installations/{installation_id} (the `UnlinkGithubInstallation` operationId).
+func (c *ClientWithResponses) UnlinkGithubInstallationWithResponse(ctx context.Context, orgId openapi_types.UUID, installationId int, reqEditors ...RequestEditorFn) (*UnlinkGithubInstallationResponse, error) {
+	rsp, err := c.UnlinkGithubInstallation(ctx, orgId, installationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnlinkGithubInstallationResponse(rsp)
 }
 
 // ListGpuRequestsWithResponse List Gpu Requests
@@ -47281,6 +64306,66 @@ func (c *ClientWithResponses) CreateOrgInvitationWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseCreateOrgInvitationResponse(rsp)
+}
+
+// LiftOrgLockdownWithResponse Lift Org Lockdown
+//
+// Lifts lockdown mode on every project of the organization that is in it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/orgs/{org_id}/lockdown (the `LiftOrgLockdown` operationId).
+func (c *ClientWithResponses) LiftOrgLockdownWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*LiftOrgLockdownResponse, error) {
+	rsp, err := c.LiftOrgLockdown(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLiftOrgLockdownResponse(rsp)
+}
+
+// StartOrgLockdownWithBodyWithResponse Start Org Lockdown
+//
+// Puts every project of the organization into lockdown mode.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/lockdown (the `StartOrgLockdown` operationId).
+func (c *ClientWithResponses) StartOrgLockdownWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartOrgLockdownResponse, error) {
+	rsp, err := c.StartOrgLockdownWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartOrgLockdownResponse(rsp)
+}
+
+// StartOrgLockdownWithResponse Start Org Lockdown
+//
+// Puts every project of the organization into lockdown mode.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/lockdown (the `StartOrgLockdown` operationId).
+func (c *ClientWithResponses) StartOrgLockdownWithResponse(ctx context.Context, orgId openapi_types.UUID, body StartOrgLockdownJSONRequestBody, reqEditors ...RequestEditorFn) (*StartOrgLockdownResponse, error) {
+	rsp, err := c.StartOrgLockdown(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartOrgLockdownResponse(rsp)
+}
+
+// ListLockdownsWithResponse List Lockdowns
+//
+// The organization's projects that are in lockdown mode.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/orgs/{org_id}/lockdowns (the `ListLockdowns` operationId).
+func (c *ClientWithResponses) ListLockdownsWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListLockdownsResponse, error) {
+	rsp, err := c.ListLockdowns(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListLockdownsResponse(rsp)
 }
 
 // ListMembersWithResponse List Members
@@ -47457,6 +64542,21 @@ func (c *ClientWithResponses) DeleteRegistryCredentialWithResponse(ctx context.C
 	return ParseDeleteRegistryCredentialResponse(rsp)
 }
 
+// ReadOrgSentryWithResponse Read Org Sentry
+//
+// Dekka Sentry's state for every project in the organization that has it on.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/orgs/{org_id}/sentry (the `ReadOrgSentry` operationId).
+func (c *ClientWithResponses) ReadOrgSentryWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReadOrgSentryResponse, error) {
+	rsp, err := c.ReadOrgSentry(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadOrgSentryResponse(rsp)
+}
+
 // ListSshKeysWithResponse List Ssh Keys
 //
 // Returns a wrapper object for the known response body format(s).
@@ -47516,6 +64616,21 @@ func (c *ClientWithResponses) GetOrgSubscriptionWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseGetOrgSubscriptionResponse(rsp)
+}
+
+// ListOrgVeilsWithResponse List Org Veils
+//
+// The organisation's Veils, newest first, with this month's scans and what each caught in the last week.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/orgs/{org_id}/veils (the `ListOrgVeils` operationId).
+func (c *ClientWithResponses) ListOrgVeilsWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListOrgVeilsResponse, error) {
+	rsp, err := c.ListOrgVeils(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListOrgVeilsResponse(rsp)
 }
 
 // DeletePreviewWithResponse Delete Preview
@@ -47743,6 +64858,72 @@ func (c *ClientWithResponses) PreviewAiPrivacyWithResponse(ctx context.Context, 
 	return ParsePreviewAiPrivacyResponse(rsp)
 }
 
+// ListBlockedWithResponse List Blocked
+//
+// The addresses and ranges the project refuses at the ingress, the newest first. Ended blocks are left out.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{project_id}/blocked-sources (the `ListBlocked` operationId).
+func (c *ClientWithResponses) ListBlockedWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListBlockedResponse, error) {
+	rsp, err := c.ListBlocked(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBlockedResponse(rsp)
+}
+
+// BlockSourceWithBodyWithResponse Block Source
+//
+// Refuses every request from an address or range to the project's web services, with 403 at the ingress,
+// within seconds. Many people can share one mobile network address, so a block may refuse others behind it.
+// Blocking a source that is already blocked gives it the new end. Needs an admin signed in to the dashboard;
+// an API key gets 403 session_required.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/blocked-sources (the `BlockSource` operationId).
+func (c *ClientWithResponses) BlockSourceWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BlockSourceResponse, error) {
+	rsp, err := c.BlockSourceWithBody(ctx, projectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBlockSourceResponse(rsp)
+}
+
+// BlockSourceWithResponse Block Source
+//
+// Refuses every request from an address or range to the project's web services, with 403 at the ingress,
+// within seconds. Many people can share one mobile network address, so a block may refuse others behind it.
+// Blocking a source that is already blocked gives it the new end. Needs an admin signed in to the dashboard;
+// an API key gets 403 session_required.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/blocked-sources (the `BlockSource` operationId).
+func (c *ClientWithResponses) BlockSourceWithResponse(ctx context.Context, projectId openapi_types.UUID, body BlockSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*BlockSourceResponse, error) {
+	rsp, err := c.BlockSource(ctx, projectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBlockSourceResponse(rsp)
+}
+
+// UnblockSourceWithResponse Unblock Source
+//
+// Serves the source again, within seconds. Needs an admin signed in to the dashboard.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/projects/{project_id}/blocked-sources/{block_id} (the `UnblockSource` operationId).
+func (c *ClientWithResponses) UnblockSourceWithResponse(ctx context.Context, projectId openapi_types.UUID, blockId openapi_types.UUID, reqEditors ...RequestEditorFn) (*UnblockSourceResponse, error) {
+	rsp, err := c.UnblockSource(ctx, projectId, blockId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnblockSourceResponse(rsp)
+}
+
 // GetCanvasWithResponse Get Canvas
 //
 // Returns a wrapper object for the known response body format(s).
@@ -47827,6 +65008,12 @@ func (c *ClientWithResponses) CreateConnectionWithResponse(ctx context.Context, 
 
 // ListProjectDeploymentsWithResponse List Project Deployments
 //
+// The newest deployments of the project, those of deleted services
+// among them as history. With `include_deleted_services=false` the list
+// leaves out every service that is deleted or being deleted, which is what
+// a summary of the services that exist wants. `before` takes the id of
+// the last deployment of a page and returns the deployments older than it.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/projects/{project_id}/deployments (the `ListProjectDeployments` operationId).
@@ -47902,10 +65089,126 @@ func (c *ClientWithResponses) StreamProjectEventsWithResponse(ctx context.Contex
 	return ParseStreamProjectEventsResponse(rsp)
 }
 
+// ReadIncidentReportWithResponse Read Incident Report
+//
+// An incident report, with the whole of it as Markdown and as plain text to download.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{project_id}/incident-reports/{report_id} (the `ReadIncidentReport` operationId).
+func (c *ClientWithResponses) ReadIncidentReportWithResponse(ctx context.Context, projectId openapi_types.UUID, reportId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReadIncidentReportResponse, error) {
+	rsp, err := c.ReadIncidentReport(ctx, projectId, reportId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadIncidentReportResponse(rsp)
+}
+
+// LiftLockdownWithResponse Lift Lockdown
+//
+// Lifts lockdown mode. The project's addresses reach its services again within seconds, and nothing is restarted.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/projects/{project_id}/lockdown (the `LiftLockdown` operationId).
+func (c *ClientWithResponses) LiftLockdownWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*LiftLockdownResponse, error) {
+	rsp, err := c.LiftLockdown(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLiftLockdownResponse(rsp)
+}
+
+// ReadLockdownWithResponse Read Lockdown
+//
+// Whether the project is in lockdown mode, and what each environment's seal covers.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{project_id}/lockdown (the `ReadLockdown` operationId).
+func (c *ClientWithResponses) ReadLockdownWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReadLockdownResponse, error) {
+	rsp, err := c.ReadLockdown(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadLockdownResponse(rsp)
+}
+
+// StartLockdownWithBodyWithResponse Start Lockdown
+//
+// Puts the project into lockdown mode. Nothing outside reaches its
+// services, databases or caches, its public addresses show the maintenance
+// page, and each service is restarted once to drop open connections.
+// Everything keeps running inside. Sending it again changes the lockdown
+// in force and restarts nothing.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/lockdown (the `StartLockdown` operationId).
+func (c *ClientWithResponses) StartLockdownWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartLockdownResponse, error) {
+	rsp, err := c.StartLockdownWithBody(ctx, projectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartLockdownResponse(rsp)
+}
+
+// StartLockdownWithResponse Start Lockdown
+//
+// Puts the project into lockdown mode. Nothing outside reaches its
+// services, databases or caches, its public addresses show the maintenance
+// page, and each service is restarted once to drop open connections.
+// Everything keeps running inside. Sending it again changes the lockdown
+// in force and restarts nothing.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/lockdown (the `StartLockdown` operationId).
+func (c *ClientWithResponses) StartLockdownWithResponse(ctx context.Context, projectId openapi_types.UUID, body StartLockdownJSONRequestBody, reqEditors ...RequestEditorFn) (*StartLockdownResponse, error) {
+	rsp, err := c.StartLockdown(ctx, projectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartLockdownResponse(rsp)
+}
+
+// ListProjectLockdownsWithResponse List Project Lockdowns
+//
+// The project's lockdowns, the newest first, with the incident reports written about each.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{project_id}/lockdowns (the `ListProjectLockdowns` operationId).
+func (c *ClientWithResponses) ListProjectLockdownsWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListProjectLockdownsResponse, error) {
+	rsp, err := c.ListProjectLockdowns(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListProjectLockdownsResponse(rsp)
+}
+
+// WriteIncidentReportWithResponse Write Incident Report
+//
+// Writes an incident report on one of the project's lockdowns, from an hour before it began until it was
+// lifted, or until now while it is in force. It sets out the lockdown, what Dekka Sentry found, the
+// project's requests and errors minute by minute, and the organization's activity in that span. It is
+// written only when an owner or an admin signed in to the dashboard asks, and only they can read it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/lockdowns/{lockdown_id}/report (the `WriteIncidentReport` operationId).
+func (c *ClientWithResponses) WriteIncidentReportWithResponse(ctx context.Context, projectId openapi_types.UUID, lockdownId openapi_types.UUID, reqEditors ...RequestEditorFn) (*WriteIncidentReportResponse, error) {
+	rsp, err := c.WriteIncidentReport(ctx, projectId, lockdownId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseWriteIncidentReportResponse(rsp)
+}
+
 // SearchLogsWithResponse Search Logs
 //
-// Deployment and job run log lines in the project, newest first, paged
-// with a keyset cursor.
+// Deployment, job run and service runtime log lines in the project,
+// newest first, paged with a keyset cursor.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -47916,6 +65219,85 @@ func (c *ClientWithResponses) SearchLogsWithResponse(ctx context.Context, projec
 		return nil, err
 	}
 	return ParseSearchLogsResponse(rsp)
+}
+
+// ReadMaintenancePageWithResponse Read Maintenance Page
+//
+// The page the project's public addresses show in lockdown mode.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{project_id}/maintenance-page (the `ReadMaintenancePage` operationId).
+func (c *ClientWithResponses) ReadMaintenancePageWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReadMaintenancePageResponse, error) {
+	rsp, err := c.ReadMaintenancePage(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadMaintenancePageResponse(rsp)
+}
+
+// SaveMaintenancePageWithBodyWithResponse Save Maintenance Page
+//
+// Saves the page: Dekka's default, the project's own title, message and
+// logo, or its own HTML. It is served with a policy that runs no script. A
+// project in lockdown mode shows the new page at once.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/projects/{project_id}/maintenance-page (the `SaveMaintenancePage` operationId).
+func (c *ClientWithResponses) SaveMaintenancePageWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SaveMaintenancePageResponse, error) {
+	rsp, err := c.SaveMaintenancePageWithBody(ctx, projectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSaveMaintenancePageResponse(rsp)
+}
+
+// SaveMaintenancePageWithResponse Save Maintenance Page
+//
+// Saves the page: Dekka's default, the project's own title, message and
+// logo, or its own HTML. It is served with a policy that runs no script. A
+// project in lockdown mode shows the new page at once.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/projects/{project_id}/maintenance-page (the `SaveMaintenancePage` operationId).
+func (c *ClientWithResponses) SaveMaintenancePageWithResponse(ctx context.Context, projectId openapi_types.UUID, body SaveMaintenancePageJSONRequestBody, reqEditors ...RequestEditorFn) (*SaveMaintenancePageResponse, error) {
+	rsp, err := c.SaveMaintenancePage(ctx, projectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSaveMaintenancePageResponse(rsp)
+}
+
+// PreviewMaintenancePageWithBodyWithResponse Preview Maintenance Page
+//
+// The page as it would be sent, without saving it.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/maintenance-page/preview (the `PreviewMaintenancePage` operationId).
+func (c *ClientWithResponses) PreviewMaintenancePageWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewMaintenancePageResponse, error) {
+	rsp, err := c.PreviewMaintenancePageWithBody(ctx, projectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewMaintenancePageResponse(rsp)
+}
+
+// PreviewMaintenancePageWithResponse Preview Maintenance Page
+//
+// The page as it would be sent, without saving it.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/maintenance-page/preview (the `PreviewMaintenancePage` operationId).
+func (c *ClientWithResponses) PreviewMaintenancePageWithResponse(ctx context.Context, projectId openapi_types.UUID, body PreviewMaintenancePageJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewMaintenancePageResponse, error) {
+	rsp, err := c.PreviewMaintenancePage(ctx, projectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewMaintenancePageResponse(rsp)
 }
 
 // ListProjectOperationsWithResponse List Project Operations
@@ -47983,6 +65365,120 @@ func (c *ClientWithResponses) CreateResourceWithResponse(ctx context.Context, pr
 		return nil, err
 	}
 	return ParseCreateResourceResponse(rsp)
+}
+
+// ReadSentryWithResponse Read Sentry
+//
+// Whether Dekka Sentry is watching the project, and how many findings are open.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{project_id}/sentry (the `ReadSentry` operationId).
+func (c *ClientWithResponses) ReadSentryWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReadSentryResponse, error) {
+	rsp, err := c.ReadSentry(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadSentryResponse(rsp)
+}
+
+// SetSentryWithBodyWithResponse Set Sentry
+//
+// Turns Dekka Sentry on or off for the project. On, it watches every app
+// and service in the project for as long as they run, and reports what
+// looks wrong. It never stops a service and never turns on lockdown mode.
+// It needs a paid plan, and turning it off needs a person signed in to the
+// dashboard, so a stolen API key cannot silence it.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/projects/{project_id}/sentry (the `SetSentry` operationId).
+func (c *ClientWithResponses) SetSentryWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetSentryResponse, error) {
+	rsp, err := c.SetSentryWithBody(ctx, projectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetSentryResponse(rsp)
+}
+
+// SetSentryWithResponse Set Sentry
+//
+// Turns Dekka Sentry on or off for the project. On, it watches every app
+// and service in the project for as long as they run, and reports what
+// looks wrong. It never stops a service and never turns on lockdown mode.
+// It needs a paid plan, and turning it off needs a person signed in to the
+// dashboard, so a stolen API key cannot silence it.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/projects/{project_id}/sentry (the `SetSentry` operationId).
+func (c *ClientWithResponses) SetSentryWithResponse(ctx context.Context, projectId openapi_types.UUID, body SetSentryJSONRequestBody, reqEditors ...RequestEditorFn) (*SetSentryResponse, error) {
+	rsp, err := c.SetSentry(ctx, projectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetSentryResponse(rsp)
+}
+
+// ListAgentsWithResponse List Agents
+//
+// Each virtual server of the project, and whether the Sentry agent is installed on it and reporting.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{project_id}/sentry/agents (the `ListAgents` operationId).
+func (c *ClientWithResponses) ListAgentsWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListAgentsResponse, error) {
+	rsp, err := c.ListAgents(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAgentsResponse(rsp)
+}
+
+// ListFindingsWithResponse List Findings
+//
+// What Dekka Sentry has found in the project, the most recent first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{project_id}/sentry/findings (the `ListFindings` operationId).
+func (c *ClientWithResponses) ListFindingsWithResponse(ctx context.Context, projectId openapi_types.UUID, params *ListFindingsParams, reqEditors ...RequestEditorFn) (*ListFindingsResponse, error) {
+	rsp, err := c.ListFindings(ctx, projectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListFindingsResponse(rsp)
+}
+
+// CloseFindingWithResponse Close Finding
+//
+// Closes a finding that has been dealt with. If the same thing happens again it is a new finding.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/sentry/findings/{finding_id}/close (the `CloseFinding` operationId).
+func (c *ClientWithResponses) CloseFindingWithResponse(ctx context.Context, projectId openapi_types.UUID, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CloseFindingResponse, error) {
+	rsp, err := c.CloseFinding(ctx, projectId, findingId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCloseFindingResponse(rsp)
+}
+
+// MarkExpectedWithResponse Mark Expected
+//
+// Says a finding is expected. Its rule stays quiet about the same subject
+// for thirty days and then speaks again, so an old answer cannot hide a new attack.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/sentry/findings/{finding_id}/expected (the `MarkExpected` operationId).
+func (c *ClientWithResponses) MarkExpectedWithResponse(ctx context.Context, projectId openapi_types.UUID, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarkExpectedResponse, error) {
+	rsp, err := c.MarkExpected(ctx, projectId, findingId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkExpectedResponse(rsp)
 }
 
 // ListServersWithResponse List Servers
@@ -48136,6 +65632,22 @@ func (c *ClientWithResponses) CreateProjectWebhookWithResponse(ctx context.Conte
 	return ParseCreateProjectWebhookResponse(rsp)
 }
 
+// PublicFeaturesWithResponse Public Features
+//
+// Which features are on for everyone, for pages anyone can open. A feature on only for some
+// organisations reads as off here.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/public/features (the `PublicFeatures` operationId).
+func (c *ClientWithResponses) PublicFeaturesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*PublicFeaturesResponse, error) {
+	rsp, err := c.PublicFeatures(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicFeaturesResponse(rsp)
+}
+
 // ReadyzWithResponse Readyz
 //
 // Returns a wrapper object for the known response body format(s).
@@ -48241,6 +65753,22 @@ func (c *ClientWithResponses) RunResourceActionWithResponse(ctx context.Context,
 	return ParseRunResourceActionResponse(rsp)
 }
 
+// GetAppAnalyticsWithResponse Get App Analytics
+//
+// Visitors, page views, top pages, the sites that linked here and devices for an application, counted from its request log with no
+// script and no cookies. Crawlers and scripts are left out, and nothing personal is kept.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/analytics (the `GetAppAnalytics` operationId).
+func (c *ClientWithResponses) GetAppAnalyticsWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *GetAppAnalyticsParams, reqEditors ...RequestEditorFn) (*GetAppAnalyticsResponse, error) {
+	rsp, err := c.GetAppAnalytics(ctx, resourceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAppAnalyticsResponse(rsp)
+}
+
 // ListDatabaseBackupsWithResponse List Database Backups
 //
 // A Postgres database's or a Redis cache's backups, newest first: the
@@ -48272,6 +65800,300 @@ func (c *ClientWithResponses) CreateDatabaseBackupWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseCreateDatabaseBackupResponse(rsp)
+}
+
+// GetBucketCorsWithResponse Get Bucket Cors
+//
+// The sites that may read from the bucket or upload to it from a browser, as CORS rules in the order they are tried.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/bucket/cors (the `GetBucketCors` operationId).
+func (c *ClientWithResponses) GetBucketCorsWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetBucketCorsResponse, error) {
+	rsp, err := c.GetBucketCors(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBucketCorsResponse(rsp)
+}
+
+// PutBucketCorsWithBodyWithResponse Put Bucket Cors
+//
+// Replaces the bucket's CORS rules with the ones sent. An empty list
+// removes them all, and then no browser on another site can call the bucket.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/resources/{resource_id}/bucket/cors (the `PutBucketCors` operationId).
+func (c *ClientWithResponses) PutBucketCorsWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutBucketCorsResponse, error) {
+	rsp, err := c.PutBucketCorsWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutBucketCorsResponse(rsp)
+}
+
+// PutBucketCorsWithResponse Put Bucket Cors
+//
+// Replaces the bucket's CORS rules with the ones sent. An empty list
+// removes them all, and then no browser on another site can call the bucket.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/resources/{resource_id}/bucket/cors (the `PutBucketCors` operationId).
+func (c *ClientWithResponses) PutBucketCorsWithResponse(ctx context.Context, resourceId openapi_types.UUID, body PutBucketCorsJSONRequestBody, reqEditors ...RequestEditorFn) (*PutBucketCorsResponse, error) {
+	rsp, err := c.PutBucketCors(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutBucketCorsResponse(rsp)
+}
+
+// GetBucketImportWithResponse Get Bucket Import
+//
+// The latest import into this bucket and how far it has got, or null when there has been none.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/bucket/import (the `GetBucketImport` operationId).
+func (c *ClientWithResponses) GetBucketImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetBucketImportResponse, error) {
+	rsp, err := c.GetBucketImport(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBucketImportResponse(rsp)
+}
+
+// StartBucketImportWithBodyWithResponse Start Bucket Import
+//
+// Starts copying another S3-compatible bucket into this one, keeping each object's content type and metadata.
+// The old bucket keeps working throughout. Once the first copy is done, sync again to copy what is new or changed,
+// and switch over when nothing writes to the old bucket any more.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/import (the `StartBucketImport` operationId).
+func (c *ClientWithResponses) StartBucketImportWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartBucketImportResponse, error) {
+	rsp, err := c.StartBucketImportWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartBucketImportResponse(rsp)
+}
+
+// StartBucketImportWithResponse Start Bucket Import
+//
+// Starts copying another S3-compatible bucket into this one, keeping each object's content type and metadata.
+// The old bucket keeps working throughout. Once the first copy is done, sync again to copy what is new or changed,
+// and switch over when nothing writes to the old bucket any more.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/import (the `StartBucketImport` operationId).
+func (c *ClientWithResponses) StartBucketImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, body StartBucketImportJSONRequestBody, reqEditors ...RequestEditorFn) (*StartBucketImportResponse, error) {
+	rsp, err := c.StartBucketImport(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartBucketImportResponse(rsp)
+}
+
+// CancelBucketImportWithResponse Cancel Bucket Import
+//
+// Stops the import without another copy. What was copied stays in this bucket.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/import/cancel (the `CancelBucketImport` operationId).
+func (c *ClientWithResponses) CancelBucketImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelBucketImportResponse, error) {
+	rsp, err := c.CancelBucketImport(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCancelBucketImportResponse(rsp)
+}
+
+// FinishBucketImportWithResponse Finish Bucket Import
+//
+// Switches over: copies what changed one last time, then ends the import and forgets the old bucket's key.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/import/finish (the `FinishBucketImport` operationId).
+func (c *ClientWithResponses) FinishBucketImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*FinishBucketImportResponse, error) {
+	rsp, err := c.FinishBucketImport(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFinishBucketImportResponse(rsp)
+}
+
+// SyncBucketImportWithResponse Sync Bucket Import
+//
+// Copies again only the objects that are new or changed in the old bucket since the last copy.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/import/sync (the `SyncBucketImport` operationId).
+func (c *ClientWithResponses) SyncBucketImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*SyncBucketImportResponse, error) {
+	rsp, err := c.SyncBucketImport(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSyncBucketImportResponse(rsp)
+}
+
+// ListBucketKeysWithResponse List Bucket Keys
+//
+// The keys people made for the bucket itself, oldest first. The keys of
+// connected services are not here; they are in each service's variables.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/bucket/keys (the `ListBucketKeys` operationId).
+func (c *ClientWithResponses) ListBucketKeysWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListBucketKeysResponse, error) {
+	rsp, err := c.ListBucketKeys(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBucketKeysResponse(rsp)
+}
+
+// CreateBucketKeyWithBodyWithResponse Create Bucket Key
+//
+// Makes a key for the bucket itself, for something outside Dekka's
+// connections such as a laptop, a backup job or an app that runs somewhere
+// else. The secret is in this answer and cannot be read again. Only a
+// signed-in member can make one, never an API key.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/keys (the `CreateBucketKey` operationId).
+func (c *ClientWithResponses) CreateBucketKeyWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBucketKeyResponse, error) {
+	rsp, err := c.CreateBucketKeyWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateBucketKeyResponse(rsp)
+}
+
+// CreateBucketKeyWithResponse Create Bucket Key
+//
+// Makes a key for the bucket itself, for something outside Dekka's
+// connections such as a laptop, a backup job or an app that runs somewhere
+// else. The secret is in this answer and cannot be read again. Only a
+// signed-in member can make one, never an API key.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/keys (the `CreateBucketKey` operationId).
+func (c *ClientWithResponses) CreateBucketKeyWithResponse(ctx context.Context, resourceId openapi_types.UUID, body CreateBucketKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateBucketKeyResponse, error) {
+	rsp, err := c.CreateBucketKey(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateBucketKeyResponse(rsp)
+}
+
+// RevokeBucketKeyWithResponse Revoke Bucket Key
+//
+// Revokes one of the bucket's own keys at once. Whatever used it is
+// refused from then on, and the key cannot be brought back.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/resources/{resource_id}/bucket/keys/{key_id} (the `RevokeBucketKey` operationId).
+func (c *ClientWithResponses) RevokeBucketKeyWithResponse(ctx context.Context, resourceId openapi_types.UUID, keyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeBucketKeyResponse, error) {
+	rsp, err := c.RevokeBucketKey(ctx, resourceId, keyId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeBucketKeyResponse(rsp)
+}
+
+// CreateBucketLinkWithBodyWithResponse Create Bucket Link
+//
+// A link that reads (`GET`) or writes (`PUT`) one object until it
+// expires, with no other credential. Anyone who has the link can use it, so
+// give it the shortest life that does the job. A link to read an object
+// that is not there is still made, and answers 404 when opened.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/links (the `CreateBucketLink` operationId).
+func (c *ClientWithResponses) CreateBucketLinkWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBucketLinkResponse, error) {
+	rsp, err := c.CreateBucketLinkWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateBucketLinkResponse(rsp)
+}
+
+// CreateBucketLinkWithResponse Create Bucket Link
+//
+// A link that reads (`GET`) or writes (`PUT`) one object until it
+// expires, with no other credential. Anyone who has the link can use it, so
+// give it the shortest life that does the job. A link to read an object
+// that is not there is still made, and answers 404 when opened.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/links (the `CreateBucketLink` operationId).
+func (c *ClientWithResponses) CreateBucketLinkWithResponse(ctx context.Context, resourceId openapi_types.UUID, body CreateBucketLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateBucketLinkResponse, error) {
+	rsp, err := c.CreateBucketLink(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateBucketLinkResponse(rsp)
+}
+
+// ListBucketObjectsWithResponse List Bucket Objects
+//
+// One page of what a bucket holds under `prefix`, read as folders: the
+// folders one level down, then the objects beside them, in key order. Pass
+// a folder back as `prefix` to open it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/bucket/objects (the `ListBucketObjects` operationId).
+func (c *ClientWithResponses) ListBucketObjectsWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *ListBucketObjectsParams, reqEditors ...RequestEditorFn) (*ListBucketObjectsResponse, error) {
+	rsp, err := c.ListBucketObjects(ctx, resourceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBucketObjectsResponse(rsp)
+}
+
+// DeleteBucketObjectsWithBodyWithResponse Delete Bucket Objects
+//
+// Deletes the objects named in `keys` and everything under each folder
+// in `prefixes`. Nothing deleted can be brought back.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/objects/delete (the `DeleteBucketObjects` operationId).
+func (c *ClientWithResponses) DeleteBucketObjectsWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteBucketObjectsResponse, error) {
+	rsp, err := c.DeleteBucketObjectsWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteBucketObjectsResponse(rsp)
+}
+
+// DeleteBucketObjectsWithResponse Delete Bucket Objects
+//
+// Deletes the objects named in `keys` and everything under each folder
+// in `prefixes`. Nothing deleted can be brought back.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/bucket/objects/delete (the `DeleteBucketObjects` operationId).
+func (c *ClientWithResponses) DeleteBucketObjectsWithResponse(ctx context.Context, resourceId openapi_types.UUID, body DeleteBucketObjectsJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteBucketObjectsResponse, error) {
+	rsp, err := c.DeleteBucketObjects(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteBucketObjectsResponse(rsp)
 }
 
 // PlanDeclaredServicesWithResponse Plan Declared Services
@@ -48628,6 +66450,96 @@ func (c *ClientWithResponses) RevealEnvVarWithResponse(ctx context.Context, reso
 	return ParseRevealEnvVarResponse(rsp)
 }
 
+// GetGitSourceWithResponse Get Git Source
+//
+// The deploy webhook address of a service built from a Git repository address, and whether it has an access token.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/git-source (the `GetGitSource` operationId).
+func (c *ClientWithResponses) GetGitSourceWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetGitSourceResponse, error) {
+	rsp, err := c.GetGitSource(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetGitSourceResponse(rsp)
+}
+
+// ClearGitTokenWithResponse Clear Git Token
+//
+// Removes the access token, so the repository is cloned without one.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/resources/{resource_id}/git-source/token (the `ClearGitToken` operationId).
+func (c *ClientWithResponses) ClearGitTokenWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ClearGitTokenResponse, error) {
+	rsp, err := c.ClearGitToken(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseClearGitTokenResponse(rsp)
+}
+
+// SetGitTokenWithBodyWithResponse Set Git Token
+//
+// Sets the access token Dekka clones a private repository with. It is sealed and never shown again.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/resources/{resource_id}/git-source/token (the `SetGitToken` operationId).
+func (c *ClientWithResponses) SetGitTokenWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetGitTokenResponse, error) {
+	rsp, err := c.SetGitTokenWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetGitTokenResponse(rsp)
+}
+
+// SetGitTokenWithResponse Set Git Token
+//
+// Sets the access token Dekka clones a private repository with. It is sealed and never shown again.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/resources/{resource_id}/git-source/token (the `SetGitToken` operationId).
+func (c *ClientWithResponses) SetGitTokenWithResponse(ctx context.Context, resourceId openapi_types.UUID, body SetGitTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*SetGitTokenResponse, error) {
+	rsp, err := c.SetGitToken(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetGitTokenResponse(rsp)
+}
+
+// RevealWebhookSecretWithResponse Reveal Webhook Secret
+//
+// The deploy webhook's secret, to paste into the Git host. Every reveal is audited.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/git-source/webhook-secret (the `RevealWebhookSecret` operationId).
+func (c *ClientWithResponses) RevealWebhookSecretWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevealWebhookSecretResponse, error) {
+	rsp, err := c.RevealWebhookSecret(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevealWebhookSecretResponse(rsp)
+}
+
+// RotateGitWebhookSecretWithResponse Rotate Git Webhook Secret
+//
+// Replaces the deploy webhook's secret. Pushes signed with the old one are refused from now on.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/git-source/webhook-secret/rotate (the `RotateGitWebhookSecret` operationId).
+func (c *ClientWithResponses) RotateGitWebhookSecretWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RotateGitWebhookSecretResponse, error) {
+	rsp, err := c.RotateGitWebhookSecret(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRotateGitWebhookSecretResponse(rsp)
+}
+
 // GetResourceHttpLogsWithResponse Get Resource Http Logs
 //
 // HTTP request logs for an application, read from the engine, oldest
@@ -48644,9 +66556,92 @@ func (c *ClientWithResponses) GetResourceHttpLogsWithResponse(ctx context.Contex
 	return ParseGetResourceHttpLogsResponse(rsp)
 }
 
+// GetImportWithResponse Get Import
+//
+// The latest import into this database and how far it has got, or null when there has been none.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/import (the `GetImport` operationId).
+func (c *ClientWithResponses) GetImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetImportResponse, error) {
+	rsp, err := c.GetImport(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetImportResponse(rsp)
+}
+
+// StartImportWithBodyWithResponse Start Import
+//
+// Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
+// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
+// when the old database doesn't allow replication. The old database keeps working throughout.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
+func (c *ClientWithResponses) StartImportWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartImportResponse, error) {
+	rsp, err := c.StartImportWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartImportResponse(rsp)
+}
+
+// StartImportWithResponse Start Import
+//
+// Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
+// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
+// when the old database doesn't allow replication. The old database keeps working throughout.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
+func (c *ClientWithResponses) StartImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, body StartImportJSONRequestBody, reqEditors ...RequestEditorFn) (*StartImportResponse, error) {
+	rsp, err := c.StartImport(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartImportResponse(rsp)
+}
+
+// CancelImportWithResponse Cancel Import
+//
+// Stops the import without switching over. What was copied stays in this database.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/import/cancel (the `CancelImport` operationId).
+func (c *ClientWithResponses) CancelImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelImportResponse, error) {
+	rsp, err := c.CancelImport(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCancelImportResponse(rsp)
+}
+
+// FinishImportWithResponse Finish Import
+//
+// Switches over, once writes to the old database have stopped: Dekka waits until its copy has caught up,
+// sets each sequence to the old database's value, and ends the replication. A copy made by a dump is made
+// once more.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/import/finish (the `FinishImport` operationId).
+func (c *ClientWithResponses) FinishImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*FinishImportResponse, error) {
+	rsp, err := c.FinishImport(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFinishImportResponse(rsp)
+}
+
 // GetResourceLogsWithResponse Get Resource Logs
 //
-// Runtime logs, read from the engine.
+// Runtime logs, read from the engine, oldest first after `after`. A
+// reader that wants the latest output starts with `tail` and then follows
+// with `after=next_after`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -48674,9 +66669,63 @@ func (c *ClientWithResponses) GetResourceMetricsWithResponse(ctx context.Context
 	return ParseGetResourceMetricsResponse(rsp)
 }
 
+// RemoveResourcePasswordWithResponse Remove Resource Password
+//
+// Stops asking visitors for a password, so anyone can open the site again. Removing one that isn't set
+// changes nothing.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/resources/{resource_id}/password (the `RemoveResourcePassword` operationId).
+func (c *ClientWithResponses) RemoveResourcePasswordWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemoveResourcePasswordResponse, error) {
+	rsp, err := c.RemoveResourcePassword(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveResourcePasswordResponse(rsp)
+}
+
+// SetResourcePasswordWithBodyWithResponse Set Resource Password
+//
+// Asks every visitor to an application's addresses for a password before the site loads, checked at the
+// ingress before a request reaches the service. Setting it again replaces it. The password is stored hashed
+// and never shown, and a running service gets it within a minute without a deploy. Only an application can
+// have one (422 not_an_application).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/resources/{resource_id}/password (the `SetResourcePassword` operationId).
+func (c *ClientWithResponses) SetResourcePasswordWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetResourcePasswordResponse, error) {
+	rsp, err := c.SetResourcePasswordWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetResourcePasswordResponse(rsp)
+}
+
+// SetResourcePasswordWithResponse Set Resource Password
+//
+// Asks every visitor to an application's addresses for a password before the site loads, checked at the
+// ingress before a request reaches the service. Setting it again replaces it. The password is stored hashed
+// and never shown, and a running service gets it within a minute without a deploy. Only an application can
+// have one (422 not_an_application).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/resources/{resource_id}/password (the `SetResourcePassword` operationId).
+func (c *ClientWithResponses) SetResourcePasswordWithResponse(ctx context.Context, resourceId openapi_types.UUID, body SetResourcePasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*SetResourcePasswordResponse, error) {
+	rsp, err := c.SetResourcePassword(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetResourcePasswordResponse(rsp)
+}
+
 // ListRedisKeysWithResponse List Redis Keys
 //
-// A page of keys matching `pattern` (glob syntax), read with SCAN.
+// A page of keys matching `pattern` (glob syntax), read with SCAN. Each
+// key comes with the start of its value, which can be a session or a code,
+// so this needs the role the SQL console needs and is audited as it is.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -48776,6 +66825,169 @@ func (c *ClientWithResponses) CreateJobRunWithResponse(ctx context.Context, reso
 	return ParseCreateJobRunResponse(rsp)
 }
 
+// ShareDatabaseOwnershipWithResponse Share Database Ownership
+//
+// Has every service connected to a Postgres database create its objects as the database's owner, `app`, and
+// hands `app` what each one created before, so every connected service can use and migrate every table. A
+// connection made since this arrived does so already, and running it again is harmless. Each table is locked
+// for a moment while it changes hands. The operation fails with `share_incomplete`, naming each service whose
+// connection could not be changed, and the others stay changed.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/share-ownership (the `ShareDatabaseOwnership` operationId).
+func (c *ClientWithResponses) ShareDatabaseOwnershipWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ShareDatabaseOwnershipResponse, error) {
+	rsp, err := c.ShareDatabaseOwnership(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseShareDatabaseOwnershipResponse(rsp)
+}
+
+// GetAppTrafficWithResponse Get App Traffic
+//
+// An application's traffic over the last `days`: requests by status class and response time percentiles
+// over time, the hours of the week requests arrive in, visitors, top pages and the sites that linked here,
+// all counted from its request log on the platform, with nothing personal kept.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/traffic (the `GetAppTraffic` operationId).
+func (c *ClientWithResponses) GetAppTrafficWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *GetAppTrafficParams, reqEditors ...RequestEditorFn) (*GetAppTrafficResponse, error) {
+	rsp, err := c.GetAppTraffic(ctx, resourceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAppTrafficResponse(rsp)
+}
+
+// GetVeilWithResponse Get Veil
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/veil (the `GetVeil` operationId).
+func (c *ClientWithResponses) GetVeilWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetVeilResponse, error) {
+	rsp, err := c.GetVeil(ctx, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVeilResponse(rsp)
+}
+
+// UpdateVeilWithBodyWithResponse Update Veil
+//
+// Changes the fields sent and redeploys the Veil with them. A policy is checked by Veil first and
+// refused with 422 invalid_policy, naming each error's path. Saving policy_yaml makes it the policy that
+// runs and clears policy_rules.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/resources/{resource_id}/veil (the `UpdateVeil` operationId).
+func (c *ClientWithResponses) UpdateVeilWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVeilResponse, error) {
+	rsp, err := c.UpdateVeilWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateVeilResponse(rsp)
+}
+
+// UpdateVeilWithResponse Update Veil
+//
+// Changes the fields sent and redeploys the Veil with them. A policy is checked by Veil first and
+// refused with 422 invalid_policy, naming each error's path. Saving policy_yaml makes it the policy that
+// runs and clears policy_rules.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/resources/{resource_id}/veil (the `UpdateVeil` operationId).
+func (c *ClientWithResponses) UpdateVeilWithResponse(ctx context.Context, resourceId openapi_types.UUID, body UpdateVeilJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVeilResponse, error) {
+	rsp, err := c.UpdateVeil(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateVeilResponse(rsp)
+}
+
+// VeilFindingsWithResponse Veil Findings
+//
+// The details the Veil caught, newest first, read from the Veil itself as they are asked for. Dekka
+// neither stores nor logs them. Page with `before=next_before`. 503 veil_unreachable when the Veil can't be
+// reached.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/veil/findings (the `VeilFindings` operationId).
+func (c *ClientWithResponses) VeilFindingsWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *VeilFindingsParams, reqEditors ...RequestEditorFn) (*VeilFindingsResponse, error) {
+	rsp, err := c.VeilFindings(ctx, resourceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVeilFindingsResponse(rsp)
+}
+
+// VeilInsightsWithResponse Veil Insights
+//
+// Counts from the Veil's hourly reports, read every ten minutes. Never a value it caught.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/{resource_id}/veil/insights (the `VeilInsights` operationId).
+func (c *ClientWithResponses) VeilInsightsWithResponse(ctx context.Context, resourceId openapi_types.UUID, params *VeilInsightsParams, reqEditors ...RequestEditorFn) (*VeilInsightsResponse, error) {
+	rsp, err := c.VeilInsights(ctx, resourceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVeilInsightsResponse(rsp)
+}
+
+// CreateVeilKeyWithBodyWithResponse Create Veil Key
+//
+// A new key for the Veil, in full in `key` this once, and only its prefix afterwards. The Veil is
+// redeployed so it accepts the key.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/veil/keys (the `CreateVeilKey` operationId).
+func (c *ClientWithResponses) CreateVeilKeyWithBodyWithResponse(ctx context.Context, resourceId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVeilKeyResponse, error) {
+	rsp, err := c.CreateVeilKeyWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateVeilKeyResponse(rsp)
+}
+
+// CreateVeilKeyWithResponse Create Veil Key
+//
+// A new key for the Veil, in full in `key` this once, and only its prefix afterwards. The Veil is
+// redeployed so it accepts the key.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/veil/keys (the `CreateVeilKey` operationId).
+func (c *ClientWithResponses) CreateVeilKeyWithResponse(ctx context.Context, resourceId openapi_types.UUID, body CreateVeilKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateVeilKeyResponse, error) {
+	rsp, err := c.CreateVeilKey(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateVeilKeyResponse(rsp)
+}
+
+// RevokeVeilKeyWithResponse Revoke Veil Key
+//
+// Revokes a key, and redeploys the Veil so it stops accepting it. Services connected to the Veil are
+// given its first key that is still live.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/resources/{resource_id}/veil/keys/{key_id} (the `RevokeVeilKey` operationId).
+func (c *ClientWithResponses) RevokeVeilKeyWithResponse(ctx context.Context, resourceId openapi_types.UUID, keyId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RevokeVeilKeyResponse, error) {
+	rsp, err := c.RevokeVeilKey(ctx, resourceId, keyId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeVeilKeyResponse(rsp)
+}
+
 // GetVolumeWithResponse Get Volume
 //
 // The service's volume, or null when it has none.
@@ -48864,6 +67076,74 @@ func (c *ClientWithResponses) RunServerActionWithResponse(ctx context.Context, s
 		return nil, err
 	}
 	return ParseRunServerActionResponse(rsp)
+}
+
+// PayForServerWithResponse Pay For Server
+//
+// Starts a checkout for what a server paid for a month ahead owes: its first month while it waits to be
+// made, or its next month when it is paid by hand or its month has ended unpaid. Send the browser to
+// `checkout_url`. A server stopped for an unpaid month starts again once it is paid for.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/servers/{server_id}/checkout (the `PayForServer` operationId).
+func (c *ClientWithResponses) PayForServerWithResponse(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PayForServerResponse, error) {
+	rsp, err := c.PayForServer(ctx, serverId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePayForServerResponse(rsp)
+}
+
+// GetServerDomainsWithResponse Get Server Domains
+//
+// A server's domains with the state of each one's certificate: active, issuing while the certificate is
+// being obtained, or waiting_for_dns until the domain's A record points at the server. Dekka asks for a missing
+// certificate again by itself, every quarter hour at most.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/servers/{server_id}/domains (the `GetServerDomains` operationId).
+func (c *ClientWithResponses) GetServerDomainsWithResponse(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetServerDomainsResponse, error) {
+	rsp, err := c.GetServerDomains(ctx, serverId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetServerDomainsResponse(rsp)
+}
+
+// SetServerDomainsWithBodyWithResponse Set Server Domains
+//
+// Replaces the domains a server answers on. Each domain reaches one of the ports the server publishes, and
+// answers over HTTPS once its DNS has an A record pointing at the server's public address. A domain that
+// something else on Dekka answers on is refused with 409 domain_taken.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/servers/{server_id}/domains (the `SetServerDomains` operationId).
+func (c *ClientWithResponses) SetServerDomainsWithBodyWithResponse(ctx context.Context, serverId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetServerDomainsResponse, error) {
+	rsp, err := c.SetServerDomainsWithBody(ctx, serverId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetServerDomainsResponse(rsp)
+}
+
+// SetServerDomainsWithResponse Set Server Domains
+//
+// Replaces the domains a server answers on. Each domain reaches one of the ports the server publishes, and
+// answers over HTTPS once its DNS has an A record pointing at the server's public address. A domain that
+// something else on Dekka answers on is refused with 409 domain_taken.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/servers/{server_id}/domains (the `SetServerDomains` operationId).
+func (c *ClientWithResponses) SetServerDomainsWithResponse(ctx context.Context, serverId openapi_types.UUID, body SetServerDomainsJSONRequestBody, reqEditors ...RequestEditorFn) (*SetServerDomainsResponse, error) {
+	rsp, err := c.SetServerDomains(ctx, serverId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetServerDomainsResponse(rsp)
 }
 
 // RebuildServerWithBodyWithResponse Rebuild Server
@@ -48968,6 +67248,41 @@ func (c *ClientWithResponses) SetServerRootPasswordWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseSetServerRootPasswordResponse(rsp)
+}
+
+// RemoveAgentWithResponse Remove Agent
+//
+// Forgets a server's agent, so that its token stops working. It needs a
+// person signed in to the dashboard.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/servers/{server_id}/sentry-agent (the `RemoveAgent` operationId).
+func (c *ClientWithResponses) RemoveAgentWithResponse(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemoveAgentResponse, error) {
+	rsp, err := c.RemoveAgent(ctx, serverId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveAgentResponse(rsp)
+}
+
+// IssueAgentCodeWithResponse Issue Agent Code
+//
+// Makes a one-time code for installing the Sentry agent on a virtual
+// server, with the command to run there. The agent reports the programs
+// running on the server, its listening ports and its sign-ins once a
+// minute. It sends no command-line arguments, takes no commands and opens
+// no port. Running the command again on a server replaces its token.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/servers/{server_id}/sentry-agent (the `IssueAgentCode` operationId).
+func (c *ClientWithResponses) IssueAgentCodeWithResponse(ctx context.Context, serverId openapi_types.UUID, reqEditors ...RequestEditorFn) (*IssueAgentCodeResponse, error) {
+	rsp, err := c.IssueAgentCode(ctx, serverId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIssueAgentCodeResponse(rsp)
 }
 
 // SwitchServerShellOffWithResponse Switch Server Shell Off
@@ -49208,6 +67523,36 @@ func (c *ClientWithResponses) GetSupportTicketWithResponse(ctx context.Context, 
 	return ParseGetSupportTicketResponse(rsp)
 }
 
+// StopSharingWithSupportWithResponse Stop Sharing With Support
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/support/tickets/{ticket_id}/access (the `StopSharingWithSupport` operationId).
+func (c *ClientWithResponses) StopSharingWithSupportWithResponse(ctx context.Context, ticketId openapi_types.UUID, reqEditors ...RequestEditorFn) (*StopSharingWithSupportResponse, error) {
+	rsp, err := c.StopSharingWithSupport(ctx, ticketId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStopSharingWithSupportResponse(rsp)
+}
+
+// ShareWithSupportWithResponse Share With Support
+//
+// Lets Dekka's staff look at the request's organisation for 24 hours, read only and with variables'
+// values hidden. It ends sooner when stopped or when the request is closed. Only a person signed in to
+// the dashboard can give it, never an API key.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/support/tickets/{ticket_id}/access (the `ShareWithSupport` operationId).
+func (c *ClientWithResponses) ShareWithSupportWithResponse(ctx context.Context, ticketId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ShareWithSupportResponse, error) {
+	rsp, err := c.ShareWithSupport(ctx, ticketId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseShareWithSupportResponse(rsp)
+}
+
 // CloseSupportTicketWithResponse Close Support Ticket
 //
 // Returns a wrapper object for the known response body format(s).
@@ -49249,6 +67594,37 @@ func (c *ClientWithResponses) ReplySupportTicketWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseReplySupportTicketResponse(rsp)
+}
+
+// UnreadSupportWithResponse Unread Support
+//
+// How many of the person's requests have a reply from Dekka they haven't opened, for the sidebar's count.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/support/unread (the `UnreadSupport` operationId).
+func (c *ClientWithResponses) UnreadSupportWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UnreadSupportResponse, error) {
+	rsp, err := c.UnreadSupport(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnreadSupportResponse(rsp)
+}
+
+// VeilEntitiesWithResponse Veil Entities
+//
+// The kinds of detail Veil finds, as Veil lists them, for choosing what a policy does with each.
+// Answers 404 unless managed Veil is on for the organisation named, or for one the caller belongs to.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/veil/entities (the `VeilEntities` operationId).
+func (c *ClientWithResponses) VeilEntitiesWithResponse(ctx context.Context, params *VeilEntitiesParams, reqEditors ...RequestEditorFn) (*VeilEntitiesResponse, error) {
+	rsp, err := c.VeilEntities(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVeilEntitiesResponse(rsp)
 }
 
 // DeleteVolumeWithResponse Delete Volume
@@ -49296,6 +67672,72 @@ func (c *ClientWithResponses) CreateVolumeBackupWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseCreateVolumeBackupResponse(rsp)
+}
+
+// GetVolumeImportWithResponse Get Volume Import
+//
+// The latest import into this volume, or null when there has been none.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/volumes/{volume_id}/import (the `GetVolumeImport` operationId).
+func (c *ClientWithResponses) GetVolumeImportWithResponse(ctx context.Context, volumeId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetVolumeImportResponse, error) {
+	rsp, err := c.GetVolumeImport(ctx, volumeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVolumeImportResponse(rsp)
+}
+
+// StartVolumeImportWithBodyWithResponse Start Volume Import
+//
+// Fills the volume from a .tar.gz, replacing what it holds. From a link, Dekka stops the service, fetches and
+// unpacks the archive and starts the service again. For an upload, the answer carries a link to send the archive
+// to, and POST .../import/{import_id}/start unpacks it once it is there. If the archive can't be fetched or
+// unpacked, the volume is left as it was.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/volumes/{volume_id}/import (the `StartVolumeImport` operationId).
+func (c *ClientWithResponses) StartVolumeImportWithBodyWithResponse(ctx context.Context, volumeId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartVolumeImportResponse, error) {
+	rsp, err := c.StartVolumeImportWithBody(ctx, volumeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartVolumeImportResponse(rsp)
+}
+
+// StartVolumeImportWithResponse Start Volume Import
+//
+// Fills the volume from a .tar.gz, replacing what it holds. From a link, Dekka stops the service, fetches and
+// unpacks the archive and starts the service again. For an upload, the answer carries a link to send the archive
+// to, and POST .../import/{import_id}/start unpacks it once it is there. If the archive can't be fetched or
+// unpacked, the volume is left as it was.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/volumes/{volume_id}/import (the `StartVolumeImport` operationId).
+func (c *ClientWithResponses) StartVolumeImportWithResponse(ctx context.Context, volumeId openapi_types.UUID, body StartVolumeImportJSONRequestBody, reqEditors ...RequestEditorFn) (*StartVolumeImportResponse, error) {
+	rsp, err := c.StartVolumeImport(ctx, volumeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartVolumeImportResponse(rsp)
+}
+
+// StartVolumeUploadWithResponse Start Volume Upload
+//
+// Unpacks an uploaded archive into the volume, once the upload has finished.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/volumes/{volume_id}/import/{import_id}/start (the `StartVolumeUpload` operationId).
+func (c *ClientWithResponses) StartVolumeUploadWithResponse(ctx context.Context, volumeId openapi_types.UUID, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*StartVolumeUploadResponse, error) {
+	rsp, err := c.StartVolumeUpload(ctx, volumeId, importId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartVolumeUploadResponse(rsp)
 }
 
 // ResizeVolumeWithBodyWithResponse Resize Volume
@@ -49426,6 +67868,82 @@ func (c *ClientWithResponses) TestWebhookWithResponse(ctx context.Context, webho
 		return nil, err
 	}
 	return ParseTestWebhookResponse(rsp)
+}
+
+// ParseEnrolAgentResponse parses an HTTP response from a EnrolAgentWithResponse call
+func ParseEnrolAgentResponse(rsp *http.Response) (*EnrolAgentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EnrolAgentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EnrolOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAgentReportResponse parses an HTTP response from a AgentReportWithResponse call
+func ParseAgentReportResponse(rsp *http.Response) (*AgentReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgentReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseCreateSpeechResponse parses an HTTP response from a CreateSpeechWithResponse call
@@ -52144,6 +70662,86 @@ func ParseReplaceEnvironmentFirewallResponse(rsp *http.Response) (*ReplaceEnviro
 	return response, nil
 }
 
+// ParsePlanImportResponse parses an HTTP response from a PlanImportWithResponse call
+func ParsePlanImportResponse(rsp *http.Response) (*PlanImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PlanImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ChangesetOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReadImportResponse parses an HTTP response from a ReadImportWithResponse call
+func ParseReadImportResponse(rsp *http.Response) (*ReadImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReadImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ImportTranslation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePlanTemplateResponse parses an HTTP response from a PlanTemplateWithResponse call
 func ParsePlanTemplateResponse(rsp *http.Response) (*PlanTemplateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -52440,6 +71038,46 @@ func ParseRevealSharedVariableResponse(rsp *http.Response) (*RevealSharedVariabl
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateVeilResponse parses an HTTP response from a CreateVeilWithResponse call
+func ParseCreateVeilResponse(rsp *http.Response) (*CreateVeilResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateVeilResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CreatedVeilOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -52784,6 +71422,86 @@ func ParseHealthzResponse(rsp *http.Response) (*HealthzResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest AppDomainsHealthRouterHealthOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReceiveGitPushResponse parses an HTTP response from a ReceiveGitPushWithResponse call
+func ParseReceiveGitPushResponse(rsp *http.Response) (*ReceiveGitPushResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReceiveGitPushResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTranslateImportResponse parses an HTTP response from a TranslateImportWithResponse call
+func ParseTranslateImportResponse(rsp *http.Response) (*TranslateImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TranslateImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ImportTranslation
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -53280,6 +71998,46 @@ func ParsePutNotificationPreferencesResponse(rsp *http.Response) (*PutNotificati
 	return response, nil
 }
 
+// ParseFinishOnboardingResponse parses an HTTP response from a FinishOnboardingWithResponse call
+func ParseFinishOnboardingResponse(rsp *http.Response) (*FinishOnboardingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FinishOnboardingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OnboardingStatus
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListMyPasskeysResponse parses an HTTP response from a ListMyPasskeysWithResponse call
 func ParseListMyPasskeysResponse(rsp *http.Response) (*ListMyPasskeysResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -53568,6 +72326,46 @@ func ParseGetOperationResponse(rsp *http.Response) (*GetOperationResponse, error
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest OperationOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOrganizationFeaturesResponse parses an HTTP response from a OrganizationFeaturesWithResponse call
+func ParseOrganizationFeaturesResponse(rsp *http.Response) (*OrganizationFeaturesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrganizationFeaturesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeaturesOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -54072,6 +72870,126 @@ func ParseVerifyBillingCheckoutResponse(rsp *http.Response) (*VerifyBillingCheck
 	return response, nil
 }
 
+// ParseGetCreditResponse parses an HTTP response from a GetCreditWithResponse call
+func ParseGetCreditResponse(rsp *http.Response) (*GetCreditResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCreditResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CreditOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetAutoTopUpResponse parses an HTTP response from a SetAutoTopUpWithResponse call
+func ParseSetAutoTopUpResponse(rsp *http.Response) (*SetAutoTopUpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetAutoTopUpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CreditOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartTopUpResponse parses an HTTP response from a StartTopUpWithResponse call
+func ParseStartTopUpResponse(rsp *http.Response) (*StartTopUpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartTopUpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CheckoutOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetBillingDetailsResponse parses an HTTP response from a GetBillingDetailsWithResponse call
 func ParseGetBillingDetailsResponse(rsp *http.Response) (*GetBillingDetailsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -54128,6 +73046,46 @@ func ParsePutBillingDetailsResponse(rsp *http.Response) (*PutBillingDetailsRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest BillingDetailsOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetBillForecastResponse parses an HTTP response from a GetBillForecastWithResponse call
+func ParseGetBillForecastResponse(rsp *http.Response) (*GetBillForecastResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBillForecastResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForecastOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -54212,6 +73170,46 @@ func ParseGetInvoiceResponse(rsp *http.Response) (*GetInvoiceResponse, error) {
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartInvoiceCheckoutResponse parses an HTTP response from a StartInvoiceCheckoutWithResponse call
+func ParseStartInvoiceCheckoutResponse(rsp *http.Response) (*StartInvoiceCheckoutResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartInvoiceCheckoutResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CheckoutOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -54344,6 +73342,46 @@ func ParseSetDefaultPaymentMethodResponse(rsp *http.Response) (*SetDefaultPaymen
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartRenewalCheckoutResponse parses an HTTP response from a StartRenewalCheckoutWithResponse call
+func ParseStartRenewalCheckoutResponse(rsp *http.Response) (*StartRenewalCheckoutResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartRenewalCheckoutResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CheckoutOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -54604,6 +73642,46 @@ func ParseGetUpcomingInvoiceResponse(rsp *http.Response) (*GetUpcomingInvoiceRes
 	return response, nil
 }
 
+// ParseRequestUpgradeResponse parses an HTTP response from a RequestUpgradeWithResponse call
+func ParseRequestUpgradeResponse(rsp *http.Response) (*RequestUpgradeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RequestUpgradeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SubscriptionOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetUsageSummaryResponse parses an HTTP response from a GetUsageSummaryWithResponse call
 func ParseGetUsageSummaryResponse(rsp *http.Response) (*GetUsageSummaryResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -54660,6 +73738,86 @@ func ParseListUsageRecordsResponse(rsp *http.Response) (*ListUsageRecordsRespons
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []UsageRecordOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKeepOrgResponse parses an HTTP response from a KeepOrgWithResponse call
+func ParseKeepOrgResponse(rsp *http.Response) (*KeepOrgResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KeepOrgResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrgOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteOrgResponse parses an HTTP response from a DeleteOrgWithResponse call
+func ParseDeleteOrgResponse(rsp *http.Response) (*DeleteOrgResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteOrgResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrgOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -54744,6 +73902,42 @@ func ParseListGithubInstallationsResponse(rsp *http.Response) (*ListGithubInstal
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnlinkGithubInstallationResponse parses an HTTP response from a UnlinkGithubInstallationWithResponse call
+func ParseUnlinkGithubInstallationResponse(rsp *http.Response) (*UnlinkGithubInstallationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnlinkGithubInstallationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -54984,6 +74178,122 @@ func ParseCreateOrgInvitationResponse(rsp *http.Response) (*CreateOrgInvitationR
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseLiftOrgLockdownResponse parses an HTTP response from a LiftOrgLockdownWithResponse call
+func ParseLiftOrgLockdownResponse(rsp *http.Response) (*LiftOrgLockdownResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &LiftOrgLockdownResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartOrgLockdownResponse parses an HTTP response from a StartOrgLockdownWithResponse call
+func ParseStartOrgLockdownResponse(rsp *http.Response) (*StartOrgLockdownResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartOrgLockdownResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []LockdownState
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListLockdownsResponse parses an HTTP response from a ListLockdownsWithResponse call
+func ParseListLockdownsResponse(rsp *http.Response) (*ListLockdownsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListLockdownsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []LockdownState
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -55356,6 +74666,46 @@ func ParseDeleteRegistryCredentialResponse(rsp *http.Response) (*DeleteRegistryC
 	return response, nil
 }
 
+// ParseReadOrgSentryResponse parses an HTTP response from a ReadOrgSentryWithResponse call
+func ParseReadOrgSentryResponse(rsp *http.Response) (*ReadOrgSentryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReadOrgSentryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrgSentryOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListSshKeysResponse parses an HTTP response from a ListSshKeysWithResponse call
 func ParseListSshKeysResponse(rsp *http.Response) (*ListSshKeysResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -55452,6 +74802,46 @@ func ParseGetOrgSubscriptionResponse(rsp *http.Response) (*GetOrgSubscriptionRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SubscriptionOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListOrgVeilsResponse parses an HTTP response from a ListOrgVeilsWithResponse call
+func ParseListOrgVeilsResponse(rsp *http.Response) (*ListOrgVeilsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListOrgVeilsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []OrgVeilOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -55908,6 +75298,122 @@ func ParsePreviewAiPrivacyResponse(rsp *http.Response) (*PreviewAiPrivacyRespons
 	return response, nil
 }
 
+// ParseListBlockedResponse parses an HTTP response from a ListBlockedWithResponse call
+func ParseListBlockedResponse(rsp *http.Response) (*ListBlockedResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBlockedResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []BlockedSourceOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBlockSourceResponse parses an HTTP response from a BlockSourceWithResponse call
+func ParseBlockSourceResponse(rsp *http.Response) (*BlockSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BlockSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest BlockedSourceOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnblockSourceResponse parses an HTTP response from a UnblockSourceWithResponse call
+func ParseUnblockSourceResponse(rsp *http.Response) (*UnblockSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnblockSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetCanvasResponse parses an HTTP response from a GetCanvasWithResponse call
 func ParseGetCanvasResponse(rsp *http.Response) (*GetCanvasResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -56221,6 +75727,242 @@ func ParseStreamProjectEventsResponse(rsp *http.Response) (*StreamProjectEventsR
 	return response, nil
 }
 
+// ParseReadIncidentReportResponse parses an HTTP response from a ReadIncidentReportWithResponse call
+func ParseReadIncidentReportResponse(rsp *http.Response) (*ReadIncidentReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReadIncidentReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest IncidentReportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseLiftLockdownResponse parses an HTTP response from a LiftLockdownWithResponse call
+func ParseLiftLockdownResponse(rsp *http.Response) (*LiftLockdownResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &LiftLockdownResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReadLockdownResponse parses an HTTP response from a ReadLockdownWithResponse call
+func ParseReadLockdownResponse(rsp *http.Response) (*ReadLockdownResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReadLockdownResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LockdownState
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartLockdownResponse parses an HTTP response from a StartLockdownWithResponse call
+func ParseStartLockdownResponse(rsp *http.Response) (*StartLockdownResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartLockdownResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LockdownState
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListProjectLockdownsResponse parses an HTTP response from a ListProjectLockdownsWithResponse call
+func ParseListProjectLockdownsResponse(rsp *http.Response) (*ListProjectLockdownsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListProjectLockdownsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []PastLockdown
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseWriteIncidentReportResponse parses an HTTP response from a WriteIncidentReportWithResponse call
+func ParseWriteIncidentReportResponse(rsp *http.Response) (*WriteIncidentReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &WriteIncidentReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest IncidentReportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSearchLogsResponse parses an HTTP response from a SearchLogsWithResponse call
 func ParseSearchLogsResponse(rsp *http.Response) (*SearchLogsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -56237,6 +75979,126 @@ func ParseSearchLogsResponse(rsp *http.Response) (*SearchLogsResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest LogSearchPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReadMaintenancePageResponse parses an HTTP response from a ReadMaintenancePageWithResponse call
+func ParseReadMaintenancePageResponse(rsp *http.Response) (*ReadMaintenancePageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReadMaintenancePageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MaintenancePageOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSaveMaintenancePageResponse parses an HTTP response from a SaveMaintenancePageWithResponse call
+func ParseSaveMaintenancePageResponse(rsp *http.Response) (*SaveMaintenancePageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SaveMaintenancePageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MaintenancePageOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewMaintenancePageResponse parses an HTTP response from a PreviewMaintenancePageWithResponse call
+func ParsePreviewMaintenancePageResponse(rsp *http.Response) (*PreviewMaintenancePageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewMaintenancePageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PagePreview
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -56401,6 +76263,246 @@ func ParseCreateResourceResponse(rsp *http.Response) (*CreateResourceResponse, e
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReadSentryResponse parses an HTTP response from a ReadSentryWithResponse call
+func ParseReadSentryResponse(rsp *http.Response) (*ReadSentryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReadSentryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SentryOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetSentryResponse parses an HTTP response from a SetSentryWithResponse call
+func ParseSetSentryResponse(rsp *http.Response) (*SetSentryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetSentryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SentryOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAgentsResponse parses an HTTP response from a ListAgentsWithResponse call
+func ParseListAgentsResponse(rsp *http.Response) (*ListAgentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAgentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []AgentOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListFindingsResponse parses an HTTP response from a ListFindingsWithResponse call
+func ParseListFindingsResponse(rsp *http.Response) (*ListFindingsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFindingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []AppDomainsSentrySchemasFindingOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCloseFindingResponse parses an HTTP response from a CloseFindingWithResponse call
+func ParseCloseFindingResponse(rsp *http.Response) (*CloseFindingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CloseFindingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AppDomainsSentrySchemasFindingOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarkExpectedResponse parses an HTTP response from a MarkExpectedWithResponse call
+func ParseMarkExpectedResponse(rsp *http.Response) (*MarkExpectedResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarkExpectedResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AppDomainsSentrySchemasFindingOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -56641,6 +76743,46 @@ func ParseCreateProjectWebhookResponse(rsp *http.Response) (*CreateProjectWebhoo
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicFeaturesResponse parses an HTTP response from a PublicFeaturesWithResponse call
+func ParsePublicFeaturesResponse(rsp *http.Response) (*PublicFeaturesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicFeaturesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeaturesOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -56908,6 +77050,46 @@ func ParseRunResourceActionResponse(rsp *http.Response) (*RunResourceActionRespo
 	return response, nil
 }
 
+// ParseGetAppAnalyticsResponse parses an HTTP response from a GetAppAnalyticsWithResponse call
+func ParseGetAppAnalyticsResponse(rsp *http.Response) (*GetAppAnalyticsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAppAnalyticsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AppAnalyticsOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListDatabaseBackupsResponse parses an HTTP response from a ListDatabaseBackupsWithResponse call
 func ParseListDatabaseBackupsResponse(rsp *http.Response) (*ListDatabaseBackupsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -56968,6 +77150,522 @@ func ParseCreateDatabaseBackupResponse(rsp *http.Response) (*CreateDatabaseBacku
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetBucketCorsResponse parses an HTTP response from a GetBucketCorsWithResponse call
+func ParseGetBucketCorsResponse(rsp *http.Response) (*GetBucketCorsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBucketCorsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CorsOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutBucketCorsResponse parses an HTTP response from a PutBucketCorsWithResponse call
+func ParsePutBucketCorsResponse(rsp *http.Response) (*PutBucketCorsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutBucketCorsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CorsOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetBucketImportResponse parses an HTTP response from a GetBucketImportWithResponse call
+func ParseGetBucketImportResponse(rsp *http.Response) (*GetBucketImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBucketImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BucketImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartBucketImportResponse parses an HTTP response from a StartBucketImportWithResponse call
+func ParseStartBucketImportResponse(rsp *http.Response) (*StartBucketImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartBucketImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest BucketImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCancelBucketImportResponse parses an HTTP response from a CancelBucketImportWithResponse call
+func ParseCancelBucketImportResponse(rsp *http.Response) (*CancelBucketImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CancelBucketImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest BucketImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFinishBucketImportResponse parses an HTTP response from a FinishBucketImportWithResponse call
+func ParseFinishBucketImportResponse(rsp *http.Response) (*FinishBucketImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FinishBucketImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest BucketImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSyncBucketImportResponse parses an HTTP response from a SyncBucketImportWithResponse call
+func ParseSyncBucketImportResponse(rsp *http.Response) (*SyncBucketImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SyncBucketImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest BucketImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBucketKeysResponse parses an HTTP response from a ListBucketKeysWithResponse call
+func ParseListBucketKeysResponse(rsp *http.Response) (*ListBucketKeysResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBucketKeysResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []BucketKeyOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateBucketKeyResponse parses an HTTP response from a CreateBucketKeyWithResponse call
+func ParseCreateBucketKeyResponse(rsp *http.Response) (*CreateBucketKeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateBucketKeyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest BucketKeyCreatedOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeBucketKeyResponse parses an HTTP response from a RevokeBucketKeyWithResponse call
+func ParseRevokeBucketKeyResponse(rsp *http.Response) (*RevokeBucketKeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeBucketKeyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateBucketLinkResponse parses an HTTP response from a CreateBucketLinkWithResponse call
+func ParseCreateBucketLinkResponse(rsp *http.Response) (*CreateBucketLinkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateBucketLinkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LinkOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBucketObjectsResponse parses an HTTP response from a ListBucketObjectsWithResponse call
+func ParseListBucketObjectsResponse(rsp *http.Response) (*ListBucketObjectsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBucketObjectsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ObjectsOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteBucketObjectsResponse parses an HTTP response from a DeleteBucketObjectsWithResponse call
+func ParseDeleteBucketObjectsResponse(rsp *http.Response) (*DeleteBucketObjectsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteBucketObjectsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ObjectsDeletedOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -57664,6 +78362,206 @@ func ParseRevealEnvVarResponse(rsp *http.Response) (*RevealEnvVarResponse, error
 	return response, nil
 }
 
+// ParseGetGitSourceResponse parses an HTTP response from a GetGitSourceWithResponse call
+func ParseGetGitSourceResponse(rsp *http.Response) (*GetGitSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetGitSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GitSourceOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseClearGitTokenResponse parses an HTTP response from a ClearGitTokenWithResponse call
+func ParseClearGitTokenResponse(rsp *http.Response) (*ClearGitTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ClearGitTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GitSourceOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetGitTokenResponse parses an HTTP response from a SetGitTokenWithResponse call
+func ParseSetGitTokenResponse(rsp *http.Response) (*SetGitTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetGitTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GitSourceOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevealWebhookSecretResponse parses an HTTP response from a RevealWebhookSecretWithResponse call
+func ParseRevealWebhookSecretResponse(rsp *http.Response) (*RevealWebhookSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevealWebhookSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookSecretOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRotateGitWebhookSecretResponse parses an HTTP response from a RotateGitWebhookSecretWithResponse call
+func ParseRotateGitWebhookSecretResponse(rsp *http.Response) (*RotateGitWebhookSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RotateGitWebhookSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebhookSecretOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetResourceHttpLogsResponse parses an HTTP response from a GetResourceHttpLogsWithResponse call
 func ParseGetResourceHttpLogsResponse(rsp *http.Response) (*GetResourceHttpLogsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -57684,6 +78582,166 @@ func ParseGetResourceHttpLogsResponse(rsp *http.Response) (*GetResourceHttpLogsR
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetImportResponse parses an HTTP response from a GetImportWithResponse call
+func ParseGetImportResponse(rsp *http.Response) (*GetImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartImportResponse parses an HTTP response from a StartImportWithResponse call
+func ParseStartImportResponse(rsp *http.Response) (*StartImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCancelImportResponse parses an HTTP response from a CancelImportWithResponse call
+func ParseCancelImportResponse(rsp *http.Response) (*CancelImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CancelImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFinishImportResponse parses an HTTP response from a FinishImportWithResponse call
+func ParseFinishImportResponse(rsp *http.Response) (*FinishImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FinishImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -57760,6 +78818,86 @@ func ParseGetResourceMetricsResponse(rsp *http.Response) (*GetResourceMetricsRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest MetricsOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveResourcePasswordResponse parses an HTTP response from a RemoveResourcePasswordWithResponse call
+func ParseRemoveResourcePasswordResponse(rsp *http.Response) (*RemoveResourcePasswordResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveResourcePasswordResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResourceOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetResourcePasswordResponse parses an HTTP response from a SetResourcePasswordWithResponse call
+func ParseSetResourcePasswordResponse(rsp *http.Response) (*SetResourcePasswordResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetResourcePasswordResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResourceOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -57984,6 +79122,322 @@ func ParseCreateJobRunResponse(rsp *http.Response) (*CreateJobRunResponse, error
 	return response, nil
 }
 
+// ParseShareDatabaseOwnershipResponse parses an HTTP response from a ShareDatabaseOwnershipWithResponse call
+func ParseShareDatabaseOwnershipResponse(rsp *http.Response) (*ShareDatabaseOwnershipResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ShareDatabaseOwnershipResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest OperationOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAppTrafficResponse parses an HTTP response from a GetAppTrafficWithResponse call
+func ParseGetAppTrafficResponse(rsp *http.Response) (*GetAppTrafficResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAppTrafficResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AppTrafficOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetVeilResponse parses an HTTP response from a GetVeilWithResponse call
+func ParseGetVeilResponse(rsp *http.Response) (*GetVeilResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVeilResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VeilOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateVeilResponse parses an HTTP response from a UpdateVeilWithResponse call
+func ParseUpdateVeilResponse(rsp *http.Response) (*UpdateVeilResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateVeilResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VeilOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseVeilFindingsResponse parses an HTTP response from a VeilFindingsWithResponse call
+func ParseVeilFindingsResponse(rsp *http.Response) (*VeilFindingsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VeilFindingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FindingsOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseVeilInsightsResponse parses an HTTP response from a VeilInsightsWithResponse call
+func ParseVeilInsightsResponse(rsp *http.Response) (*VeilInsightsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VeilInsightsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VeilInsightsOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateVeilKeyResponse parses an HTTP response from a CreateVeilKeyWithResponse call
+func ParseCreateVeilKeyResponse(rsp *http.Response) (*CreateVeilKeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateVeilKeyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest NewVeilKeyOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeVeilKeyResponse parses an HTTP response from a RevokeVeilKeyWithResponse call
+func ParseRevokeVeilKeyResponse(rsp *http.Response) (*RevokeVeilKeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeVeilKeyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetVolumeResponse parses an HTTP response from a GetVolumeWithResponse call
 func ParseGetVolumeResponse(rsp *http.Response) (*GetVolumeResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -58184,6 +79638,126 @@ func ParseRunServerActionResponse(rsp *http.Response) (*RunServerActionResponse,
 	return response, nil
 }
 
+// ParsePayForServerResponse parses an HTTP response from a PayForServerWithResponse call
+func ParsePayForServerResponse(rsp *http.Response) (*PayForServerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PayForServerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServerOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetServerDomainsResponse parses an HTTP response from a GetServerDomainsWithResponse call
+func ParseGetServerDomainsResponse(rsp *http.Response) (*GetServerDomainsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetServerDomainsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ServerDomainCertificateOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetServerDomainsResponse parses an HTTP response from a SetServerDomainsWithResponse call
+func ParseSetServerDomainsResponse(rsp *http.Response) (*SetServerDomainsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetServerDomainsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServerOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseRebuildServerResponse parses an HTTP response from a RebuildServerWithResponse call
 func ParseRebuildServerResponse(rsp *http.Response) (*RebuildServerResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -58280,6 +79854,82 @@ func ParseSetServerRootPasswordResponse(rsp *http.Response) (*SetServerRootPassw
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveAgentResponse parses an HTTP response from a RemoveAgentWithResponse call
+func ParseRemoveAgentResponse(rsp *http.Response) (*RemoveAgentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveAgentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseIssueAgentCodeResponse parses an HTTP response from a IssueAgentCodeWithResponse call
+func ParseIssueAgentCodeResponse(rsp *http.Response) (*IssueAgentCodeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &IssueAgentCodeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentCode
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -58732,6 +80382,86 @@ func ParseGetSupportTicketResponse(rsp *http.Response) (*GetSupportTicketRespons
 	return response, nil
 }
 
+// ParseStopSharingWithSupportResponse parses an HTTP response from a StopSharingWithSupportWithResponse call
+func ParseStopSharingWithSupportResponse(rsp *http.Response) (*StopSharingWithSupportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StopSharingWithSupportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MyTicketDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseShareWithSupportResponse parses an HTTP response from a ShareWithSupportWithResponse call
+func ParseShareWithSupportResponse(rsp *http.Response) (*ShareWithSupportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ShareWithSupportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MyTicketDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCloseSupportTicketResponse parses an HTTP response from a CloseSupportTicketWithResponse call
 func ParseCloseSupportTicketResponse(rsp *http.Response) (*CloseSupportTicketResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -58788,6 +80518,86 @@ func ParseReplySupportTicketResponse(rsp *http.Response) (*ReplySupportTicketRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest MyTicketDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnreadSupportResponse parses an HTTP response from a UnreadSupportWithResponse call
+func ParseUnreadSupportResponse(rsp *http.Response) (*UnreadSupportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnreadSupportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UnreadOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseVeilEntitiesResponse parses an HTTP response from a VeilEntitiesWithResponse call
+func ParseVeilEntitiesResponse(rsp *http.Response) (*VeilEntitiesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VeilEntitiesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EntitiesOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -58912,6 +80722,126 @@ func ParseCreateVolumeBackupResponse(rsp *http.Response) (*CreateVolumeBackupRes
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetVolumeImportResponse parses an HTTP response from a GetVolumeImportWithResponse call
+func ParseGetVolumeImportResponse(rsp *http.Response) (*GetVolumeImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVolumeImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VolumeImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartVolumeImportResponse parses an HTTP response from a StartVolumeImportWithResponse call
+func ParseStartVolumeImportResponse(rsp *http.Response) (*StartVolumeImportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartVolumeImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest VolumeImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartVolumeUploadResponse parses an HTTP response from a StartVolumeUploadWithResponse call
+func ParseStartVolumeUploadResponse(rsp *http.Response) (*StartVolumeUploadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartVolumeUploadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest VolumeImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope

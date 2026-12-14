@@ -83,7 +83,7 @@ func (a *App) appsCmd() *cobra.Command {
 }
 
 func kindName(k api.ResourceKind) string {
-	if k == api.ScheduledJob {
+	if k == api.ResourceKindScheduledJob {
 		return "cron job"
 	}
 	return string(k)

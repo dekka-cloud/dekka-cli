@@ -15,9 +15,9 @@ import (
 
 // serviceKinds are the resources that run code and can be deployed.
 var serviceKinds = map[api.ResourceKind]bool{
-	api.Application:  true,
-	api.Worker:       true,
-	api.ScheduledJob: true,
+	api.ResourceKindApplication:  true,
+	api.ResourceKindWorker:       true,
+	api.ResourceKindScheduledJob: true,
 }
 
 const projectTokenHint = "a project token reaches only its own project, so name it with --project"

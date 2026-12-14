@@ -59,7 +59,8 @@ In CI, set `DEKKA_TOKEN` to a key from the dashboard instead of running `dekka l
 | `dekka rollback <deployment> [--keep-current-variables] [--yes]` | Deploys an earlier deployment again |
 | `dekka servers list [--project] [--environment]` | Lists virtual servers with their state, size and address |
 | `dekka servers sizes` | Lists the sizes and images a new server can use, with monthly prices |
-| `dekka servers create <name> --size --image --ssh-key [--wait]` | Creates a server, and with `--wait` prints how to connect once it's running |
+| `dekka servers create <name> --size --image --ssh-key [--port] [--domain] [--wait]` | Creates a server, printing the checkout for its first month when your organisation pays ahead, and with `--wait` prints how to connect once it's running |
+| `dekka servers pay <server>` | Prints the checkout that pays for a server's first or next month |
 | `dekka servers show <server>` | Shows a server's state, size, addresses and SSH command |
 | `dekka servers ssh <server> [--print]` | Connects to a server over SSH, or prints the command that does |
 | `dekka servers start`, `stop`, `reboot <server> [--wait]` | Starts, stops or reboots a server |
@@ -83,12 +84,13 @@ dekka status api
 
 `dekka deploy` prints the new deployment's id and the command that follows it. Following a deployment's logs streams them until the deployment finishes, and the command exits with status 1 unless it ends healthy, so a CI job can deploy and wait on the result. Following runtime logs keeps printing new lines until you press Ctrl-C.
 
-A server is billed by the hour for as long as it exists, including while it's stopped. Creating one looks like this.
+A server is paid for a month at a time, before it's made, and costs the same running or stopped. `dekka servers create` prints the checkout for the first month, and the server is made once it's paid for, so `--wait` stops there with the checkout's address instead of waiting. `dekka servers pay` prints a checkout again, and it pays for the next month of a server you pay for by hand. Servers in an organisation on a plan Dekka set are made at once and billed by the hour, which is also how servers made before 3 December 2026 are billed. Creating one that answers on a domain looks like this.
 
 ```sh
 dekka ssh-keys add laptop ~/.ssh/id_ed25519.pub
 dekka servers sizes
-dekka servers create web-1 --project shop --size server-seed-kvm-v4 --image kvm-ubuntu-24.04 --ssh-key laptop --wait
+dekka servers create web-1 --project shop --size server-seed-kvm-v4 --image kvm-ubuntu-24.04 --ssh-key laptop \
+  --port 80 --port 443 --domain erp.example.com:443
 dekka servers ssh web-1
 ```
 
