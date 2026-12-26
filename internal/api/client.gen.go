@@ -469,6 +469,27 @@ func (e CertificateStatus) Valid() bool {
 	}
 }
 
+// Defines values for ChallengeOutMode.
+const (
+	ChallengeOutModeEnforce ChallengeOutMode = "enforce"
+	ChallengeOutModeOff     ChallengeOutMode = "off"
+	ChallengeOutModeReport  ChallengeOutMode = "report"
+)
+
+// Valid indicates whether the value is a known member of the ChallengeOutMode enum.
+func (e ChallengeOutMode) Valid() bool {
+	switch e {
+	case ChallengeOutModeEnforce:
+		return true
+	case ChallengeOutModeOff:
+		return true
+	case ChallengeOutModeReport:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ChangeAction.
 const (
 	ChangeActionCreate ChangeAction = "create"
@@ -619,6 +640,66 @@ func (e CliLoginOutState) Valid() bool {
 	case CliLoginOutStateExpired:
 		return true
 	case CliLoginOutStatePending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommunityTemplateDetailLatestStatus.
+const (
+	CommunityTemplateDetailLatestStatusApproved         CommunityTemplateDetailLatestStatus = "approved"
+	CommunityTemplateDetailLatestStatusChangesRequested CommunityTemplateDetailLatestStatus = "changes_requested"
+	CommunityTemplateDetailLatestStatusPending          CommunityTemplateDetailLatestStatus = "pending"
+	CommunityTemplateDetailLatestStatusRejected         CommunityTemplateDetailLatestStatus = "rejected"
+	CommunityTemplateDetailLatestStatusReplaced         CommunityTemplateDetailLatestStatus = "replaced"
+	CommunityTemplateDetailLatestStatusWithdrawn        CommunityTemplateDetailLatestStatus = "withdrawn"
+)
+
+// Valid indicates whether the value is a known member of the CommunityTemplateDetailLatestStatus enum.
+func (e CommunityTemplateDetailLatestStatus) Valid() bool {
+	switch e {
+	case CommunityTemplateDetailLatestStatusApproved:
+		return true
+	case CommunityTemplateDetailLatestStatusChangesRequested:
+		return true
+	case CommunityTemplateDetailLatestStatusPending:
+		return true
+	case CommunityTemplateDetailLatestStatusRejected:
+		return true
+	case CommunityTemplateDetailLatestStatusReplaced:
+		return true
+	case CommunityTemplateDetailLatestStatusWithdrawn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CommunityTemplateOutLatestStatus.
+const (
+	CommunityTemplateOutLatestStatusApproved         CommunityTemplateOutLatestStatus = "approved"
+	CommunityTemplateOutLatestStatusChangesRequested CommunityTemplateOutLatestStatus = "changes_requested"
+	CommunityTemplateOutLatestStatusPending          CommunityTemplateOutLatestStatus = "pending"
+	CommunityTemplateOutLatestStatusRejected         CommunityTemplateOutLatestStatus = "rejected"
+	CommunityTemplateOutLatestStatusReplaced         CommunityTemplateOutLatestStatus = "replaced"
+	CommunityTemplateOutLatestStatusWithdrawn        CommunityTemplateOutLatestStatus = "withdrawn"
+)
+
+// Valid indicates whether the value is a known member of the CommunityTemplateOutLatestStatus enum.
+func (e CommunityTemplateOutLatestStatus) Valid() bool {
+	switch e {
+	case CommunityTemplateOutLatestStatusApproved:
+		return true
+	case CommunityTemplateOutLatestStatusChangesRequested:
+		return true
+	case CommunityTemplateOutLatestStatusPending:
+		return true
+	case CommunityTemplateOutLatestStatusRejected:
+		return true
+	case CommunityTemplateOutLatestStatusReplaced:
+		return true
+	case CommunityTemplateOutLatestStatusWithdrawn:
 		return true
 	default:
 		return false
@@ -853,6 +934,120 @@ func (e CreatedVeilOutSize) Valid() bool {
 	case CreatedVeilOutSizeDeep:
 		return true
 	case CreatedVeilOutSizeNano:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CustomRuleInMethod.
+const (
+	CustomRuleInMethodANY     CustomRuleInMethod = "ANY"
+	CustomRuleInMethodDELETE  CustomRuleInMethod = "DELETE"
+	CustomRuleInMethodGET     CustomRuleInMethod = "GET"
+	CustomRuleInMethodHEAD    CustomRuleInMethod = "HEAD"
+	CustomRuleInMethodOPTIONS CustomRuleInMethod = "OPTIONS"
+	CustomRuleInMethodPATCH   CustomRuleInMethod = "PATCH"
+	CustomRuleInMethodPOST    CustomRuleInMethod = "POST"
+	CustomRuleInMethodPUT     CustomRuleInMethod = "PUT"
+)
+
+// Valid indicates whether the value is a known member of the CustomRuleInMethod enum.
+func (e CustomRuleInMethod) Valid() bool {
+	switch e {
+	case CustomRuleInMethodANY:
+		return true
+	case CustomRuleInMethodDELETE:
+		return true
+	case CustomRuleInMethodGET:
+		return true
+	case CustomRuleInMethodHEAD:
+		return true
+	case CustomRuleInMethodOPTIONS:
+		return true
+	case CustomRuleInMethodPATCH:
+		return true
+	case CustomRuleInMethodPOST:
+		return true
+	case CustomRuleInMethodPUT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CustomRuleInSeverity.
+const (
+	CustomRuleInSeverityNotice  CustomRuleInSeverity = "notice"
+	CustomRuleInSeveritySerious CustomRuleInSeverity = "serious"
+	CustomRuleInSeverityWarning CustomRuleInSeverity = "warning"
+)
+
+// Valid indicates whether the value is a known member of the CustomRuleInSeverity enum.
+func (e CustomRuleInSeverity) Valid() bool {
+	switch e {
+	case CustomRuleInSeverityNotice:
+		return true
+	case CustomRuleInSeveritySerious:
+		return true
+	case CustomRuleInSeverityWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CustomRuleOutMethod.
+const (
+	CustomRuleOutMethodANY     CustomRuleOutMethod = "ANY"
+	CustomRuleOutMethodDELETE  CustomRuleOutMethod = "DELETE"
+	CustomRuleOutMethodGET     CustomRuleOutMethod = "GET"
+	CustomRuleOutMethodHEAD    CustomRuleOutMethod = "HEAD"
+	CustomRuleOutMethodOPTIONS CustomRuleOutMethod = "OPTIONS"
+	CustomRuleOutMethodPATCH   CustomRuleOutMethod = "PATCH"
+	CustomRuleOutMethodPOST    CustomRuleOutMethod = "POST"
+	CustomRuleOutMethodPUT     CustomRuleOutMethod = "PUT"
+)
+
+// Valid indicates whether the value is a known member of the CustomRuleOutMethod enum.
+func (e CustomRuleOutMethod) Valid() bool {
+	switch e {
+	case CustomRuleOutMethodANY:
+		return true
+	case CustomRuleOutMethodDELETE:
+		return true
+	case CustomRuleOutMethodGET:
+		return true
+	case CustomRuleOutMethodHEAD:
+		return true
+	case CustomRuleOutMethodOPTIONS:
+		return true
+	case CustomRuleOutMethodPATCH:
+		return true
+	case CustomRuleOutMethodPOST:
+		return true
+	case CustomRuleOutMethodPUT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CustomRuleOutSeverity.
+const (
+	CustomRuleOutSeverityNotice  CustomRuleOutSeverity = "notice"
+	CustomRuleOutSeveritySerious CustomRuleOutSeverity = "serious"
+	CustomRuleOutSeverityWarning CustomRuleOutSeverity = "warning"
+)
+
+// Valid indicates whether the value is a known member of the CustomRuleOutSeverity enum.
+func (e CustomRuleOutSeverity) Valid() bool {
+	switch e {
+	case CustomRuleOutSeverityNotice:
+		return true
+	case CustomRuleOutSeveritySerious:
+		return true
+	case CustomRuleOutSeverityWarning:
 		return true
 	default:
 		return false
@@ -1509,16 +1704,19 @@ func (e ImportInPlatform) Valid() bool {
 
 // Defines values for ImportOutMethod.
 const (
-	Dump        ImportOutMethod = "dump"
-	Replication ImportOutMethod = "replication"
+	ImportOutMethodDump        ImportOutMethod = "dump"
+	ImportOutMethodReplication ImportOutMethod = "replication"
+	ImportOutMethodUpload      ImportOutMethod = "upload"
 )
 
 // Valid indicates whether the value is a known member of the ImportOutMethod enum.
 func (e ImportOutMethod) Valid() bool {
 	switch e {
-	case Dump:
+	case ImportOutMethodDump:
 		return true
-	case Replication:
+	case ImportOutMethodReplication:
+		return true
+	case ImportOutMethodUpload:
 		return true
 	default:
 		return false
@@ -1536,6 +1734,7 @@ const (
 	ImportOutPhaseFinishing ImportOutPhase = "finishing"
 	ImportOutPhaseStarting  ImportOutPhase = "starting"
 	ImportOutPhaseStreaming ImportOutPhase = "streaming"
+	ImportOutPhaseUploading ImportOutPhase = "uploading"
 )
 
 // Valid indicates whether the value is a known member of the ImportOutPhase enum.
@@ -1558,6 +1757,8 @@ func (e ImportOutPhase) Valid() bool {
 	case ImportOutPhaseStarting:
 		return true
 	case ImportOutPhaseStreaming:
+		return true
+	case ImportOutPhaseUploading:
 		return true
 	default:
 		return false
@@ -1630,6 +1831,24 @@ func (e ImportReadRequestPlatform) Valid() bool {
 	case ImportReadRequestPlatformRender:
 		return true
 	case ImportReadRequestPlatformVercel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportStartSource.
+const (
+	ImportStartSourceConnection ImportStartSource = "connection"
+	ImportStartSourceUpload     ImportStartSource = "upload"
+)
+
+// Valid indicates whether the value is a known member of the ImportStartSource enum.
+func (e ImportStartSource) Valid() bool {
+	switch e {
+	case ImportStartSourceConnection:
+		return true
+	case ImportStartSourceUpload:
 		return true
 	default:
 		return false
@@ -1933,6 +2152,7 @@ const (
 	BuildMinutes    Meter = "build_minutes"
 	ComputeHours    Meter = "compute_hours"
 	EgressGb        Meter = "egress_gb"
+	PostgresHours   Meter = "postgres_hours"
 	RedisGbHours    Meter = "redis_gb_hours"
 	ServerTrafficGb Meter = "server_traffic_gb"
 	StorageGb       Meter = "storage_gb"
@@ -1953,6 +2173,8 @@ func (e Meter) Valid() bool {
 	case ComputeHours:
 		return true
 	case EgressGb:
+		return true
+	case PostgresHours:
 		return true
 	case RedisGbHours:
 		return true
@@ -2244,6 +2466,7 @@ const (
 	PgStatStatements PostgresSpecExtensions = "pg_stat_statements"
 	PgTrgm           PostgresSpecExtensions = "pg_trgm"
 	Pgcrypto         PostgresSpecExtensions = "pgcrypto"
+	Postgis          PostgresSpecExtensions = "postgis"
 	Unaccent         PostgresSpecExtensions = "unaccent"
 	UuidOssp         PostgresSpecExtensions = "uuid-ossp"
 	Vector           PostgresSpecExtensions = "vector"
@@ -2269,6 +2492,8 @@ func (e PostgresSpecExtensions) Valid() bool {
 	case PgTrgm:
 		return true
 	case Pgcrypto:
+		return true
+	case Postgis:
 		return true
 	case Unaccent:
 		return true
@@ -2698,6 +2923,45 @@ func (e RegionStatus) Valid() bool {
 	case RegionStatusPreview:
 		return true
 	case RegionStatusUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportFindingSettledBy.
+const (
+	Member ReportFindingSettledBy = "member"
+	Sentry ReportFindingSettledBy = "sentry"
+)
+
+// Valid indicates whether the value is a known member of the ReportFindingSettledBy enum.
+func (e ReportFindingSettledBy) Valid() bool {
+	switch e {
+	case Member:
+		return true
+	case Sentry:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportFindingStatus.
+const (
+	ReportFindingStatusClosed   ReportFindingStatus = "closed"
+	ReportFindingStatusExpected ReportFindingStatus = "expected"
+	ReportFindingStatusOpen     ReportFindingStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the ReportFindingStatus enum.
+func (e ReportFindingStatus) Valid() bool {
+	switch e {
+	case ReportFindingStatusClosed:
+		return true
+	case ReportFindingStatusExpected:
+		return true
+	case ReportFindingStatusOpen:
 		return true
 	default:
 		return false
@@ -3138,16 +3402,82 @@ func (e SubscriptionStatus) Valid() bool {
 
 // Defines values for TemplateMetadataOutMaintainer.
 const (
-	Community TemplateMetadataOutMaintainer = "community"
-	Dekka     TemplateMetadataOutMaintainer = "dekka"
+	TemplateMetadataOutMaintainerCommunity TemplateMetadataOutMaintainer = "community"
+	TemplateMetadataOutMaintainerDekka     TemplateMetadataOutMaintainer = "dekka"
 )
 
 // Valid indicates whether the value is a known member of the TemplateMetadataOutMaintainer enum.
 func (e TemplateMetadataOutMaintainer) Valid() bool {
 	switch e {
-	case Community:
+	case TemplateMetadataOutMaintainerCommunity:
 		return true
-	case Dekka:
+	case TemplateMetadataOutMaintainerDekka:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TemplateOutSource.
+const (
+	TemplateOutSourceCommunity TemplateOutSource = "community"
+	TemplateOutSourceOfficial  TemplateOutSource = "official"
+)
+
+// Valid indicates whether the value is a known member of the TemplateOutSource enum.
+func (e TemplateOutSource) Valid() bool {
+	switch e {
+	case TemplateOutSourceCommunity:
+		return true
+	case TemplateOutSourceOfficial:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TemplateSummarySource.
+const (
+	TemplateSummarySourceCommunity TemplateSummarySource = "community"
+	TemplateSummarySourceOfficial  TemplateSummarySource = "official"
+)
+
+// Valid indicates whether the value is a known member of the TemplateSummarySource enum.
+func (e TemplateSummarySource) Valid() bool {
+	switch e {
+	case TemplateSummarySourceCommunity:
+		return true
+	case TemplateSummarySourceOfficial:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TemplateVersionOutStatus.
+const (
+	TemplateVersionOutStatusApproved         TemplateVersionOutStatus = "approved"
+	TemplateVersionOutStatusChangesRequested TemplateVersionOutStatus = "changes_requested"
+	TemplateVersionOutStatusPending          TemplateVersionOutStatus = "pending"
+	TemplateVersionOutStatusRejected         TemplateVersionOutStatus = "rejected"
+	TemplateVersionOutStatusReplaced         TemplateVersionOutStatus = "replaced"
+	TemplateVersionOutStatusWithdrawn        TemplateVersionOutStatus = "withdrawn"
+)
+
+// Valid indicates whether the value is a known member of the TemplateVersionOutStatus enum.
+func (e TemplateVersionOutStatus) Valid() bool {
+	switch e {
+	case TemplateVersionOutStatusApproved:
+		return true
+	case TemplateVersionOutStatusChangesRequested:
+		return true
+	case TemplateVersionOutStatusPending:
+		return true
+	case TemplateVersionOutStatusRejected:
+		return true
+	case TemplateVersionOutStatusReplaced:
+		return true
+	case TemplateVersionOutStatusWithdrawn:
 		return true
 	default:
 		return false
@@ -3280,6 +3610,75 @@ func (e VeilOutSize) Valid() bool {
 	case VeilOutSizeDeep:
 		return true
 	case VeilOutSizeNano:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VerifyInForm.
+const (
+	Contact     VerifyInForm = "contact"
+	EarlyAccess VerifyInForm = "early_access"
+	SignIn      VerifyInForm = "sign_in"
+	SignUp      VerifyInForm = "sign_up"
+	Support     VerifyInForm = "support"
+)
+
+// Valid indicates whether the value is a known member of the VerifyInForm enum.
+func (e VerifyInForm) Valid() bool {
+	switch e {
+	case Contact:
+		return true
+	case EarlyAccess:
+		return true
+	case SignIn:
+		return true
+	case SignUp:
+		return true
+	case Support:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VerifyOutMode.
+const (
+	VerifyOutModeEnforce VerifyOutMode = "enforce"
+	VerifyOutModeOff     VerifyOutMode = "off"
+	VerifyOutModeReport  VerifyOutMode = "report"
+)
+
+// Valid indicates whether the value is a known member of the VerifyOutMode enum.
+func (e VerifyOutMode) Valid() bool {
+	switch e {
+	case VerifyOutModeEnforce:
+		return true
+	case VerifyOutModeOff:
+		return true
+	case VerifyOutModeReport:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VerifyOutVerdict.
+const (
+	Bot    VerifyOutVerdict = "bot"
+	Human  VerifyOutVerdict = "human"
+	Unsure VerifyOutVerdict = "unsure"
+)
+
+// Valid indicates whether the value is a known member of the VerifyOutVerdict enum.
+func (e VerifyOutVerdict) Valid() bool {
+	switch e {
+	case Bot:
+		return true
+	case Human:
+		return true
+	case Unsure:
 		return true
 	default:
 		return false
@@ -3484,6 +3883,27 @@ func (e WebhookEvent) Valid() bool {
 	}
 }
 
+// Defines values for WebhookFormat.
+const (
+	WebhookFormatBuzz  WebhookFormat = "buzz"
+	WebhookFormatDekka WebhookFormat = "dekka"
+	WebhookFormatSlack WebhookFormat = "slack"
+)
+
+// Valid indicates whether the value is a known member of the WebhookFormat enum.
+func (e WebhookFormat) Valid() bool {
+	switch e {
+	case WebhookFormatBuzz:
+		return true
+	case WebhookFormatDekka:
+		return true
+	case WebhookFormatSlack:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WebhookResultStatus.
 const (
 	Duplicate WebhookResultStatus = "duplicate"
@@ -3507,19 +3927,19 @@ func (e WebhookResultStatus) Valid() bool {
 
 // Defines values for AppDomainsSentrySchemasFindingOutSeverity.
 const (
-	Notice  AppDomainsSentrySchemasFindingOutSeverity = "notice"
-	Serious AppDomainsSentrySchemasFindingOutSeverity = "serious"
-	Warning AppDomainsSentrySchemasFindingOutSeverity = "warning"
+	AppDomainsSentrySchemasFindingOutSeverityNotice  AppDomainsSentrySchemasFindingOutSeverity = "notice"
+	AppDomainsSentrySchemasFindingOutSeveritySerious AppDomainsSentrySchemasFindingOutSeverity = "serious"
+	AppDomainsSentrySchemasFindingOutSeverityWarning AppDomainsSentrySchemasFindingOutSeverity = "warning"
 )
 
 // Valid indicates whether the value is a known member of the AppDomainsSentrySchemasFindingOutSeverity enum.
 func (e AppDomainsSentrySchemasFindingOutSeverity) Valid() bool {
 	switch e {
-	case Notice:
+	case AppDomainsSentrySchemasFindingOutSeverityNotice:
 		return true
-	case Serious:
+	case AppDomainsSentrySchemasFindingOutSeveritySerious:
 		return true
-	case Warning:
+	case AppDomainsSentrySchemasFindingOutSeverityWarning:
 		return true
 	default:
 		return false
@@ -4500,6 +4920,27 @@ type CapacityRequestStatus string
 // CertificateStatus defines model for CertificateStatus.
 type CertificateStatus string
 
+// ChallengeIn defines model for ChallengeIn.
+type ChallengeIn struct {
+	// Retry A second check after an unsure verdict, with harder work
+	Retry *bool `json:"retry,omitempty"`
+}
+
+// ChallengeOut defines model for ChallengeOut.
+type ChallengeOut struct {
+	// Bits … starts with this many zero bits
+	Bits *int `json:"bits,omitempty"`
+
+	// Challenge Find a nonce whose SHA-256 of `challenge:nonce` …
+	Challenge *string `json:"challenge,omitempty"`
+
+	// Mode off means the website's forms need no check
+	Mode ChallengeOutMode `json:"mode"`
+}
+
+// ChallengeOutMode off means the website's forms need no check
+type ChallengeOutMode string
+
 // ChangeAction defines model for ChangeAction.
 type ChangeAction string
 
@@ -4715,6 +5156,70 @@ type CliLoginStarted struct {
 type CollectCliLoginRequest struct {
 	DeviceCode string `json:"device_code"`
 }
+
+// CommunityTemplateDetail defines model for CommunityTemplateDetail.
+type CommunityTemplateDetail struct {
+	BlogUrl *string `json:"blog_url"`
+
+	// Content The newest version's dekka.yaml
+	Content     string             `json:"content"`
+	CreatedAt   time.Time          `json:"created_at"`
+	DisplayName string             `json:"display_name"`
+	Featured    bool               `json:"featured"`
+	Id          openapi_types.UUID `json:"id"`
+
+	// LatestStatus The status of the newest version submitted
+	LatestStatus CommunityTemplateDetailLatestStatus `json:"latest_status"`
+
+	// Live Whether a version is in the library now
+	Live bool `json:"live"`
+
+	// Name The name in its latest version
+	Name           string             `json:"name"`
+	OrganizationId openapi_types.UUID `json:"organization_id"`
+
+	// Slug The id the catalogue lists it under
+	Slug string `json:"slug"`
+
+	// Unpublished Whether Dekka took it out of the library
+	Unpublished bool      `json:"unpublished"`
+	UpdatedAt   time.Time `json:"updated_at"`
+
+	// Versions Newest first
+	Versions []TemplateVersionOut `json:"versions"`
+}
+
+// CommunityTemplateDetailLatestStatus The status of the newest version submitted
+type CommunityTemplateDetailLatestStatus string
+
+// CommunityTemplateOut defines model for CommunityTemplateOut.
+type CommunityTemplateOut struct {
+	BlogUrl     *string            `json:"blog_url"`
+	CreatedAt   time.Time          `json:"created_at"`
+	DisplayName string             `json:"display_name"`
+	Featured    bool               `json:"featured"`
+	Id          openapi_types.UUID `json:"id"`
+
+	// LatestStatus The status of the newest version submitted
+	LatestStatus CommunityTemplateOutLatestStatus `json:"latest_status"`
+
+	// Live Whether a version is in the library now
+	Live bool `json:"live"`
+
+	// Name The name in its latest version
+	Name           string             `json:"name"`
+	OrganizationId openapi_types.UUID `json:"organization_id"`
+
+	// Slug The id the catalogue lists it under
+	Slug string `json:"slug"`
+
+	// Unpublished Whether Dekka took it out of the library
+	Unpublished bool      `json:"unpublished"`
+	UpdatedAt   time.Time `json:"updated_at"`
+}
+
+// CommunityTemplateOutLatestStatus The status of the newest version submitted
+type CommunityTemplateOutLatestStatus string
 
 // ComposeFileTranslation defines model for ComposeFileTranslation.
 type ComposeFileTranslation struct {
@@ -5122,6 +5627,12 @@ type CreateWebhookRequest struct {
 	Enabled     *bool           `json:"enabled,omitempty"`
 	Events      *[]WebhookEvent `json:"events,omitempty"`
 
+	// Format `dekka` sends signed JSON. `slack` posts a one-line message to a channel's incoming webhook, and `buzz` posts `{"text": ...}` to a Buzz workflow's webhook trigger.
+	Format *WebhookFormat `json:"format,omitempty"`
+
+	// Secret For `buzz` only, and required there: the secret Buzz showed for the workflow's webhook trigger. It is sent as `x-webhook-secret` and never shown again.
+	Secret *string `json:"secret,omitempty"`
+
 	// Url Where events are posted. Production accepts https URLs only.
 	Url string `json:"url"`
 }
@@ -5179,6 +5690,58 @@ type CreditOut struct {
 type CsrfResponse struct {
 	CsrfToken string `json:"csrf_token"`
 }
+
+// CustomRuleIn defines model for CustomRuleIn.
+type CustomRuleIn struct {
+	// Count How many matching requests from one source raise the finding.
+	Count  int                 `json:"count"`
+	Method *CustomRuleInMethod `json:"method,omitempty"`
+
+	// Name What the finding is called, as in Too many orders.
+	Name string `json:"name"`
+
+	// Path The path to count, starting with /. A * stands for any run of characters, as in /api/orders/*.
+	Path string `json:"path"`
+
+	// Severity A serious finding emails and alerts at once, as Sentry's own do.
+	Severity *CustomRuleInSeverity `json:"severity,omitempty"`
+
+	// WindowSeconds Within how long, from one minute to an hour.
+	WindowSeconds int `json:"window_seconds"`
+}
+
+// CustomRuleInMethod defines model for CustomRuleIn.Method.
+type CustomRuleInMethod string
+
+// CustomRuleInSeverity A serious finding emails and alerts at once, as Sentry's own do.
+type CustomRuleInSeverity string
+
+// CustomRuleOut defines model for CustomRuleOut.
+type CustomRuleOut struct {
+	// Count How many matching requests from one source raise the finding.
+	Count     int                  `json:"count"`
+	CreatedAt time.Time            `json:"created_at"`
+	Id        openapi_types.UUID   `json:"id"`
+	Method    *CustomRuleOutMethod `json:"method,omitempty"`
+
+	// Name What the finding is called, as in Too many orders.
+	Name string `json:"name"`
+
+	// Path The path to count, starting with /. A * stands for any run of characters, as in /api/orders/*.
+	Path string `json:"path"`
+
+	// Severity A serious finding emails and alerts at once, as Sentry's own do.
+	Severity *CustomRuleOutSeverity `json:"severity,omitempty"`
+
+	// WindowSeconds Within how long, from one minute to an hour.
+	WindowSeconds int `json:"window_seconds"`
+}
+
+// CustomRuleOutMethod defines model for CustomRuleOut.Method.
+type CustomRuleOutMethod string
+
+// CustomRuleOutSeverity A serious finding emails and alerts at once, as Sentry's own do.
+type CustomRuleOutSeverity string
 
 // DailyCount defines model for DailyCount.
 type DailyCount struct {
@@ -5448,7 +6011,10 @@ type EarlyAccessRequestIn struct {
 
 	// Sector The kind of product, if they chose one
 	Sector *PilotSector `json:"sector,omitempty"`
-	Stack  *string      `json:"stack,omitempty"`
+
+	// Source Where the applicant came from, from the utm_source of the link they followed. A value that isn't a short slug of letters, digits and dashes is dropped rather than refused.
+	Source *string `json:"source,omitempty"`
+	Stack  *string `json:"stack,omitempty"`
 
 	// Website Honeypot. Leave empty; real people never see this field.
 	Website *string `json:"website,omitempty"`
@@ -5524,7 +6090,10 @@ type Entitlements struct {
 	// Overage Whether use beyond the included meters is billed (true) or refused (false)
 	Overage     *bool `json:"overage,omitempty"`
 	PostgresMib int   `json:"postgres_mib"`
-	Projects    int   `json:"projects"`
+
+	// PostgresTiers Whether a database can be put on a PostgreSQL tier, which is billed on its own and takes nothing from postgres_mib. A plan version that says nothing allows it when the plan is paid for.
+	PostgresTiers *bool `json:"postgres_tiers,omitempty"`
+	Projects      int   `json:"projects"`
 
 	// Queues Queues that are not deleted
 	Queues *int `json:"queues,omitempty"`
@@ -6041,11 +6610,14 @@ type ImportOut struct {
 	// ReadyToSwitch Whether the copy has caught up enough to switch over
 	ReadyToSwitch bool `json:"ready_to_switch"`
 
-	// Source Where the data comes from, without the password
+	// Source Where the data comes from, without the password, or the uploaded file's name
 	Source        string  `json:"source"`
 	SourceVersion *string `json:"source_version,omitempty"`
 	TablesCopied  *int    `json:"tables_copied,omitempty"`
 	TablesTotal   *int    `json:"tables_total,omitempty"`
+
+	// Upload Where to PUT the dump file, only in the answer that starts an upload
+	Upload *UploadLink `json:"upload,omitempty"`
 }
 
 // ImportOutMethod defines model for ImportOut.Method.
@@ -6088,12 +6660,24 @@ type ImportStart struct {
 	// Confirm The database's name, because the import writes into it
 	Confirm string `json:"confirm"`
 
+	// Filename For an upload, the dump file's name: a .dump made by pg_dump -Fc, or a .sql file, either of them gzipped
+	Filename *string `json:"filename,omitempty"`
+
 	// Publication A publication you made on the old database. Left out, Dekka makes one for all tables.
 	Publication *string `json:"publication,omitempty"`
 
+	// SizeBytes For an upload, the file's size in bytes
+	SizeBytes *int `json:"size_bytes,omitempty"`
+
+	// Source connection copies from another database's connection string. upload restores a dump file: the answer carries a link to send it to, and POST .../import/{import_id}/start restores it once it is there.
+	Source *ImportStartSource `json:"source,omitempty"`
+
 	// SourceUrl The old database's connection string, such as postgres://user:password@host:5432/db. Dekka holds it only until the import ends and never shows it again.
-	SourceUrl string `json:"source_url"`
+	SourceUrl *string `json:"source_url,omitempty"`
 }
+
+// ImportStartSource connection copies from another database's connection string. upload restores a dump file: the answer carries a link to send it to, and POST .../import/{import_id}/start restores it once it is there.
+type ImportStartSource string
 
 // ImportTranslation defines model for ImportTranslation.
 type ImportTranslation struct {
@@ -7106,7 +7690,7 @@ type PostgresPrices struct {
 type PostgresSpec struct {
 	Backups *BackupSettings `json:"backups,omitempty"`
 
-	// Extensions Extensions Dekka installs in the database. Taking one off the list drops it, which the database refuses while something still uses it. Turning pg_stat_statements on or off restarts the database
+	// Extensions Extensions Dekka installs in the database. Taking one off the list drops it, which the database refuses while something still uses it. Turning pg_stat_statements on or off restarts the database, and so does turning postgis on for the first time
 	Extensions *[]PostgresSpecExtensions `json:"extensions,omitempty"`
 	MemoryMib  *int                      `json:"memory_mib,omitempty"`
 
@@ -7588,6 +8172,30 @@ type RepoOut struct {
 	Private       bool    `json:"private"`
 }
 
+// ReportFinding defines model for ReportFinding.
+type ReportFinding struct {
+	// AlertedAt When people were told, for a serious finding.
+	AlertedAt *time.Time         `json:"alerted_at"`
+	FirstSeen time.Time          `json:"first_seen"`
+	Id        openapi_types.UUID `json:"id"`
+
+	// ResolvedAt When it was marked expected or closed.
+	ResolvedAt *time.Time `json:"resolved_at"`
+	Service    string     `json:"service"`
+
+	// SettledBy Who settled it: a member, or Sentry itself after a day with nothing new.
+	SettledBy *ReportFindingSettledBy `json:"settled_by"`
+	Severity  string                  `json:"severity"`
+	Status    ReportFindingStatus     `json:"status"`
+	Title     string                  `json:"title"`
+}
+
+// ReportFindingSettledBy defines model for ReportFinding.SettledBy.
+type ReportFindingSettledBy string
+
+// ReportFindingStatus defines model for ReportFinding.Status.
+type ReportFindingStatus string
+
 // ReportIn defines model for ReportIn.
 type ReportIn struct {
 	// Connections Connections from the server out to the internet since the last report, by program and port.
@@ -7613,12 +8221,32 @@ type ReportItem struct {
 	Text  string    `json:"text"`
 }
 
+// ReportLockdown defines model for ReportLockdown.
+type ReportLockdown struct {
+	// ByDekka True when Dekka's team started it.
+	ByDekka   bool       `json:"by_dekka"`
+	LiftedAt  *time.Time `json:"lifted_at"`
+	StartedAt time.Time  `json:"started_at"`
+}
+
+// ReportPeriod defines model for ReportPeriod.
+type ReportPeriod struct {
+	Ended   time.Time `json:"ended"`
+	Started time.Time `json:"started"`
+}
+
 // ReportSection defines model for ReportSection.
 type ReportSection struct {
 	Items      *[]ReportItem `json:"items,omitempty"`
 	Paragraphs *[]string     `json:"paragraphs,omitempty"`
 	Table      *ReportTable  `json:"table,omitempty"`
 	Title      string        `json:"title"`
+}
+
+// ReportService defines model for ReportService.
+type ReportService struct {
+	Kind string `json:"kind"`
+	Name string `json:"name"`
 }
 
 // ReportTable defines model for ReportTable.
@@ -7895,6 +8523,41 @@ type SentryOut struct {
 // SentryOutBehind defines model for SentryOut.Behind.
 type SentryOutBehind string
 
+// SentryReportOut defines model for SentryReportOut.
+type SentryReportOut struct {
+	CustomRules int `json:"custom_rules"`
+
+	// Ends The end of the month, or now for the current month.
+	Ends time.Time `json:"ends"`
+
+	// Findings Findings first seen during the month, oldest first.
+	Findings        []ReportFinding  `json:"findings"`
+	FindingsByLevel map[string]int   `json:"findings_by_level"`
+	GeneratedAt     time.Time        `json:"generated_at"`
+	Lockdowns       []ReportLockdown `json:"lockdowns"`
+
+	// MedianHoursToResolve For each level, the median hours from first seen to a member marking it expected or closed.
+	MedianHoursToResolve map[string]*float32 `json:"median_hours_to_resolve"`
+
+	// Month The month the report covers, as 2026-12.
+	Month string `json:"month"`
+
+	// OpenAtEnd Findings from the month still open at its end.
+	OpenAtEnd    int    `json:"open_at_end"`
+	Organization string `json:"organization"`
+	Project      string `json:"project"`
+
+	// Services The services Sentry read during the month.
+	Services []ReportService `json:"services"`
+	Starts   time.Time       `json:"starts"`
+
+	// Watched When Dekka Sentry was on during the month.
+	Watched []ReportPeriod `json:"watched"`
+
+	// WatchedShare The share of the month Sentry was on, from 0 to 1.
+	WatchedShare float32 `json:"watched_share"`
+}
+
 // ServerBilling How a server paid for a month ahead stands. Servers billed by the hour have none.
 type ServerBilling struct {
 	// AwaitingPayment True until the first month is paid for. Nothing runs before then
@@ -7927,9 +8590,12 @@ type ServerCatalogOut struct {
 	Images        []ServerImageOut `json:"images"`
 
 	// IsHypothesis True: prices still need validation against host costs
-	IsHypothesis    bool                `json:"is_hypothesis"`
-	RuntimeProfiles []RuntimeProfileOut `json:"runtime_profiles"`
-	Sizes           []ServerSizeOut     `json:"sizes"`
+	IsHypothesis bool `json:"is_hypothesis"`
+
+	// NewServersPaused True while new servers are paused because capacity is full. Creating one answers 409 servers_paused, and the servers that exist keep working.
+	NewServersPaused *bool               `json:"new_servers_paused,omitempty"`
+	RuntimeProfiles  []RuntimeProfileOut `json:"runtime_profiles"`
+	Sizes            []ServerSizeOut     `json:"sizes"`
 }
 
 // ServerDomain defines model for ServerDomain.
@@ -8072,7 +8738,7 @@ type ServiceBuild struct {
 	BuildArgs    *map[string]interface{} `json:"build_args,omitempty"`
 	BuildCommand *string                 `json:"build_command,omitempty"`
 
-	// BuildpacksBuilder buildpacks: the builder image that picks and runs the buildpacks
+	// BuildpacksBuilder Read from older specs only, since the buildpacks builder is not available
 	BuildpacksBuilder *ServiceBuildBuildpacksBuilder `json:"buildpacks_builder,omitempty"`
 
 	// DockerfileContext dockerfile: the build context, relative to the root directory
@@ -8094,17 +8760,17 @@ type ServiceBuild struct {
 	// StaticPublishDir static: the directory the build writes, served as the site
 	StaticPublishDir *string `json:"static_publish_dir,omitempty"`
 
-	// Strategy railpack detects the language and builds without a Dockerfile; dockerfile builds the repository's Dockerfile; static builds, then serves the publish directory; buildpacks builds with Cloud Native Buildpacks. auto is accepted and stored as railpack.
+	// Strategy railpack detects the language and builds without a Dockerfile; dockerfile builds the repository's Dockerfile; static builds, then serves the publish directory. buildpacks is refused for new specs, and one stored before still reads. auto is accepted and stored as railpack.
 	Strategy *ServiceBuildStrategy `json:"strategy,omitempty"`
 
 	// WatchPaths Globs such as `src/**`. A push deploys only when a changed file matches one; empty means any.
 	WatchPaths *[]string `json:"watch_paths,omitempty"`
 }
 
-// ServiceBuildBuildpacksBuilder buildpacks: the builder image that picks and runs the buildpacks
+// ServiceBuildBuildpacksBuilder Read from older specs only, since the buildpacks builder is not available
 type ServiceBuildBuildpacksBuilder string
 
-// ServiceBuildStrategy railpack detects the language and builds without a Dockerfile; dockerfile builds the repository's Dockerfile; static builds, then serves the publish directory; buildpacks builds with Cloud Native Buildpacks. auto is accepted and stored as railpack.
+// ServiceBuildStrategy railpack detects the language and builds without a Dockerfile; dockerfile builds the repository's Dockerfile; static builds, then serves the publish directory. buildpacks is refused for new specs, and one stored before still reads. auto is accepted and stored as railpack.
 type ServiceBuildStrategy string
 
 // ServiceNetworking defines model for ServiceNetworking.
@@ -8118,6 +8784,9 @@ type ServiceNetworking struct {
 
 // ServiceRuntime defines model for ServiceRuntime.
 type ServiceRuntime struct {
+	// Autoscale Dekka grows the service's memory and vCPU when it needs more and shrinks them after a quiet week, within the plan's limits per service and never below the size it started at. Set false to keep the size given here.
+	Autoscale *bool `json:"autoscale,omitempty"`
+
 	// CronSchedule Five-field cron in UTC. Setting it makes the service a scheduled job.
 	CronSchedule              *string `json:"cron_schedule,omitempty"`
 	HealthCheckPath           *string `json:"health_check_path,omitempty"`
@@ -8128,16 +8797,18 @@ type ServiceRuntime struct {
 	Port     *int `json:"port,omitempty"`
 	Replicas *int `json:"replicas,omitempty"`
 
-	// RestartMaxRetries Used with on_failure
-	RestartMaxRetries *int                         `json:"restart_max_retries,omitempty"`
-	RestartPolicy     *ServiceRuntimeRestartPolicy `json:"restart_policy,omitempty"`
+	// RestartMaxRetries Accepted for older specs, no effect
+	RestartMaxRetries *int `json:"restart_max_retries,omitempty"`
 
-	// SleepWhenIdle Stop the service when it has no traffic
+	// RestartPolicy Accepted for older specs and has no effect. A web service or worker that exits is started again, waiting longer after each crash, and a failed cron run waits for its next scheduled time.
+	RestartPolicy *ServiceRuntimeRestartPolicy `json:"restart_policy,omitempty"`
+
+	// SleepWhenIdle Accepted for older specs and has no effect, so the service keeps running
 	SleepWhenIdle *bool    `json:"sleep_when_idle,omitempty"`
 	Vcpu          *float32 `json:"vcpu,omitempty"`
 }
 
-// ServiceRuntimeRestartPolicy defines model for ServiceRuntime.RestartPolicy.
+// ServiceRuntimeRestartPolicy Accepted for older specs and has no effect. A web service or worker that exits is started again, waiting longer after each crash, and a failed cron run waits for its next scheduled time.
 type ServiceRuntimeRestartPolicy string
 
 // SessionOut defines model for SessionOut.
@@ -8199,6 +8870,42 @@ type SignInIn struct {
 	// Method password, publickey or certificate
 	Method string `json:"method"`
 	User   string `json:"user"`
+}
+
+// Signals What the page saw of the browser and of the person before the form was sent. Each is a plain fact the
+// server turns into a named reason; none holds anything the person typed.
+type Signals struct {
+	// AutomationHooks Globals that automation tools leave on the page
+	AutomationHooks *bool `json:"automation_hooks,omitempty"`
+
+	// BrandsDisagree navigator.userAgentData's brands contradict the UA
+	BrandsDisagree *bool `json:"brands_disagree,omitempty"`
+	Clicks         *int  `json:"clicks,omitempty"`
+
+	// Filled Fields of the form that hold a value
+	Filled *int `json:"filled,omitempty"`
+
+	// Inputs Typed changes to fields, as input events
+	Inputs *int `json:"inputs,omitempty"`
+
+	// InteractedSinceCheck A real press or key after the last unsure verdict, on a retry
+	InteractedSinceCheck *bool `json:"interacted_since_check,omitempty"`
+
+	// Keys Key presses seen
+	Keys        *int  `json:"keys,omitempty"`
+	MsOnPage    *int  `json:"ms_on_page,omitempty"`
+	NoLanguages *bool `json:"no_languages,omitempty"`
+	Pastes      *int  `json:"pastes,omitempty"`
+
+	// Pointer Pointer, mouse and touch presses seen
+	Pointer *int `json:"pointer,omitempty"`
+
+	// SoftwareGraphics WebGL draws with SwiftShader or llvmpipe
+	SoftwareGraphics *bool `json:"software_graphics,omitempty"`
+	Webdriver        *bool `json:"webdriver,omitempty"`
+
+	// ZeroWindow The window or the screen has no size
+	ZeroWindow *bool `json:"zero_window,omitempty"`
 }
 
 // SimulatePullRequestRequest defines model for SimulatePullRequestRequest.
@@ -8394,6 +9101,29 @@ type StorageBand struct {
 	UpToGb *int `json:"up_to_gb"`
 }
 
+// StorageBreakdownOut What uses the plan's PostgreSQL storage and object storage, largest first. PostgreSQL counts the size
+// each database was given; object storage is what each bucket held at the last hourly reading.
+type StorageBreakdownOut struct {
+	Buckets           []StoredOut `json:"buckets"`
+	BucketsMeasuredAt *time.Time  `json:"buckets_measured_at"`
+	Postgres          []StoredOut `json:"postgres"`
+}
+
+// StoredOut One database or bucket and the storage it takes from the plan.
+type StoredOut struct {
+	// Deleted The bucket is gone and still counts until the next hourly reading
+	Deleted         bool    `json:"deleted"`
+	EnvironmentSlug *string `json:"environment_slug"`
+	Mib             int     `json:"mib"`
+
+	// Name Null for storage the engine reported without a bucket
+	Name        *string             `json:"name"`
+	ProjectId   *openapi_types.UUID `json:"project_id"`
+	ProjectName *string             `json:"project_name"`
+	ResourceId  *openapi_types.UUID `json:"resource_id"`
+	Status      *string             `json:"status"`
+}
+
 // StreamOptions defines model for StreamOptions.
 type StreamOptions struct {
 	IncludeUsage *bool `json:"include_usage,omitempty"`
@@ -8419,22 +9149,40 @@ type SubdomainAvailabilityOut struct {
 // SubdomainAvailabilityOutReason defines model for SubdomainAvailabilityOut.Reason.
 type SubdomainAvailabilityOutReason string
 
+// SubmitTemplateIn defines model for SubmitTemplateIn.
+type SubmitTemplateIn struct {
+	// Content The template's dekka.yaml, version 2
+	Content string `json:"content"`
+
+	// DisplayName The name the template page credits. Left out, it is your name.
+	DisplayName *string `json:"display_name,omitempty"`
+
+	// Slug The template's id in the library and its address, such as pocketbase for /templates/pocketbase
+	Slug string `json:"slug"`
+}
+
 // SubscriptionOut defines model for SubscriptionOut.
 type SubscriptionOut struct {
 	// BillingEnabled False in production when no payment provider is configured
 	BillingEnabled bool `json:"billing_enabled"`
 
 	// BillingExempt True when Dekka has set this plan for testing, so nothing is invoiced or charged
-	BillingExempt      *bool     `json:"billing_exempt,omitempty"`
-	CancelAtPeriodEnd  bool      `json:"cancel_at_period_end"`
-	CurrentPeriodEnd   time.Time `json:"current_period_end"`
-	CurrentPeriodStart time.Time `json:"current_period_start"`
+	BillingExempt     *bool `json:"billing_exempt,omitempty"`
+	CancelAtPeriodEnd bool  `json:"cancel_at_period_end"`
+
+	// CapsStart When outbound traffic and object storage start to stop at the allowance, for a period that began before those limits existed; null once they apply
+	CapsStart          *time.Time `json:"caps_start,omitempty"`
+	CurrentPeriodEnd   time.Time  `json:"current_period_end"`
+	CurrentPeriodStart time.Time  `json:"current_period_start"`
 
 	// DataDeletedAt When a locked organization's data was deleted
 	DataDeletedAt *time.Time `json:"data_deleted_at,omitempty"`
 
 	// DeleteAfter When a locked organization's services and data are deleted, unless it pays first
 	DeleteAfter *time.Time `json:"delete_after,omitempty"`
+
+	// HeldAt When a new trial was held for a check by Dekka's team. Until it is released nothing can be created, started or deployed (403 trial_held).
+	HeldAt *time.Time `json:"held_at,omitempty"`
 
 	// LimitsWaived True when Dekka has lifted this plan's limits for testing
 	LimitsWaived *bool `json:"limits_waived,omitempty"`
@@ -8502,6 +9250,45 @@ type TcpProxyOut struct {
 	Port int    `json:"port"`
 }
 
+// TemplateCheckOut defines model for TemplateCheckOut.
+type TemplateCheckOut struct {
+	// Errors Every reason it can't be submitted yet
+	Errors []TemplateIssue `json:"errors"`
+
+	// Notes What Dekka changes or ignores, such as metadata.featured
+	Notes []TemplateIssue `json:"notes"`
+
+	// Preview What it creates, when the file is valid
+	Preview *TemplatePreview `json:"preview"`
+
+	// Valid Whether the file can be submitted
+	Valid bool `json:"valid"`
+}
+
+// TemplateContentIn defines model for TemplateContentIn.
+type TemplateContentIn struct {
+	// Content The template's dekka.yaml, version 2
+	Content string `json:"content"`
+}
+
+// TemplateContributor defines model for TemplateContributor.
+type TemplateContributor struct {
+	// BlogUrl Their post about the template on the community blog
+	BlogUrl *string `json:"blog_url,omitempty"`
+
+	// Name The name the contributor chose to be credited by
+	Name string `json:"name"`
+}
+
+// TemplateExportOut defines model for TemplateExportOut.
+type TemplateExportOut struct {
+	// Content A dekka.yaml version 2 draft of the environment
+	Content string `json:"content"`
+
+	// Notes What to check before submitting: secrets turned into inputs or generated values, plain values to review, sources converted and anything left out
+	Notes []TemplateIssue `json:"notes"`
+}
+
 // TemplateInputOut defines model for TemplateInputOut.
 type TemplateInputOut struct {
 	Default     *string `json:"default,omitempty"`
@@ -8511,6 +9298,16 @@ type TemplateInputOut struct {
 	Placeholder *string `json:"placeholder,omitempty"`
 	Required    *bool   `json:"required,omitempty"`
 	Secret      *bool   `json:"secret,omitempty"`
+}
+
+// TemplateIssue defines model for TemplateIssue.
+type TemplateIssue struct {
+	// Code What kind of problem it is; the contributing-templates docs explain each code
+	Code    string `json:"code"`
+	Message string `json:"message"`
+
+	// Path Dotted path into the file, such as resources.0.spec.source.image, or line 12
+	Path string `json:"path"`
 }
 
 // TemplateMetadataOut defines model for TemplateMetadataOut.
@@ -8536,8 +9333,11 @@ type TemplateOut struct {
 	Blueprint NormalizedBlueprint `json:"blueprint"`
 
 	// Content The template's dekka.yaml
-	Content     string  `json:"content"`
-	Description *string `json:"description"`
+	Content string `json:"content"`
+
+	// Contributor Who contributed a community template
+	Contributor *TemplateContributor `json:"contributor,omitempty"`
+	Description *string              `json:"description"`
 
 	// GeneratedSecrets Variables Dekka fills with a random value when the template is planned
 	GeneratedSecrets *[]string `json:"generated_secrets,omitempty"`
@@ -8548,6 +9348,23 @@ type TemplateOut struct {
 	Metadata  *TemplateMetadataOut  `json:"metadata,omitempty"`
 	Name      string                `json:"name"`
 	Resources []TemplateResourceOut `json:"resources"`
+
+	// Source official templates come from Dekka; community templates are contributed by customers and reviewed by Dekka before they are listed
+	Source *TemplateOutSource `json:"source,omitempty"`
+}
+
+// TemplateOutSource official templates come from Dekka; community templates are contributed by customers and reviewed by Dekka before they are listed
+type TemplateOutSource string
+
+// TemplatePreview What the template creates when someone deploys it.
+type TemplatePreview struct {
+	Connections      *[]BlueprintConnectionOut `json:"connections,omitempty"`
+	Description      *string                   `json:"description"`
+	GeneratedSecrets *[]string                 `json:"generated_secrets,omitempty"`
+	Inputs           *[]TemplateInputOut       `json:"inputs,omitempty"`
+	Metadata         *TemplateMetadataOut      `json:"metadata,omitempty"`
+	Name             *string                   `json:"name"`
+	Resources        []TemplateResourceOut     `json:"resources"`
 }
 
 // TemplateResourceOut defines model for TemplateResourceOut.
@@ -8562,7 +9379,9 @@ type TemplateResourceOut struct {
 
 // TemplateSummary defines model for TemplateSummary.
 type TemplateSummary struct {
-	Description *string `json:"description"`
+	// Contributor Who contributed a community template
+	Contributor *TemplateContributor `json:"contributor,omitempty"`
+	Description *string              `json:"description"`
 
 	// GeneratedSecrets Variables Dekka fills with a random value when the template is planned
 	GeneratedSecrets *[]string `json:"generated_secrets,omitempty"`
@@ -8573,7 +9392,32 @@ type TemplateSummary struct {
 	Metadata  *TemplateMetadataOut  `json:"metadata,omitempty"`
 	Name      string                `json:"name"`
 	Resources []TemplateResourceOut `json:"resources"`
+
+	// Source official templates come from Dekka; community templates are contributed by customers and reviewed by Dekka before they are listed
+	Source *TemplateSummarySource `json:"source,omitempty"`
 }
+
+// TemplateSummarySource official templates come from Dekka; community templates are contributed by customers and reviewed by Dekka before they are listed
+type TemplateSummarySource string
+
+// TemplateVersionOut defines model for TemplateVersionOut.
+type TemplateVersionOut struct {
+	CreatedAt time.Time          `json:"created_at"`
+	Id        openapi_types.UUID `json:"id"`
+
+	// Live Whether this is the version people deploy now
+	Live   bool   `json:"live"`
+	Name   string `json:"name"`
+	Number int    `json:"number"`
+
+	// ReviewNote What the reviewer wrote when rejecting or asking for changes
+	ReviewNote *string                  `json:"review_note"`
+	ReviewedAt *time.Time               `json:"reviewed_at"`
+	Status     TemplateVersionOutStatus `json:"status"`
+}
+
+// TemplateVersionOutStatus defines model for TemplateVersionOut.Status.
+type TemplateVersionOutStatus string
 
 // TermsStatus defines model for TermsStatus.
 type TermsStatus struct {
@@ -8643,6 +9487,18 @@ type TrafficTotals struct {
 	Status5xx int      `json:"status_5xx"`
 }
 
+// UnderAttackOut defines model for UnderAttackOut.
+type UnderAttackOut struct {
+	// PagedAt When Dekka's on-call engineer was paged.
+	PagedAt time.Time `json:"paged_at"`
+
+	// Repeated True when someone pressed it in the last 30 minutes, so this press paged nobody again.
+	Repeated bool `json:"repeated"`
+
+	// Request The number of the support request that was opened, where Dekka answers.
+	Request int `json:"request"`
+}
+
 // UnreadOut defines model for UnreadOut.
 type UnreadOut struct {
 	// Count Requests with a reply from Dekka the person hasn't opened yet
@@ -8692,6 +9548,13 @@ type UpdateResourceRequest struct {
 	Subdomain *string `json:"subdomain,omitempty"`
 }
 
+// UpdateTemplateIn defines model for UpdateTemplateIn.
+type UpdateTemplateIn struct {
+	// BlogUrl Your post about the template on the community blog, at https://dekka.cloud/blog/community/…; an empty string removes it
+	BlogUrl     *string `json:"blog_url,omitempty"`
+	DisplayName *string `json:"display_name,omitempty"`
+}
+
 // UpdateVeilRequest Only the fields sent change. Sending policy_yaml makes it the policy and clears policy_rules.
 type UpdateVeilRequest struct {
 	Enforcement *UpdateVeilRequestEnforcement `json:"enforcement,omitempty"`
@@ -8718,7 +9581,11 @@ type UpdateWebhookRequest struct {
 	Description *string         `json:"description,omitempty"`
 	Enabled     *bool           `json:"enabled,omitempty"`
 	Events      *[]WebhookEvent `json:"events,omitempty"`
-	Url         *string         `json:"url,omitempty"`
+	Format      *WebhookFormat  `json:"format,omitempty"`
+
+	// Secret For `buzz` only: a new secret from the workflow.
+	Secret *string `json:"secret,omitempty"`
+	Url    *string `json:"url,omitempty"`
 }
 
 // UploadLink defines model for UploadLink.
@@ -8735,16 +9602,19 @@ type UploadLinkMethod string
 // Usage defines model for Usage.
 type Usage struct {
 	// ActiveServices Applications, workers and scheduled jobs that are not deleted or stopped
-	ActiveServices  *int `json:"active_services,omitempty"`
-	BuildMinutes    *int `json:"build_minutes,omitempty"`
-	MemoryPerAppMib *int `json:"memory_per_app_mib,omitempty"`
-	PostgresMib     *int `json:"postgres_mib,omitempty"`
-	Projects        *int `json:"projects,omitempty"`
-	Queues          *int `json:"queues,omitempty"`
-	RedisMib        *int `json:"redis_mib,omitempty"`
-	Servers         *int `json:"servers,omitempty"`
-	StorageMib      *int `json:"storage_mib,omitempty"`
-	VolumeGb        *int `json:"volume_gb,omitempty"`
+	ActiveServices *int `json:"active_services,omitempty"`
+	BuildMinutes   *int `json:"build_minutes,omitempty"`
+
+	// EgressGb Outbound traffic this billing period, in GB
+	EgressGb        *float32 `json:"egress_gb,omitempty"`
+	MemoryPerAppMib *int     `json:"memory_per_app_mib,omitempty"`
+	PostgresMib     *int     `json:"postgres_mib,omitempty"`
+	Projects        *int     `json:"projects,omitempty"`
+	Queues          *int     `json:"queues,omitempty"`
+	RedisMib        *int     `json:"redis_mib,omitempty"`
+	Servers         *int     `json:"servers,omitempty"`
+	StorageMib      *int     `json:"storage_mib,omitempty"`
+	VolumeGb        *int     `json:"volume_gb,omitempty"`
 }
 
 // UsageRecordOut defines model for UsageRecordOut.
@@ -8836,6 +9706,40 @@ type VeilPriceOut struct {
 	Monthly       float32 `json:"monthly"`
 	PerThousand   float32 `json:"per_thousand"`
 }
+
+// VerifyIn defines model for VerifyIn.
+type VerifyIn struct {
+	Challenge *string      `json:"challenge,omitempty"`
+	Form      VerifyInForm `json:"form"`
+	Nonce     *string      `json:"nonce,omitempty"`
+	Retry     *bool        `json:"retry,omitempty"`
+
+	// Signals What the page saw of the browser and of the person before the form was sent. Each is a plain fact the
+	// server turns into a named reason; none holds anything the person typed.
+	Signals *Signals `json:"signals,omitempty"`
+}
+
+// VerifyInForm defines model for VerifyIn.Form.
+type VerifyInForm string
+
+// VerifyOut defines model for VerifyOut.
+type VerifyOut struct {
+	ApiDocs *string       `json:"api_docs,omitempty"`
+	McpDocs *string       `json:"mcp_docs,omitempty"`
+	Message *string       `json:"message,omitempty"`
+	Mode    VerifyOutMode `json:"mode"`
+	Reasons []string      `json:"reasons"`
+
+	// Token The pass, also set as a cookie. Send it as X-Dekka-Human.
+	Token   *string          `json:"token,omitempty"`
+	Verdict VerifyOutVerdict `json:"verdict"`
+}
+
+// VerifyOutMode defines model for VerifyOut.Mode.
+type VerifyOutMode string
+
+// VerifyOutVerdict defines model for VerifyOut.Verdict.
+type VerifyOutVerdict string
 
 // Viewport defines model for Viewport.
 type Viewport struct {
@@ -8964,12 +9868,16 @@ type WebhookAck struct {
 
 // WebhookCreated defines model for WebhookCreated.
 type WebhookCreated struct {
-	CreatedAt   time.Time          `json:"created_at"`
-	Description *string            `json:"description"`
-	Enabled     bool               `json:"enabled"`
-	Events      []string           `json:"events"`
-	Id          openapi_types.UUID `json:"id"`
-	ProjectId   openapi_types.UUID `json:"project_id"`
+	CreatedAt   time.Time `json:"created_at"`
+	Description *string   `json:"description"`
+	Enabled     bool      `json:"enabled"`
+	Events      []string  `json:"events"`
+
+	// Format How a delivery's body is written. Slack and Buzz take a message to post in a channel, so the event
+	// is written as one line of text for them, and every other receiver gets Dekka's signed JSON.
+	Format    WebhookFormat      `json:"format"`
+	Id        openapi_types.UUID `json:"id"`
+	ProjectId openapi_types.UUID `json:"project_id"`
 
 	// Secret The signing secret. It is shown only in this response. Each delivery carries `X-Dekka-Signature: t=<unix>,v1=<hex>`, where v1 is HMAC-SHA256 with this secret over "<t>." followed by the raw body.
 	Secret    string    `json:"secret"`
@@ -8980,16 +9888,24 @@ type WebhookCreated struct {
 // WebhookEvent defines model for WebhookEvent.
 type WebhookEvent string
 
+// WebhookFormat How a delivery's body is written. Slack and Buzz take a message to post in a channel, so the event
+// is written as one line of text for them, and every other receiver gets Dekka's signed JSON.
+type WebhookFormat string
+
 // WebhookOut defines model for WebhookOut.
 type WebhookOut struct {
-	CreatedAt   time.Time          `json:"created_at"`
-	Description *string            `json:"description"`
-	Enabled     bool               `json:"enabled"`
-	Events      []string           `json:"events"`
-	Id          openapi_types.UUID `json:"id"`
-	ProjectId   openapi_types.UUID `json:"project_id"`
-	UpdatedAt   time.Time          `json:"updated_at"`
-	Url         string             `json:"url"`
+	CreatedAt   time.Time `json:"created_at"`
+	Description *string   `json:"description"`
+	Enabled     bool      `json:"enabled"`
+	Events      []string  `json:"events"`
+
+	// Format How a delivery's body is written. Slack and Buzz take a message to post in a channel, so the event
+	// is written as one line of text for them, and every other receiver gets Dekka's signed JSON.
+	Format    WebhookFormat      `json:"format"`
+	Id        openapi_types.UUID `json:"id"`
+	ProjectId openapi_types.UUID `json:"project_id"`
+	UpdatedAt time.Time          `json:"updated_at"`
+	Url       string             `json:"url"`
 }
 
 // WebhookResult defines model for WebhookResult.
@@ -9355,6 +10271,12 @@ type ListFindingsParams struct {
 // ListFindingsParamsStatus defines parameters for ListFindings.
 type ListFindingsParamsStatus string
 
+// MonthlyReportParams defines parameters for MonthlyReport.
+type MonthlyReportParams struct {
+	// Month As 2026-12. This month if left out.
+	Month *string `form:"month,omitempty" json:"month,omitempty"`
+}
+
 // DeleteResourceParams defines parameters for DeleteResource.
 type DeleteResourceParams struct {
 	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
@@ -9539,6 +10461,15 @@ type CollectCliLoginJSONRequestBody = CollectCliLoginRequest
 // ApproveCliLoginJSONRequestBody defines body for ApproveCliLogin for application/json ContentType.
 type ApproveCliLoginJSONRequestBody = ApproveCliLoginRequest
 
+// CheckTemplateJSONRequestBody defines body for CheckTemplate for application/json ContentType.
+type CheckTemplateJSONRequestBody = TemplateContentIn
+
+// UpdateCommunityTemplateJSONRequestBody defines body for UpdateCommunityTemplate for application/json ContentType.
+type UpdateCommunityTemplateJSONRequestBody = UpdateTemplateIn
+
+// SubmitCommunityTemplateVersionJSONRequestBody defines body for SubmitCommunityTemplateVersion for application/json ContentType.
+type SubmitCommunityTemplateVersionJSONRequestBody = TemplateContentIn
+
 // TranslateComposeJSONRequestBody defines body for TranslateCompose for application/json ContentType.
 type TranslateComposeJSONRequestBody = ComposeIn
 
@@ -9595,6 +10526,12 @@ type CreateVeilJSONRequestBody = CreateVeilRequest
 
 // EstimateJSONRequestBody defines body for Estimate for application/json ContentType.
 type EstimateJSONRequestBody EstimateJSONBody
+
+// HumanChallengeJSONRequestBody defines body for HumanChallenge for application/json ContentType.
+type HumanChallengeJSONRequestBody = ChallengeIn
+
+// HumanVerifyJSONRequestBody defines body for HumanVerify for application/json ContentType.
+type HumanVerifyJSONRequestBody = VerifyIn
 
 // TranslateImportJSONRequestBody defines body for TranslateImport for application/json ContentType.
 type TranslateImportJSONRequestBody = ImportIn
@@ -9658,6 +10595,9 @@ type DowngradeSubscriptionJSONRequestBody = ChangePlanRequest
 
 // RequestUpgradeJSONRequestBody defines body for RequestUpgrade for application/json ContentType.
 type RequestUpgradeJSONRequestBody = ChangePlanRequest
+
+// SubmitCommunityTemplateJSONRequestBody defines body for SubmitCommunityTemplate for application/json ContentType.
+type SubmitCommunityTemplateJSONRequestBody = SubmitTemplateIn
 
 // DeleteOrgJSONRequestBody defines body for DeleteOrg for application/json ContentType.
 type DeleteOrgJSONRequestBody = DeleteOrgRequest
@@ -9724,6 +10664,9 @@ type CreateResourceJSONRequestBody = CreateResourceRequest
 
 // SetSentryJSONRequestBody defines body for SetSentry for application/json ContentType.
 type SetSentryJSONRequestBody = SentryIn
+
+// AddRuleJSONRequestBody defines body for AddRule for application/json ContentType.
+type AddRuleJSONRequestBody = CustomRuleIn
 
 // CreateServerJSONRequestBody defines body for CreateServer for application/json ContentType.
 type CreateServerJSONRequestBody = CreateServerRequest
@@ -11213,7 +12156,7 @@ type ClientInterface interface {
 	// CreateChatCompletionWithBody Create Chat Completion
 	//
 	// OpenAI-compatible chat completions. Set `model` to a catalogue id such as
-	// openai/gpt-4.1-mini. With `stream: true` the reply is server-sent events
+	// openai/gpt-6-luna. With `stream: true` the reply is server-sent events
 	// ending in `data: [DONE]`, and the last chunk before it carries usage. The
 	// response headers X-Dekka-Provider and X-Dekka-Model say what answered.
 	//
@@ -11225,7 +12168,7 @@ type ClientInterface interface {
 	// CreateChatCompletion Create Chat Completion
 	//
 	// OpenAI-compatible chat completions. Set `model` to a catalogue id such as
-	// openai/gpt-4.1-mini. With `stream: true` the reply is server-sent events
+	// openai/gpt-6-luna. With `stream: true` the reply is server-sent events
 	// ending in `data: [DONE]`, and the last chunk before it carries usage. The
 	// response headers X-Dekka-Provider and X-Dekka-Model say what answered.
 	//
@@ -11262,8 +12205,8 @@ type ClientInterface interface {
 	//
 	// OpenAI's model list: the available models this key's project may use,
 	// then the organization's private inference endpoints as private/<slug>,
-	// owned by `private`. Those are waitlisted and get a simulated reply
-	// outside production.
+	// owned by `private`. Those are on a waitlist, so a request to one answers
+	// 503 endpoint_unavailable.
 	//
 	// Corresponds with GET /v1/ai/models (the `ListGatewayModels` operationId).
 	ListGatewayModels(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -11546,9 +12489,9 @@ type ClientInterface interface {
 
 	// ListAiModels List Ai Models
 	//
-	// Every model in the catalogue at the providers' list prices in US
-	// dollars, which are a snapshot to check before launch. Both providers
-	// process requests in the United States, outside Ghana.
+	// Every model in the catalogue at its provider's list prices in US
+	// dollars. Each model's processing_region says where its provider processes
+	// requests, all outside Ghana.
 	//
 	// Corresponds with GET /v1/catalog/ai-models (the `ListAiModels` operationId).
 	ListAiModels(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -11592,7 +12535,8 @@ type ClientInterface interface {
 
 	// ListTemplates List Templates
 	//
-	// Templates that can be planned into an environment, featured ones first. Public.
+	// Templates that can be planned into an environment: Dekka's own and the community templates Dekka has
+	// approved, which have `source` community and a `contributor`. Featured ones come first. Public.
 	//
 	// Corresponds with GET /v1/catalog/templates (the `ListTemplates` operationId).
 	ListTemplates(ctx context.Context, params *ListTemplatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -11731,6 +12675,84 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/cli/logins/{user_code}/deny (the `DenyCliLogin` operationId).
 	DenyCliLogin(ctx context.Context, userCode string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CheckTemplateWithBody Check Template
+	//
+	// Checks a dekka.yaml against everything a community template must meet, without submitting it: the
+	// blueprint validator, version 2 with a name and metadata, images with a fixed tag or digest, public images and
+	// repositories, and secrets taken from inputs or generated. Each error has a path and a code, and a valid file
+	// comes back with a preview of what it creates.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/community-templates/check (the `CheckTemplate` operationId).
+	CheckTemplateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CheckTemplate Check Template
+	//
+	// Checks a dekka.yaml against everything a community template must meet, without submitting it: the
+	// blueprint validator, version 2 with a name and metadata, images with a fixed tag or digest, public images and
+	// repositories, and secrets taken from inputs or generated. Each error has a path and a code, and a valid file
+	// comes back with a preview of what it creates.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/community-templates/check (the `CheckTemplate` operationId).
+	CheckTemplate(ctx context.Context, body CheckTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCommunityTemplate Get Community Template
+	//
+	// One of your organisation's templates with every version and what the reviewer wrote.
+	//
+	// Corresponds with GET /v1/community-templates/{template_id} (the `GetCommunityTemplate` operationId).
+	GetCommunityTemplate(ctx context.Context, templateId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateCommunityTemplateWithBody Update Community Template
+	//
+	// Changes the name the template page credits, or links your post about it on the community blog. Both show
+	// on the template page at once. A link anywhere but the community blog answers 422 invalid_blog_url.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/community-templates/{template_id} (the `UpdateCommunityTemplate` operationId).
+	UpdateCommunityTemplateWithBody(ctx context.Context, templateId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateCommunityTemplate Update Community Template
+	//
+	// Changes the name the template page credits, or links your post about it on the community blog. Both show
+	// on the template page at once. A link anywhere but the community blog answers 422 invalid_blog_url.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/community-templates/{template_id} (the `UpdateCommunityTemplate` operationId).
+	UpdateCommunityTemplate(ctx context.Context, templateId openapi_types.UUID, body UpdateCommunityTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubmitCommunityTemplateVersionWithBody Submit Community Template Version
+	//
+	// Sends a new version of the template for review, with the same checks as a first submission. The live
+	// version stays in the library until this one is approved, and a version still waiting is withdrawn.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/community-templates/{template_id}/versions (the `SubmitCommunityTemplateVersion` operationId).
+	SubmitCommunityTemplateVersionWithBody(ctx context.Context, templateId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubmitCommunityTemplateVersion Submit Community Template Version
+	//
+	// Sends a new version of the template for review, with the same checks as a first submission. The live
+	// version stays in the library until this one is approved, and a version still waiting is withdrawn.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/community-templates/{template_id}/versions (the `SubmitCommunityTemplateVersion` operationId).
+	SubmitCommunityTemplateVersion(ctx context.Context, templateId openapi_types.UUID, body SubmitCommunityTemplateVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// WithdrawCommunityTemplateVersion Withdraw Community Template Version
+	//
+	// Takes back a version that is waiting for review, which frees one of the organisation's open submissions.
+	//
+	// Corresponds with POST /v1/community-templates/{template_id}/versions/{version_id}/withdraw (the `WithdrawCommunityTemplateVersion` operationId).
+	WithdrawCommunityTemplateVersion(ctx context.Context, templateId openapi_types.UUID, versionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TranslateComposeWithBody Translate Compose
 	//
@@ -12178,6 +13200,16 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/environments/{environment_id}/imports/read (the `ReadImport` operationId).
 	ReadImport(ctx context.Context, environmentId openapi_types.UUID, body ReadImportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ExportEnvironment Export Environment
+	//
+	// Writes the environment as a dekka.yaml version 2 draft to start a community template from: its resources,
+	// specs, volumes, connections and variables. A secret's value is never exported. Each secret becomes an input
+	// or a value Dekka generates, and `notes` lists those, the plain values to review and anything left out. The
+	// draft's metadata is left for you to fill in, so it won't pass the check until you do.
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/template-export (the `ExportEnvironment` operationId).
+	ExportEnvironment(ctx context.Context, environmentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PlanTemplateWithBody Plan Template
 	//
 	// Plans a template into the environment as a changeset (source template)
@@ -12335,6 +13367,14 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/github/installations/{installation_id}/repos/{repo_id}/detect (the `DetectGithubSettings` operationId).
 	DetectGithubSettings(ctx context.Context, installationId int, repoId int, params *DetectGithubSettingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ReceiveGithubOrgEvent Receive Github Org Event
+	//
+	// The dekka-cloud organisation's webhook, which tells Dekka Sentry about pushes, keys and members
+	// (app/domains/sentry/control.py). Verified with X-Hub-Signature-256 against its own secret.
+	//
+	// Corresponds with POST /v1/github/org-events (the `ReceiveGithubOrgEvent` operationId).
+	ReceiveGithubOrgEvent(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GithubSetupCallback Github Setup Callback
 	//
 	// GitHub App installation callback (the app's Setup URL).
@@ -12376,6 +13416,46 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/hooks/git/{resource_id} (the `ReceiveGitPush` operationId).
 	ReceiveGitPush(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HumanChallengeWithBody Human Challenge
+	//
+	// A proof-of-work challenge for a form on the website, bound to the visitor's network for 20 minutes.
+	// Scripts and agents use the API with a key instead, and never need one.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/human/challenge (the `HumanChallenge` operationId).
+	HumanChallengeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HumanChallenge Human Challenge
+	//
+	// A proof-of-work challenge for a form on the website, bound to the visitor's network for 20 minutes.
+	// Scripts and agents use the API with a key instead, and never need one.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/human/challenge (the `HumanChallenge` operationId).
+	HumanChallenge(ctx context.Context, body HumanChallengeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HumanVerifyWithBody Human Verify
+	//
+	// Judges the browser from its solution and what the page saw. A human verdict carries a pass for 30 minutes,
+	// which the website's forms need. A bot verdict names the API and the MCP server, where automation belongs.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/human/verify (the `HumanVerify` operationId).
+	HumanVerifyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HumanVerify Human Verify
+	//
+	// Judges the browser from its solution and what the page saw. A human verdict carries a pass for 30 minutes,
+	// which the website's forms need. A bot verdict names the API and the MCP server, where automation belongs.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/human/verify (the `HumanVerify` operationId).
+	HumanVerify(ctx context.Context, body HumanVerifyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TranslateImportWithBody Translate Import
 	//
@@ -12662,7 +13742,7 @@ type ClientInterface interface {
 
 	// ListProviderKeys List Provider Keys
 	//
-	// The org's own OpenAI and Anthropic keys, newest first, revoked ones included.
+	// The organisation's own provider keys, newest first, revoked ones included.
 	//
 	// Corresponds with GET /v1/orgs/{org_id}/ai/provider-keys (the `ListProviderKeys` operationId).
 	ListProviderKeys(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12670,8 +13750,8 @@ type ClientInterface interface {
 	// CreateProviderKeyWithBody Create Provider Key
 	//
 	// Stores the key encrypted and replaces the provider's current key, if
-	// any. OpenAI keys start with sk- and Anthropic keys with sk-ant-. Only the
-	// last four characters are shown again.
+	// any. A key with the wrong prefix for its provider answers 422
+	// invalid_provider_key. Only the last four characters are shown again.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -12681,8 +13761,8 @@ type ClientInterface interface {
 	// CreateProviderKey Create Provider Key
 	//
 	// Stores the key encrypted and replaces the provider's current key, if
-	// any. OpenAI keys start with sk- and Anthropic keys with sk-ant-. Only the
-	// last four characters are shown again.
+	// any. A key with the wrong prefix for its provider answers 422
+	// invalid_provider_key. Only the last four characters are shown again.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -13038,6 +14118,44 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/orgs/{org_id}/billing/usage/records (the `ListUsageRecords` operationId).
 	ListUsageRecords(ctx context.Context, orgId openapi_types.UUID, params *ListUsageRecordsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetStorageBreakdown Get Storage Breakdown
+	//
+	// The databases and buckets that use the plan's PostgreSQL storage and object storage, largest first.
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/billing/usage/storage (the `GetStorageBreakdown` operationId).
+	GetStorageBreakdown(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListCommunityTemplates List Community Templates
+	//
+	// The templates the organisation has submitted, most recently changed first.
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/community-templates (the `ListCommunityTemplates` operationId).
+	ListCommunityTemplates(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubmitCommunityTemplateWithBody Submit Community Template
+	//
+	// Submits a new template for review under the id in `slug`. It runs the same checks as
+	// POST /v1/community-templates/check and answers 422 invalid_template with every error when one fails. An id the
+	// library already has answers 409 template_id_taken, and an organisation with three submissions waiting answers
+	// 409 submission_limit. Dekka's staff are told at once, and you get an email when it is reviewed.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/community-templates (the `SubmitCommunityTemplate` operationId).
+	SubmitCommunityTemplateWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubmitCommunityTemplate Submit Community Template
+	//
+	// Submits a new template for review under the id in `slug`. It runs the same checks as
+	// POST /v1/community-templates/check and answers 422 invalid_template with every error when one fails. An id the
+	// library already has answers 409 template_id_taken, and an organisation with three submissions waiting answers
+	// 409 submission_limit. Dekka's staff are told at once, and you get an email when it is reviewed.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/community-templates (the `SubmitCommunityTemplate` operationId).
+	SubmitCommunityTemplate(ctx context.Context, orgId openapi_types.UUID, body SubmitCommunityTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// KeepOrg Keep Org
 	//
 	// Keeps an organization that was set to be deleted, and starts again what the request stopped.
@@ -13128,9 +14246,9 @@ type ClientInterface interface {
 	// CreateInferenceEndpointWithBody Create Inference Endpoint
 	//
 	// Create a private inference endpoint for an open-weights model. It is
-	// waitlisted at once, because no GPU capacity is available yet. Outside
-	// production the AI gateway answers `private/<name>` with a simulated
-	// reply, so an app can be built against it now.
+	// waitlisted at once, because no GPU capacity is available yet, and until it
+	// runs the AI gateway answers `private/<name>` with 503
+	// endpoint_unavailable.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -13140,9 +14258,9 @@ type ClientInterface interface {
 	// CreateInferenceEndpoint Create Inference Endpoint
 	//
 	// Create a private inference endpoint for an open-weights model. It is
-	// waitlisted at once, because no GPU capacity is available yet. Outside
-	// production the AI gateway answers `private/<name>` with a simulated
-	// reply, so an app can be built against it now.
+	// waitlisted at once, because no GPU capacity is available yet, and until it
+	// runs the AI gateway answers `private/<name>` with 503
+	// endpoint_unavailable.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -13395,7 +14513,7 @@ type ClientInterface interface {
 	// GetAiPolicy Get Ai Policy
 	//
 	// The project's routing rules. A project that never saved any allows every
-	// available model from both providers, with no fallback and no cap.
+	// available model from every provider, with no fallback and no cap.
 	//
 	// Corresponds with GET /v1/projects/{project_id}/ai/policy (the `GetAiPolicy` operationId).
 	GetAiPolicy(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13810,6 +14928,60 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/projects/{project_id}/sentry/findings/{finding_id}/expected (the `MarkExpected` operationId).
 	MarkExpected(ctx context.Context, projectId openapi_types.UUID, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MonthlyReport Monthly Report
+	//
+	// The month's evidence report: when Sentry watched the project, what it read, the findings first seen
+	// that month with when each was raised, told and settled, and any lockdowns. Findings recorded in shadow
+	// mode, when nobody was told, are left out.
+	//
+	// Corresponds with GET /v1/projects/{project_id}/sentry/report (the `MonthlyReport` operationId).
+	MonthlyReport(ctx context.Context, projectId openapi_types.UUID, params *MonthlyReportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListRules List Rules
+	//
+	// The project's own rules, oldest first.
+	//
+	// Corresponds with GET /v1/projects/{project_id}/sentry/rules (the `ListRules` operationId).
+	ListRules(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddRuleWithBody Add Rule
+	//
+	// Adds a rule of the project's own: when one source sends `count` requests matching the path and the
+	// method within `window_seconds`, Sentry raises a finding at `severity` on the app that answered. A project
+	// can have 20, and they need a plan that includes Dekka Sentry.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/sentry/rules (the `AddRule` operationId).
+	AddRuleWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddRule Add Rule
+	//
+	// Adds a rule of the project's own: when one source sends `count` requests matching the path and the
+	// method within `window_seconds`, Sentry raises a finding at `severity` on the app that answered. A project
+	// can have 20, and they need a plan that includes Dekka Sentry.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/sentry/rules (the `AddRule` operationId).
+	AddRule(ctx context.Context, projectId openapi_types.UUID, body AddRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteRule Delete Rule
+	//
+	// Deletes one of the project's own rules. Findings it already raised stay.
+	//
+	// Corresponds with DELETE /v1/projects/{project_id}/sentry/rules/{rule_id} (the `DeleteRule` operationId).
+	DeleteRule(ctx context.Context, projectId openapi_types.UUID, ruleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PressUnderAttack Press Under Attack
+	//
+	// Says the project is under attack. Dekka's on-call engineer is paged and a support request opens with
+	// the project's open findings, where Dekka answers. Pressing it again within 30 minutes pages nobody twice.
+	// It needs a paid plan and a person signed in to the dashboard.
+	//
+	// Corresponds with POST /v1/projects/{project_id}/sentry/under-attack (the `PressUnderAttack` operationId).
+	PressUnderAttack(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListServers List Servers
 	//
 	// Corresponds with GET /v1/projects/{project_id}/servers (the `ListServers` operationId).
@@ -13841,7 +15013,8 @@ type ClientInterface interface {
 
 	// ListProjectTokens List Project Tokens
 	//
-	// Tokens that reach only this project, newest first, revoked ones included.
+	// Tokens that reach only this project, newest first, revoked ones included. A gateway key logged against
+	// the project reaches no management route, so it stays on the AI Gateway page and is left out here.
 	//
 	// Corresponds with GET /v1/projects/{project_id}/tokens (the `ListProjectTokens` operationId).
 	ListProjectTokens(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -14109,7 +15282,9 @@ type ClientInterface interface {
 	// A link that reads (`GET`) or writes (`PUT`) one object until it
 	// expires, with no other credential. Anyone who has the link can use it, so
 	// give it the shortest life that does the job. A link to read an object
-	// that is not there is still made, and answers 404 when opened.
+	// that is not there is still made, and answers 404 when opened. On a plan
+	// without overage, a link to upload is refused with 403
+	// entitlement_exceeded once buckets hold the object storage it includes.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -14121,7 +15296,9 @@ type ClientInterface interface {
 	// A link that reads (`GET`) or writes (`PUT`) one object until it
 	// expires, with no other credential. Anyone who has the link can use it, so
 	// give it the shortest life that does the job. A link to read an object
-	// that is not there is still made, and answers 404 when opened.
+	// that is not there is still made, and answers 404 when opened. On a plan
+	// without overage, a link to upload is refused with 403
+	// entitlement_exceeded once buckets hold the object storage it includes.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -14422,6 +15599,10 @@ type ClientInterface interface {
 	// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
 	// when the old database doesn't allow replication. The old database keeps working throughout.
 	//
+	// With source upload, Dekka restores a dump file instead. The answer carries a link to PUT the file to, and
+	// POST .../import/{import_id}/start restores it in one transaction, so a file that fails leaves the database as
+	// it was.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
@@ -14432,6 +15613,10 @@ type ClientInterface interface {
 	// Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
 	// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
 	// when the old database doesn't allow replication. The old database keeps working throughout.
+	//
+	// With source upload, Dekka restores a dump file instead. The answer carries a link to PUT the file to, and
+	// POST .../import/{import_id}/start restores it in one transaction, so a file that fails leaves the database as
+	// it was.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -14453,6 +15638,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/resources/{resource_id}/import/finish (the `FinishImport` operationId).
 	FinishImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StartUpload Start Upload
+	//
+	// Restores an uploaded dump file into this database, once the upload has finished.
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/import/{import_id}/start (the `StartUpload` operationId).
+	StartUpload(ctx context.Context, resourceId openapi_types.UUID, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetResourceLogs Get Resource Logs
 	//
@@ -15284,7 +16476,7 @@ func (c *Client) CreateTranscriptionWithBody(ctx context.Context, contentType st
 // CreateChatCompletionWithBody Create Chat Completion
 //
 // OpenAI-compatible chat completions. Set `model` to a catalogue id such as
-// openai/gpt-4.1-mini. With `stream: true` the reply is server-sent events
+// openai/gpt-6-luna. With `stream: true` the reply is server-sent events
 // ending in `data: [DONE]`, and the last chunk before it carries usage. The
 // response headers X-Dekka-Provider and X-Dekka-Model say what answered.
 //
@@ -15306,7 +16498,7 @@ func (c *Client) CreateChatCompletionWithBody(ctx context.Context, contentType s
 // CreateChatCompletion Create Chat Completion
 //
 // OpenAI-compatible chat completions. Set `model` to a catalogue id such as
-// openai/gpt-4.1-mini. With `stream: true` the reply is server-sent events
+// openai/gpt-6-luna. With `stream: true` the reply is server-sent events
 // ending in `data: [DONE]`, and the last chunk before it carries usage. The
 // response headers X-Dekka-Provider and X-Dekka-Model say what answered.
 //
@@ -15373,8 +16565,8 @@ func (c *Client) CreateImage(ctx context.Context, body CreateImageJSONRequestBod
 //
 // OpenAI's model list: the available models this key's project may use,
 // then the organization's private inference endpoints as private/<slug>,
-// owned by `private`. Those are waitlisted and get a simulated reply
-// outside production.
+// owned by `private`. Those are on a waitlist, so a request to one answers
+// 503 endpoint_unavailable.
 //
 // Corresponds with GET /v1/ai/models (the `ListGatewayModels` operationId).
 func (c *Client) ListGatewayModels(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15955,9 +17147,9 @@ func (c *Client) ValidateBlueprint(ctx context.Context, body ValidateBlueprintJS
 
 // ListAiModels List Ai Models
 //
-// Every model in the catalogue at the providers' list prices in US
-// dollars, which are a snapshot to check before launch. Both providers
-// process requests in the United States, outside Ghana.
+// Every model in the catalogue at its provider's list prices in US
+// dollars. Each model's processing_region says where its provider processes
+// requests, all outside Ghana.
 //
 // Corresponds with GET /v1/catalog/ai-models (the `ListAiModels` operationId).
 func (c *Client) ListAiModels(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16051,7 +17243,8 @@ func (c *Client) ServerCatalog(ctx context.Context, reqEditors ...RequestEditorF
 
 // ListTemplates List Templates
 //
-// Templates that can be planned into an environment, featured ones first. Public.
+// Templates that can be planned into an environment: Dekka's own and the community templates Dekka has
+// approved, which have `source` community and a `contributor`. Featured ones come first. Public.
 //
 // Corresponds with GET /v1/catalog/templates (the `ListTemplates` operationId).
 func (c *Client) ListTemplates(ctx context.Context, params *ListTemplatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16331,6 +17524,164 @@ func (c *Client) ApproveCliLogin(ctx context.Context, userCode string, body Appr
 // Corresponds with POST /v1/cli/logins/{user_code}/deny (the `DenyCliLogin` operationId).
 func (c *Client) DenyCliLogin(ctx context.Context, userCode string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDenyCliLoginRequest(c.Server, userCode)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CheckTemplateWithBody Check Template
+//
+// Checks a dekka.yaml against everything a community template must meet, without submitting it: the
+// blueprint validator, version 2 with a name and metadata, images with a fixed tag or digest, public images and
+// repositories, and secrets taken from inputs or generated. Each error has a path and a code, and a valid file
+// comes back with a preview of what it creates.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/community-templates/check (the `CheckTemplate` operationId).
+func (c *Client) CheckTemplateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCheckTemplateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CheckTemplate Check Template
+//
+// Checks a dekka.yaml against everything a community template must meet, without submitting it: the
+// blueprint validator, version 2 with a name and metadata, images with a fixed tag or digest, public images and
+// repositories, and secrets taken from inputs or generated. Each error has a path and a code, and a valid file
+// comes back with a preview of what it creates.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/community-templates/check (the `CheckTemplate` operationId).
+func (c *Client) CheckTemplate(ctx context.Context, body CheckTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCheckTemplateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetCommunityTemplate Get Community Template
+//
+// One of your organisation's templates with every version and what the reviewer wrote.
+//
+// Corresponds with GET /v1/community-templates/{template_id} (the `GetCommunityTemplate` operationId).
+func (c *Client) GetCommunityTemplate(ctx context.Context, templateId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCommunityTemplateRequest(c.Server, templateId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateCommunityTemplateWithBody Update Community Template
+//
+// Changes the name the template page credits, or links your post about it on the community blog. Both show
+// on the template page at once. A link anywhere but the community blog answers 422 invalid_blog_url.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/community-templates/{template_id} (the `UpdateCommunityTemplate` operationId).
+func (c *Client) UpdateCommunityTemplateWithBody(ctx context.Context, templateId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCommunityTemplateRequestWithBody(c.Server, templateId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateCommunityTemplate Update Community Template
+//
+// Changes the name the template page credits, or links your post about it on the community blog. Both show
+// on the template page at once. A link anywhere but the community blog answers 422 invalid_blog_url.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/community-templates/{template_id} (the `UpdateCommunityTemplate` operationId).
+func (c *Client) UpdateCommunityTemplate(ctx context.Context, templateId openapi_types.UUID, body UpdateCommunityTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCommunityTemplateRequest(c.Server, templateId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubmitCommunityTemplateVersionWithBody Submit Community Template Version
+//
+// Sends a new version of the template for review, with the same checks as a first submission. The live
+// version stays in the library until this one is approved, and a version still waiting is withdrawn.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/community-templates/{template_id}/versions (the `SubmitCommunityTemplateVersion` operationId).
+func (c *Client) SubmitCommunityTemplateVersionWithBody(ctx context.Context, templateId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubmitCommunityTemplateVersionRequestWithBody(c.Server, templateId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubmitCommunityTemplateVersion Submit Community Template Version
+//
+// Sends a new version of the template for review, with the same checks as a first submission. The live
+// version stays in the library until this one is approved, and a version still waiting is withdrawn.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/community-templates/{template_id}/versions (the `SubmitCommunityTemplateVersion` operationId).
+func (c *Client) SubmitCommunityTemplateVersion(ctx context.Context, templateId openapi_types.UUID, body SubmitCommunityTemplateVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubmitCommunityTemplateVersionRequest(c.Server, templateId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// WithdrawCommunityTemplateVersion Withdraw Community Template Version
+//
+// Takes back a version that is waiting for review, which frees one of the organisation's open submissions.
+//
+// Corresponds with POST /v1/community-templates/{template_id}/versions/{version_id}/withdraw (the `WithdrawCommunityTemplateVersion` operationId).
+func (c *Client) WithdrawCommunityTemplateVersion(ctx context.Context, templateId openapi_types.UUID, versionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewWithdrawCommunityTemplateVersionRequest(c.Server, templateId, versionId)
 	if err != nil {
 		return nil, err
 	}
@@ -17217,6 +18568,26 @@ func (c *Client) ReadImport(ctx context.Context, environmentId openapi_types.UUI
 	return c.Client.Do(req)
 }
 
+// ExportEnvironment Export Environment
+//
+// Writes the environment as a dekka.yaml version 2 draft to start a community template from: its resources,
+// specs, volumes, connections and variables. A secret's value is never exported. Each secret becomes an input
+// or a value Dekka generates, and `notes` lists those, the plain values to review and anything left out. The
+// draft's metadata is left for you to fill in, so it won't pass the check until you do.
+//
+// Corresponds with POST /v1/environments/{environment_id}/template-export (the `ExportEnvironment` operationId).
+func (c *Client) ExportEnvironment(ctx context.Context, environmentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportEnvironmentRequest(c.Server, environmentId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PlanTemplateWithBody Plan Template
 //
 // Plans a template into the environment as a changeset (source template)
@@ -17554,6 +18925,24 @@ func (c *Client) DetectGithubSettings(ctx context.Context, installationId int, r
 	return c.Client.Do(req)
 }
 
+// ReceiveGithubOrgEvent Receive Github Org Event
+//
+// The dekka-cloud organisation's webhook, which tells Dekka Sentry about pushes, keys and members
+// (app/domains/sentry/control.py). Verified with X-Hub-Signature-256 against its own secret.
+//
+// Corresponds with POST /v1/github/org-events (the `ReceiveGithubOrgEvent` operationId).
+func (c *Client) ReceiveGithubOrgEvent(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceiveGithubOrgEventRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GithubSetupCallback Github Setup Callback
 //
 // GitHub App installation callback (the app's Setup URL).
@@ -17646,6 +19035,86 @@ func (c *Client) Healthz(ctx context.Context, reqEditors ...RequestEditorFn) (*h
 // Corresponds with POST /v1/hooks/git/{resource_id} (the `ReceiveGitPush` operationId).
 func (c *Client) ReceiveGitPush(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReceiveGitPushRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HumanChallengeWithBody Human Challenge
+//
+// A proof-of-work challenge for a form on the website, bound to the visitor's network for 20 minutes.
+// Scripts and agents use the API with a key instead, and never need one.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/human/challenge (the `HumanChallenge` operationId).
+func (c *Client) HumanChallengeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHumanChallengeRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HumanChallenge Human Challenge
+//
+// A proof-of-work challenge for a form on the website, bound to the visitor's network for 20 minutes.
+// Scripts and agents use the API with a key instead, and never need one.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/human/challenge (the `HumanChallenge` operationId).
+func (c *Client) HumanChallenge(ctx context.Context, body HumanChallengeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHumanChallengeRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HumanVerifyWithBody Human Verify
+//
+// Judges the browser from its solution and what the page saw. A human verdict carries a pass for 30 minutes,
+// which the website's forms need. A bot verdict names the API and the MCP server, where automation belongs.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/human/verify (the `HumanVerify` operationId).
+func (c *Client) HumanVerifyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHumanVerifyRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HumanVerify Human Verify
+//
+// Judges the browser from its solution and what the page saw. A human verdict carries a pass for 30 minutes,
+// which the website's forms need. A bot verdict names the API and the MCP server, where automation belongs.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/human/verify (the `HumanVerify` operationId).
+func (c *Client) HumanVerify(ctx context.Context, body HumanVerifyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHumanVerifyRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -18301,7 +19770,7 @@ func (c *Client) GetAiMetrics(ctx context.Context, orgId openapi_types.UUID, par
 
 // ListProviderKeys List Provider Keys
 //
-// The org's own OpenAI and Anthropic keys, newest first, revoked ones included.
+// The organisation's own provider keys, newest first, revoked ones included.
 //
 // Corresponds with GET /v1/orgs/{org_id}/ai/provider-keys (the `ListProviderKeys` operationId).
 func (c *Client) ListProviderKeys(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18319,8 +19788,8 @@ func (c *Client) ListProviderKeys(ctx context.Context, orgId openapi_types.UUID,
 // CreateProviderKeyWithBody Create Provider Key
 //
 // Stores the key encrypted and replaces the provider's current key, if
-// any. OpenAI keys start with sk- and Anthropic keys with sk-ant-. Only the
-// last four characters are shown again.
+// any. A key with the wrong prefix for its provider answers 422
+// invalid_provider_key. Only the last four characters are shown again.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18340,8 +19809,8 @@ func (c *Client) CreateProviderKeyWithBody(ctx context.Context, orgId openapi_ty
 // CreateProviderKey Create Provider Key
 //
 // Stores the key encrypted and replaces the provider's current key, if
-// any. OpenAI keys start with sk- and Anthropic keys with sk-ant-. Only the
-// last four characters are shown again.
+// any. A key with the wrong prefix for its provider answers 422
+// invalid_provider_key. Only the last four characters are shown again.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19107,6 +20576,84 @@ func (c *Client) ListUsageRecords(ctx context.Context, orgId openapi_types.UUID,
 	return c.Client.Do(req)
 }
 
+// GetStorageBreakdown Get Storage Breakdown
+//
+// The databases and buckets that use the plan's PostgreSQL storage and object storage, largest first.
+//
+// Corresponds with GET /v1/orgs/{org_id}/billing/usage/storage (the `GetStorageBreakdown` operationId).
+func (c *Client) GetStorageBreakdown(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetStorageBreakdownRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListCommunityTemplates List Community Templates
+//
+// The templates the organisation has submitted, most recently changed first.
+//
+// Corresponds with GET /v1/orgs/{org_id}/community-templates (the `ListCommunityTemplates` operationId).
+func (c *Client) ListCommunityTemplates(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListCommunityTemplatesRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubmitCommunityTemplateWithBody Submit Community Template
+//
+// Submits a new template for review under the id in `slug`. It runs the same checks as
+// POST /v1/community-templates/check and answers 422 invalid_template with every error when one fails. An id the
+// library already has answers 409 template_id_taken, and an organisation with three submissions waiting answers
+// 409 submission_limit. Dekka's staff are told at once, and you get an email when it is reviewed.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/community-templates (the `SubmitCommunityTemplate` operationId).
+func (c *Client) SubmitCommunityTemplateWithBody(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubmitCommunityTemplateRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubmitCommunityTemplate Submit Community Template
+//
+// Submits a new template for review under the id in `slug`. It runs the same checks as
+// POST /v1/community-templates/check and answers 422 invalid_template with every error when one fails. An id the
+// library already has answers 409 template_id_taken, and an organisation with three submissions waiting answers
+// 409 submission_limit. Dekka's staff are told at once, and you get an email when it is reviewed.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/orgs/{org_id}/community-templates (the `SubmitCommunityTemplate` operationId).
+func (c *Client) SubmitCommunityTemplate(ctx context.Context, orgId openapi_types.UUID, body SubmitCommunityTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubmitCommunityTemplateRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // KeepOrg Keep Org
 //
 // Keeps an organization that was set to be deleted, and starts again what the request stopped.
@@ -19297,9 +20844,9 @@ func (c *Client) ListInferenceEndpoints(ctx context.Context, orgId openapi_types
 // CreateInferenceEndpointWithBody Create Inference Endpoint
 //
 // Create a private inference endpoint for an open-weights model. It is
-// waitlisted at once, because no GPU capacity is available yet. Outside
-// production the AI gateway answers `private/<name>` with a simulated
-// reply, so an app can be built against it now.
+// waitlisted at once, because no GPU capacity is available yet, and until it
+// runs the AI gateway answers `private/<name>` with 503
+// endpoint_unavailable.
 //
 // Takes any type of body and a specified content type.
 //
@@ -19319,9 +20866,9 @@ func (c *Client) CreateInferenceEndpointWithBody(ctx context.Context, orgId open
 // CreateInferenceEndpoint Create Inference Endpoint
 //
 // Create a private inference endpoint for an open-weights model. It is
-// waitlisted at once, because no GPU capacity is available yet. Outside
-// production the AI gateway answers `private/<name>` with a simulated
-// reply, so an app can be built against it now.
+// waitlisted at once, because no GPU capacity is available yet, and until it
+// runs the AI gateway answers `private/<name>` with 503
+// endpoint_unavailable.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19904,7 +21451,7 @@ func (c *Client) UpdateProject(ctx context.Context, projectId openapi_types.UUID
 // GetAiPolicy Get Ai Policy
 //
 // The project's routing rules. A project that never saved any allows every
-// available model from both providers, with no fallback and no cap.
+// available model from every provider, with no fallback and no cap.
 //
 // Corresponds with GET /v1/projects/{project_id}/ai/policy (the `GetAiPolicy` operationId).
 func (c *Client) GetAiPolicy(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -20799,6 +22346,120 @@ func (c *Client) MarkExpected(ctx context.Context, projectId openapi_types.UUID,
 	return c.Client.Do(req)
 }
 
+// MonthlyReport Monthly Report
+//
+// The month's evidence report: when Sentry watched the project, what it read, the findings first seen
+// that month with when each was raised, told and settled, and any lockdowns. Findings recorded in shadow
+// mode, when nobody was told, are left out.
+//
+// Corresponds with GET /v1/projects/{project_id}/sentry/report (the `MonthlyReport` operationId).
+func (c *Client) MonthlyReport(ctx context.Context, projectId openapi_types.UUID, params *MonthlyReportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMonthlyReportRequest(c.Server, projectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListRules List Rules
+//
+// The project's own rules, oldest first.
+//
+// Corresponds with GET /v1/projects/{project_id}/sentry/rules (the `ListRules` operationId).
+func (c *Client) ListRules(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListRulesRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddRuleWithBody Add Rule
+//
+// Adds a rule of the project's own: when one source sends `count` requests matching the path and the
+// method within `window_seconds`, Sentry raises a finding at `severity` on the app that answered. A project
+// can have 20, and they need a plan that includes Dekka Sentry.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/projects/{project_id}/sentry/rules (the `AddRule` operationId).
+func (c *Client) AddRuleWithBody(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddRuleRequestWithBody(c.Server, projectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddRule Add Rule
+//
+// Adds a rule of the project's own: when one source sends `count` requests matching the path and the
+// method within `window_seconds`, Sentry raises a finding at `severity` on the app that answered. A project
+// can have 20, and they need a plan that includes Dekka Sentry.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/projects/{project_id}/sentry/rules (the `AddRule` operationId).
+func (c *Client) AddRule(ctx context.Context, projectId openapi_types.UUID, body AddRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddRuleRequest(c.Server, projectId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteRule Delete Rule
+//
+// Deletes one of the project's own rules. Findings it already raised stay.
+//
+// Corresponds with DELETE /v1/projects/{project_id}/sentry/rules/{rule_id} (the `DeleteRule` operationId).
+func (c *Client) DeleteRule(ctx context.Context, projectId openapi_types.UUID, ruleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteRuleRequest(c.Server, projectId, ruleId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PressUnderAttack Press Under Attack
+//
+// Says the project is under attack. Dekka's on-call engineer is paged and a support request opens with
+// the project's open findings, where Dekka answers. Pressing it again within 30 minutes pages nobody twice.
+// It needs a paid plan and a person signed in to the dashboard.
+//
+// Corresponds with POST /v1/projects/{project_id}/sentry/under-attack (the `PressUnderAttack` operationId).
+func (c *Client) PressUnderAttack(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPressUnderAttackRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListServers List Servers
 //
 // Corresponds with GET /v1/projects/{project_id}/servers (the `ListServers` operationId).
@@ -20860,7 +22521,8 @@ func (c *Client) CreateServer(ctx context.Context, projectId openapi_types.UUID,
 
 // ListProjectTokens List Project Tokens
 //
-// Tokens that reach only this project, newest first, revoked ones included.
+// Tokens that reach only this project, newest first, revoked ones included. A gateway key logged against
+// the project reaches no management route, so it stays on the AI Gateway page and is left out here.
 //
 // Corresponds with GET /v1/projects/{project_id}/tokens (the `ListProjectTokens` operationId).
 func (c *Client) ListProjectTokens(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21428,7 +23090,9 @@ func (c *Client) RevokeBucketKey(ctx context.Context, resourceId openapi_types.U
 // A link that reads (`GET`) or writes (`PUT`) one object until it
 // expires, with no other credential. Anyone who has the link can use it, so
 // give it the shortest life that does the job. A link to read an object
-// that is not there is still made, and answers 404 when opened.
+// that is not there is still made, and answers 404 when opened. On a plan
+// without overage, a link to upload is refused with 403
+// entitlement_exceeded once buckets hold the object storage it includes.
 //
 // Takes any type of body and a specified content type.
 //
@@ -21450,7 +23114,9 @@ func (c *Client) CreateBucketLinkWithBody(ctx context.Context, resourceId openap
 // A link that reads (`GET`) or writes (`PUT`) one object until it
 // expires, with no other credential. Anyone who has the link can use it, so
 // give it the shortest life that does the job. A link to read an object
-// that is not there is still made, and answers 404 when opened.
+// that is not there is still made, and answers 404 when opened. On a plan
+// without overage, a link to upload is refused with 403
+// entitlement_exceeded once buckets hold the object storage it includes.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -22091,6 +23757,10 @@ func (c *Client) GetImport(ctx context.Context, resourceId openapi_types.UUID, r
 // its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
 // when the old database doesn't allow replication. The old database keeps working throughout.
 //
+// With source upload, Dekka restores a dump file instead. The answer carries a link to PUT the file to, and
+// POST .../import/{import_id}/start restores it in one transaction, so a file that fails leaves the database as
+// it was.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
@@ -22111,6 +23781,10 @@ func (c *Client) StartImportWithBody(ctx context.Context, resourceId openapi_typ
 // Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
 // its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
 // when the old database doesn't allow replication. The old database keeps working throughout.
+//
+// With source upload, Dekka restores a dump file instead. The answer carries a link to PUT the file to, and
+// POST .../import/{import_id}/start restores it in one transaction, so a file that fails leaves the database as
+// it was.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -22153,6 +23827,23 @@ func (c *Client) CancelImport(ctx context.Context, resourceId openapi_types.UUID
 // Corresponds with POST /v1/resources/{resource_id}/import/finish (the `FinishImport` operationId).
 func (c *Client) FinishImport(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFinishImportRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StartUpload Start Upload
+//
+// Restores an uploaded dump file into this database, once the upload has finished.
+//
+// Corresponds with POST /v1/resources/{resource_id}/import/{import_id}/start (the `StartUpload` operationId).
+func (c *Client) StartUpload(ctx context.Context, resourceId openapi_types.UUID, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartUploadRequest(c.Server, resourceId, importId)
 	if err != nil {
 		return nil, err
 	}
@@ -25374,6 +27065,215 @@ func NewDenyCliLoginRequest(server string, userCode string) (*http.Request, erro
 	return req, nil
 }
 
+// NewCheckTemplateRequest calls the generic CheckTemplate builder with application/json body
+func NewCheckTemplateRequest(server string, body CheckTemplateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCheckTemplateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCheckTemplateRequestWithBody constructs an http.Request for the CheckTemplate method, with any body, and a specified content type
+func NewCheckTemplateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/community-templates/check")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetCommunityTemplateRequest constructs an http.Request for the GetCommunityTemplate method
+func NewGetCommunityTemplateRequest(server string, templateId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "template_id", templateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/community-templates/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateCommunityTemplateRequest calls the generic UpdateCommunityTemplate builder with application/json body
+func NewUpdateCommunityTemplateRequest(server string, templateId openapi_types.UUID, body UpdateCommunityTemplateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateCommunityTemplateRequestWithBody(server, templateId, "application/json", bodyReader)
+}
+
+// NewUpdateCommunityTemplateRequestWithBody constructs an http.Request for the UpdateCommunityTemplate method, with any body, and a specified content type
+func NewUpdateCommunityTemplateRequestWithBody(server string, templateId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "template_id", templateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/community-templates/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSubmitCommunityTemplateVersionRequest calls the generic SubmitCommunityTemplateVersion builder with application/json body
+func NewSubmitCommunityTemplateVersionRequest(server string, templateId openapi_types.UUID, body SubmitCommunityTemplateVersionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSubmitCommunityTemplateVersionRequestWithBody(server, templateId, "application/json", bodyReader)
+}
+
+// NewSubmitCommunityTemplateVersionRequestWithBody constructs an http.Request for the SubmitCommunityTemplateVersion method, with any body, and a specified content type
+func NewSubmitCommunityTemplateVersionRequestWithBody(server string, templateId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "template_id", templateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/community-templates/%s/versions", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewWithdrawCommunityTemplateVersionRequest constructs an http.Request for the WithdrawCommunityTemplateVersion method
+func NewWithdrawCommunityTemplateVersionRequest(server string, templateId openapi_types.UUID, versionId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "template_id", templateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "version_id", versionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/community-templates/%s/versions/%s/withdraw", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewTranslateComposeRequest calls the generic TranslateCompose builder with application/json body
 func NewTranslateComposeRequest(server string, body TranslateComposeJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -26643,6 +28543,40 @@ func NewReadImportRequestWithBody(server string, environmentId openapi_types.UUI
 	return req, nil
 }
 
+// NewExportEnvironmentRequest constructs an http.Request for the ExportEnvironment method
+func NewExportEnvironmentRequest(server string, environmentId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "environment_id", environmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/environments/%s/template-export", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewPlanTemplateRequest calls the generic PlanTemplate builder with application/json body
 func NewPlanTemplateRequest(server string, environmentId openapi_types.UUID, templateId string, body PlanTemplateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -27213,6 +29147,33 @@ func NewDetectGithubSettingsRequest(server string, installationId int, repoId in
 	return req, nil
 }
 
+// NewReceiveGithubOrgEventRequest constructs an http.Request for the ReceiveGithubOrgEvent method
+func NewReceiveGithubOrgEventRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/github/org-events")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGithubSetupCallbackRequest constructs an http.Request for the GithubSetupCallback method
 func NewGithubSetupCallbackRequest(server string, params *GithubSetupCallbackParams) (*http.Request, error) {
 	var err error
@@ -27459,6 +29420,86 @@ func NewReceiveGitPushRequest(server string, resourceId openapi_types.UUID) (*ht
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewHumanChallengeRequest calls the generic HumanChallenge builder with application/json body
+func NewHumanChallengeRequest(server string, body HumanChallengeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHumanChallengeRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewHumanChallengeRequestWithBody constructs an http.Request for the HumanChallenge method, with any body, and a specified content type
+func NewHumanChallengeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/human/challenge")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHumanVerifyRequest calls the generic HumanVerify builder with application/json body
+func NewHumanVerifyRequest(server string, body HumanVerifyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHumanVerifyRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewHumanVerifyRequestWithBody constructs an http.Request for the HumanVerify method, with any body, and a specified content type
+func NewHumanVerifyRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/human/verify")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -29951,6 +31992,121 @@ func NewListUsageRecordsRequest(server string, orgId openapi_types.UUID, params 
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewGetStorageBreakdownRequest constructs an http.Request for the GetStorageBreakdown method
+func NewGetStorageBreakdownRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/billing/usage/storage", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListCommunityTemplatesRequest constructs an http.Request for the ListCommunityTemplates method
+func NewListCommunityTemplatesRequest(server string, orgId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/community-templates", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSubmitCommunityTemplateRequest calls the generic SubmitCommunityTemplate builder with application/json body
+func NewSubmitCommunityTemplateRequest(server string, orgId openapi_types.UUID, body SubmitCommunityTemplateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSubmitCommunityTemplateRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewSubmitCommunityTemplateRequestWithBody constructs an http.Request for the SubmitCommunityTemplate method, with any body, and a specified content type
+func NewSubmitCommunityTemplateRequestWithBody(server string, orgId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/orgs/%s/community-templates", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -33020,6 +35176,223 @@ func NewMarkExpectedRequest(server string, projectId openapi_types.UUID, finding
 	return req, nil
 }
 
+// NewMonthlyReportRequest constructs an http.Request for the MonthlyReport method
+func NewMonthlyReportRequest(server string, projectId openapi_types.UUID, params *MonthlyReportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry/report", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Month != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "month", *params.Month, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListRulesRequest constructs an http.Request for the ListRules method
+func NewListRulesRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry/rules", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAddRuleRequest calls the generic AddRule builder with application/json body
+func NewAddRuleRequest(server string, projectId openapi_types.UUID, body AddRuleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddRuleRequestWithBody(server, projectId, "application/json", bodyReader)
+}
+
+// NewAddRuleRequestWithBody constructs an http.Request for the AddRule method, with any body, and a specified content type
+func NewAddRuleRequestWithBody(server string, projectId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry/rules", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteRuleRequest constructs an http.Request for the DeleteRule method
+func NewDeleteRuleRequest(server string, projectId openapi_types.UUID, ruleId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "rule_id", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry/rules/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPressUnderAttackRequest constructs an http.Request for the PressUnderAttack method
+func NewPressUnderAttackRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/projects/%s/sentry/under-attack", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListServersRequest constructs an http.Request for the ListServers method
 func NewListServersRequest(server string, projectId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -35356,6 +37729,47 @@ func NewFinishImportRequest(server string, resourceId openapi_types.UUID) (*http
 	}
 
 	operationPath := fmt.Sprintf("/v1/resources/%s/import/finish", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewStartUploadRequest constructs an http.Request for the StartUpload method
+func NewStartUploadRequest(server string, resourceId openapi_types.UUID, importId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "import_id", importId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/%s/import/%s/start", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -38164,7 +40578,7 @@ type ClientWithResponsesInterface interface {
 	// CreateChatCompletionWithBodyWithResponse Create Chat Completion
 	//
 	// OpenAI-compatible chat completions. Set `model` to a catalogue id such as
-	// openai/gpt-4.1-mini. With `stream: true` the reply is server-sent events
+	// openai/gpt-6-luna. With `stream: true` the reply is server-sent events
 	// ending in `data: [DONE]`, and the last chunk before it carries usage. The
 	// response headers X-Dekka-Provider and X-Dekka-Model say what answered.
 	//
@@ -38176,7 +40590,7 @@ type ClientWithResponsesInterface interface {
 	// CreateChatCompletionWithResponse Create Chat Completion
 	//
 	// OpenAI-compatible chat completions. Set `model` to a catalogue id such as
-	// openai/gpt-4.1-mini. With `stream: true` the reply is server-sent events
+	// openai/gpt-6-luna. With `stream: true` the reply is server-sent events
 	// ending in `data: [DONE]`, and the last chunk before it carries usage. The
 	// response headers X-Dekka-Provider and X-Dekka-Model say what answered.
 	//
@@ -38213,8 +40627,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// OpenAI's model list: the available models this key's project may use,
 	// then the organization's private inference endpoints as private/<slug>,
-	// owned by `private`. Those are waitlisted and get a simulated reply
-	// outside production.
+	// owned by `private`. Those are on a waitlist, so a request to one answers
+	// 503 endpoint_unavailable.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -38525,9 +40939,9 @@ type ClientWithResponsesInterface interface {
 
 	// ListAiModelsWithResponse List Ai Models
 	//
-	// Every model in the catalogue at the providers' list prices in US
-	// dollars, which are a snapshot to check before launch. Both providers
-	// process requests in the United States, outside Ghana.
+	// Every model in the catalogue at its provider's list prices in US
+	// dollars. Each model's processing_region says where its provider processes
+	// requests, all outside Ghana.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -38581,7 +40995,8 @@ type ClientWithResponsesInterface interface {
 
 	// ListTemplatesWithResponse List Templates
 	//
-	// Templates that can be planned into an environment, featured ones first. Public.
+	// Templates that can be planned into an environment: Dekka's own and the community templates Dekka has
+	// approved, which have `source` community and a `contributor`. Featured ones come first. Public.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -38734,6 +41149,88 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/cli/logins/{user_code}/deny (the `DenyCliLogin` operationId).
 	DenyCliLoginWithResponse(ctx context.Context, userCode string, reqEditors ...RequestEditorFn) (*DenyCliLoginResponse, error)
+
+	// CheckTemplateWithBodyWithResponse Check Template
+	//
+	// Checks a dekka.yaml against everything a community template must meet, without submitting it: the
+	// blueprint validator, version 2 with a name and metadata, images with a fixed tag or digest, public images and
+	// repositories, and secrets taken from inputs or generated. Each error has a path and a code, and a valid file
+	// comes back with a preview of what it creates.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/community-templates/check (the `CheckTemplate` operationId).
+	CheckTemplateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CheckTemplateResponse, error)
+
+	// CheckTemplateWithResponse Check Template
+	//
+	// Checks a dekka.yaml against everything a community template must meet, without submitting it: the
+	// blueprint validator, version 2 with a name and metadata, images with a fixed tag or digest, public images and
+	// repositories, and secrets taken from inputs or generated. Each error has a path and a code, and a valid file
+	// comes back with a preview of what it creates.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/community-templates/check (the `CheckTemplate` operationId).
+	CheckTemplateWithResponse(ctx context.Context, body CheckTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*CheckTemplateResponse, error)
+
+	// GetCommunityTemplateWithResponse Get Community Template
+	//
+	// One of your organisation's templates with every version and what the reviewer wrote.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/community-templates/{template_id} (the `GetCommunityTemplate` operationId).
+	GetCommunityTemplateWithResponse(ctx context.Context, templateId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetCommunityTemplateResponse, error)
+
+	// UpdateCommunityTemplateWithBodyWithResponse Update Community Template
+	//
+	// Changes the name the template page credits, or links your post about it on the community blog. Both show
+	// on the template page at once. A link anywhere but the community blog answers 422 invalid_blog_url.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/community-templates/{template_id} (the `UpdateCommunityTemplate` operationId).
+	UpdateCommunityTemplateWithBodyWithResponse(ctx context.Context, templateId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCommunityTemplateResponse, error)
+
+	// UpdateCommunityTemplateWithResponse Update Community Template
+	//
+	// Changes the name the template page credits, or links your post about it on the community blog. Both show
+	// on the template page at once. A link anywhere but the community blog answers 422 invalid_blog_url.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/community-templates/{template_id} (the `UpdateCommunityTemplate` operationId).
+	UpdateCommunityTemplateWithResponse(ctx context.Context, templateId openapi_types.UUID, body UpdateCommunityTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCommunityTemplateResponse, error)
+
+	// SubmitCommunityTemplateVersionWithBodyWithResponse Submit Community Template Version
+	//
+	// Sends a new version of the template for review, with the same checks as a first submission. The live
+	// version stays in the library until this one is approved, and a version still waiting is withdrawn.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/community-templates/{template_id}/versions (the `SubmitCommunityTemplateVersion` operationId).
+	SubmitCommunityTemplateVersionWithBodyWithResponse(ctx context.Context, templateId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitCommunityTemplateVersionResponse, error)
+
+	// SubmitCommunityTemplateVersionWithResponse Submit Community Template Version
+	//
+	// Sends a new version of the template for review, with the same checks as a first submission. The live
+	// version stays in the library until this one is approved, and a version still waiting is withdrawn.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/community-templates/{template_id}/versions (the `SubmitCommunityTemplateVersion` operationId).
+	SubmitCommunityTemplateVersionWithResponse(ctx context.Context, templateId openapi_types.UUID, body SubmitCommunityTemplateVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitCommunityTemplateVersionResponse, error)
+
+	// WithdrawCommunityTemplateVersionWithResponse Withdraw Community Template Version
+	//
+	// Takes back a version that is waiting for review, which frees one of the organisation's open submissions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/community-templates/{template_id}/versions/{version_id}/withdraw (the `WithdrawCommunityTemplateVersion` operationId).
+	WithdrawCommunityTemplateVersionWithResponse(ctx context.Context, templateId openapi_types.UUID, versionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*WithdrawCommunityTemplateVersionResponse, error)
 
 	// TranslateComposeWithBodyWithResponse Translate Compose
 	//
@@ -39211,6 +41708,18 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/environments/{environment_id}/imports/read (the `ReadImport` operationId).
 	ReadImportWithResponse(ctx context.Context, environmentId openapi_types.UUID, body ReadImportJSONRequestBody, reqEditors ...RequestEditorFn) (*ReadImportResponse, error)
 
+	// ExportEnvironmentWithResponse Export Environment
+	//
+	// Writes the environment as a dekka.yaml version 2 draft to start a community template from: its resources,
+	// specs, volumes, connections and variables. A secret's value is never exported. Each secret becomes an input
+	// or a value Dekka generates, and `notes` lists those, the plain values to review and anything left out. The
+	// draft's metadata is left for you to fill in, so it won't pass the check until you do.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/environments/{environment_id}/template-export (the `ExportEnvironment` operationId).
+	ExportEnvironmentWithResponse(ctx context.Context, environmentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ExportEnvironmentResponse, error)
+
 	// PlanTemplateWithBodyWithResponse Plan Template
 	//
 	// Plans a template into the environment as a changeset (source template)
@@ -39384,6 +41893,16 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/github/installations/{installation_id}/repos/{repo_id}/detect (the `DetectGithubSettings` operationId).
 	DetectGithubSettingsWithResponse(ctx context.Context, installationId int, repoId int, params *DetectGithubSettingsParams, reqEditors ...RequestEditorFn) (*DetectGithubSettingsResponse, error)
 
+	// ReceiveGithubOrgEventWithResponse Receive Github Org Event
+	//
+	// The dekka-cloud organisation's webhook, which tells Dekka Sentry about pushes, keys and members
+	// (app/domains/sentry/control.py). Verified with X-Hub-Signature-256 against its own secret.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/github/org-events (the `ReceiveGithubOrgEvent` operationId).
+	ReceiveGithubOrgEventWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ReceiveGithubOrgEventResponse, error)
+
 	// GithubSetupCallbackWithResponse Github Setup Callback
 	//
 	// GitHub App installation callback (the app's Setup URL).
@@ -39437,6 +41956,46 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/hooks/git/{resource_id} (the `ReceiveGitPush` operationId).
 	ReceiveGitPushWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ReceiveGitPushResponse, error)
+
+	// HumanChallengeWithBodyWithResponse Human Challenge
+	//
+	// A proof-of-work challenge for a form on the website, bound to the visitor's network for 20 minutes.
+	// Scripts and agents use the API with a key instead, and never need one.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/human/challenge (the `HumanChallenge` operationId).
+	HumanChallengeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HumanChallengeResponse, error)
+
+	// HumanChallengeWithResponse Human Challenge
+	//
+	// A proof-of-work challenge for a form on the website, bound to the visitor's network for 20 minutes.
+	// Scripts and agents use the API with a key instead, and never need one.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/human/challenge (the `HumanChallenge` operationId).
+	HumanChallengeWithResponse(ctx context.Context, body HumanChallengeJSONRequestBody, reqEditors ...RequestEditorFn) (*HumanChallengeResponse, error)
+
+	// HumanVerifyWithBodyWithResponse Human Verify
+	//
+	// Judges the browser from its solution and what the page saw. A human verdict carries a pass for 30 minutes,
+	// which the website's forms need. A bot verdict names the API and the MCP server, where automation belongs.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/human/verify (the `HumanVerify` operationId).
+	HumanVerifyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HumanVerifyResponse, error)
+
+	// HumanVerifyWithResponse Human Verify
+	//
+	// Judges the browser from its solution and what the page saw. A human verdict carries a pass for 30 minutes,
+	// which the website's forms need. A bot verdict names the API and the MCP server, where automation belongs.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/human/verify (the `HumanVerify` operationId).
+	HumanVerifyWithResponse(ctx context.Context, body HumanVerifyJSONRequestBody, reqEditors ...RequestEditorFn) (*HumanVerifyResponse, error)
 
 	// TranslateImportWithBodyWithResponse Translate Import
 	//
@@ -39759,7 +42318,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListProviderKeysWithResponse List Provider Keys
 	//
-	// The org's own OpenAI and Anthropic keys, newest first, revoked ones included.
+	// The organisation's own provider keys, newest first, revoked ones included.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -39769,8 +42328,8 @@ type ClientWithResponsesInterface interface {
 	// CreateProviderKeyWithBodyWithResponse Create Provider Key
 	//
 	// Stores the key encrypted and replaces the provider's current key, if
-	// any. OpenAI keys start with sk- and Anthropic keys with sk-ant-. Only the
-	// last four characters are shown again.
+	// any. A key with the wrong prefix for its provider answers 422
+	// invalid_provider_key. Only the last four characters are shown again.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -39780,8 +42339,8 @@ type ClientWithResponsesInterface interface {
 	// CreateProviderKeyWithResponse Create Provider Key
 	//
 	// Stores the key encrypted and replaces the provider's current key, if
-	// any. OpenAI keys start with sk- and Anthropic keys with sk-ant-. Only the
-	// last four characters are shown again.
+	// any. A key with the wrong prefix for its provider answers 422
+	// invalid_provider_key. Only the last four characters are shown again.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40173,6 +42732,48 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/orgs/{org_id}/billing/usage/records (the `ListUsageRecords` operationId).
 	ListUsageRecordsWithResponse(ctx context.Context, orgId openapi_types.UUID, params *ListUsageRecordsParams, reqEditors ...RequestEditorFn) (*ListUsageRecordsResponse, error)
 
+	// GetStorageBreakdownWithResponse Get Storage Breakdown
+	//
+	// The databases and buckets that use the plan's PostgreSQL storage and object storage, largest first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/billing/usage/storage (the `GetStorageBreakdown` operationId).
+	GetStorageBreakdownWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetStorageBreakdownResponse, error)
+
+	// ListCommunityTemplatesWithResponse List Community Templates
+	//
+	// The templates the organisation has submitted, most recently changed first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/orgs/{org_id}/community-templates (the `ListCommunityTemplates` operationId).
+	ListCommunityTemplatesWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListCommunityTemplatesResponse, error)
+
+	// SubmitCommunityTemplateWithBodyWithResponse Submit Community Template
+	//
+	// Submits a new template for review under the id in `slug`. It runs the same checks as
+	// POST /v1/community-templates/check and answers 422 invalid_template with every error when one fails. An id the
+	// library already has answers 409 template_id_taken, and an organisation with three submissions waiting answers
+	// 409 submission_limit. Dekka's staff are told at once, and you get an email when it is reviewed.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/community-templates (the `SubmitCommunityTemplate` operationId).
+	SubmitCommunityTemplateWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitCommunityTemplateResponse, error)
+
+	// SubmitCommunityTemplateWithResponse Submit Community Template
+	//
+	// Submits a new template for review under the id in `slug`. It runs the same checks as
+	// POST /v1/community-templates/check and answers 422 invalid_template with every error when one fails. An id the
+	// library already has answers 409 template_id_taken, and an organisation with three submissions waiting answers
+	// 409 submission_limit. Dekka's staff are told at once, and you get an email when it is reviewed.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/orgs/{org_id}/community-templates (the `SubmitCommunityTemplate` operationId).
+	SubmitCommunityTemplateWithResponse(ctx context.Context, orgId openapi_types.UUID, body SubmitCommunityTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitCommunityTemplateResponse, error)
+
 	// KeepOrgWithResponse Keep Org
 	//
 	// Keeps an organization that was set to be deleted, and starts again what the request stopped.
@@ -40275,9 +42876,9 @@ type ClientWithResponsesInterface interface {
 	// CreateInferenceEndpointWithBodyWithResponse Create Inference Endpoint
 	//
 	// Create a private inference endpoint for an open-weights model. It is
-	// waitlisted at once, because no GPU capacity is available yet. Outside
-	// production the AI gateway answers `private/<name>` with a simulated
-	// reply, so an app can be built against it now.
+	// waitlisted at once, because no GPU capacity is available yet, and until it
+	// runs the AI gateway answers `private/<name>` with 503
+	// endpoint_unavailable.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40287,9 +42888,9 @@ type ClientWithResponsesInterface interface {
 	// CreateInferenceEndpointWithResponse Create Inference Endpoint
 	//
 	// Create a private inference endpoint for an open-weights model. It is
-	// waitlisted at once, because no GPU capacity is available yet. Outside
-	// production the AI gateway answers `private/<name>` with a simulated
-	// reply, so an app can be built against it now.
+	// waitlisted at once, because no GPU capacity is available yet, and until it
+	// runs the AI gateway answers `private/<name>` with 503
+	// endpoint_unavailable.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -40578,7 +43179,7 @@ type ClientWithResponsesInterface interface {
 	// GetAiPolicyWithResponse Get Ai Policy
 	//
 	// The project's routing rules. A project that never saved any allows every
-	// available model from both providers, with no fallback and no cap.
+	// available model from every provider, with no fallback and no cap.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41041,6 +43642,68 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/projects/{project_id}/sentry/findings/{finding_id}/expected (the `MarkExpected` operationId).
 	MarkExpectedWithResponse(ctx context.Context, projectId openapi_types.UUID, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarkExpectedResponse, error)
 
+	// MonthlyReportWithResponse Monthly Report
+	//
+	// The month's evidence report: when Sentry watched the project, what it read, the findings first seen
+	// that month with when each was raised, told and settled, and any lockdowns. Findings recorded in shadow
+	// mode, when nobody was told, are left out.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/projects/{project_id}/sentry/report (the `MonthlyReport` operationId).
+	MonthlyReportWithResponse(ctx context.Context, projectId openapi_types.UUID, params *MonthlyReportParams, reqEditors ...RequestEditorFn) (*MonthlyReportResponse, error)
+
+	// ListRulesWithResponse List Rules
+	//
+	// The project's own rules, oldest first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/projects/{project_id}/sentry/rules (the `ListRules` operationId).
+	ListRulesWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListRulesResponse, error)
+
+	// AddRuleWithBodyWithResponse Add Rule
+	//
+	// Adds a rule of the project's own: when one source sends `count` requests matching the path and the
+	// method within `window_seconds`, Sentry raises a finding at `severity` on the app that answered. A project
+	// can have 20, and they need a plan that includes Dekka Sentry.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/sentry/rules (the `AddRule` operationId).
+	AddRuleWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddRuleResponse, error)
+
+	// AddRuleWithResponse Add Rule
+	//
+	// Adds a rule of the project's own: when one source sends `count` requests matching the path and the
+	// method within `window_seconds`, Sentry raises a finding at `severity` on the app that answered. A project
+	// can have 20, and they need a plan that includes Dekka Sentry.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/sentry/rules (the `AddRule` operationId).
+	AddRuleWithResponse(ctx context.Context, projectId openapi_types.UUID, body AddRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*AddRuleResponse, error)
+
+	// DeleteRuleWithResponse Delete Rule
+	//
+	// Deletes one of the project's own rules. Findings it already raised stay.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/projects/{project_id}/sentry/rules/{rule_id} (the `DeleteRule` operationId).
+	DeleteRuleWithResponse(ctx context.Context, projectId openapi_types.UUID, ruleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteRuleResponse, error)
+
+	// PressUnderAttackWithResponse Press Under Attack
+	//
+	// Says the project is under attack. Dekka's on-call engineer is paged and a support request opens with
+	// the project's open findings, where Dekka answers. Pressing it again within 30 minutes pages nobody twice.
+	// It needs a paid plan and a person signed in to the dashboard.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/projects/{project_id}/sentry/under-attack (the `PressUnderAttack` operationId).
+	PressUnderAttackWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PressUnderAttackResponse, error)
+
 	// ListServersWithResponse List Servers
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -41074,7 +43737,8 @@ type ClientWithResponsesInterface interface {
 
 	// ListProjectTokensWithResponse List Project Tokens
 	//
-	// Tokens that reach only this project, newest first, revoked ones included.
+	// Tokens that reach only this project, newest first, revoked ones included. A gateway key logged against
+	// the project reaches no management route, so it stays on the AI Gateway page and is left out here.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41378,7 +44042,9 @@ type ClientWithResponsesInterface interface {
 	// A link that reads (`GET`) or writes (`PUT`) one object until it
 	// expires, with no other credential. Anyone who has the link can use it, so
 	// give it the shortest life that does the job. A link to read an object
-	// that is not there is still made, and answers 404 when opened.
+	// that is not there is still made, and answers 404 when opened. On a plan
+	// without overage, a link to upload is refused with 403
+	// entitlement_exceeded once buckets hold the object storage it includes.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41390,7 +44056,9 @@ type ClientWithResponsesInterface interface {
 	// A link that reads (`GET`) or writes (`PUT`) one object until it
 	// expires, with no other credential. Anyone who has the link can use it, so
 	// give it the shortest life that does the job. A link to read an object
-	// that is not there is still made, and answers 404 when opened.
+	// that is not there is still made, and answers 404 when opened. On a plan
+	// without overage, a link to upload is refused with 403
+	// entitlement_exceeded once buckets hold the object storage it includes.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41729,6 +44397,10 @@ type ClientWithResponsesInterface interface {
 	// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
 	// when the old database doesn't allow replication. The old database keeps working throughout.
 	//
+	// With source upload, Dekka restores a dump file instead. The answer carries a link to PUT the file to, and
+	// POST .../import/{import_id}/start restores it in one transaction, so a file that fails leaves the database as
+	// it was.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
@@ -41739,6 +44411,10 @@ type ClientWithResponsesInterface interface {
 	// Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
 	// its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
 	// when the old database doesn't allow replication. The old database keeps working throughout.
+	//
+	// With source upload, Dekka restores a dump file instead. The answer carries a link to PUT the file to, and
+	// POST .../import/{import_id}/start restores it in one transaction, so a file that fails leaves the database as
+	// it was.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -41764,6 +44440,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/resources/{resource_id}/import/finish (the `FinishImport` operationId).
 	FinishImportWithResponse(ctx context.Context, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*FinishImportResponse, error)
+
+	// StartUploadWithResponse Start Upload
+	//
+	// Restores an uploaded dump file into this database, once the upload has finished.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/{resource_id}/import/{import_id}/start (the `StartUpload` operationId).
+	StartUploadWithResponse(ctx context.Context, resourceId openapi_types.UUID, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*StartUploadResponse, error)
 
 	// GetResourceLogsWithResponse Get Resource Logs
 	//
@@ -44887,6 +47572,281 @@ func (r DenyCliLoginResponse) ContentType() string {
 	return ""
 }
 
+type CheckTemplateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TemplateCheckOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CheckTemplateResponse) GetJSON200() *TemplateCheckOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r CheckTemplateResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r CheckTemplateResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r CheckTemplateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CheckTemplateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CheckTemplateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CheckTemplateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCommunityTemplateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommunityTemplateDetail
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCommunityTemplateResponse) GetJSON200() *CommunityTemplateDetail {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetCommunityTemplateResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetCommunityTemplateResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCommunityTemplateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCommunityTemplateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCommunityTemplateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCommunityTemplateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateCommunityTemplateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommunityTemplateDetail
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateCommunityTemplateResponse) GetJSON200() *CommunityTemplateDetail {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r UpdateCommunityTemplateResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r UpdateCommunityTemplateResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateCommunityTemplateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateCommunityTemplateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateCommunityTemplateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateCommunityTemplateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SubmitCommunityTemplateVersionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *CommunityTemplateDetail
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r SubmitCommunityTemplateVersionResponse) GetJSON201() *CommunityTemplateDetail {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r SubmitCommunityTemplateVersionResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r SubmitCommunityTemplateVersionResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r SubmitCommunityTemplateVersionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SubmitCommunityTemplateVersionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SubmitCommunityTemplateVersionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SubmitCommunityTemplateVersionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type WithdrawCommunityTemplateVersionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommunityTemplateDetail
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r WithdrawCommunityTemplateVersionResponse) GetJSON200() *CommunityTemplateDetail {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r WithdrawCommunityTemplateVersionResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r WithdrawCommunityTemplateVersionResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r WithdrawCommunityTemplateVersionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r WithdrawCommunityTemplateVersionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r WithdrawCommunityTemplateVersionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r WithdrawCommunityTemplateVersionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type TranslateComposeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -46468,6 +49428,61 @@ func (r ReadImportResponse) ContentType() string {
 	return ""
 }
 
+type ExportEnvironmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TemplateExportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ExportEnvironmentResponse) GetJSON200() *TemplateExportOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ExportEnvironmentResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ExportEnvironmentResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ExportEnvironmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportEnvironmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportEnvironmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportEnvironmentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PlanTemplateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -47176,6 +50191,54 @@ func (r DetectGithubSettingsResponse) ContentType() string {
 	return ""
 }
 
+type ReceiveGithubOrgEventResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ReceiveGithubOrgEventResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ReceiveGithubOrgEventResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ReceiveGithubOrgEventResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReceiveGithubOrgEventResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReceiveGithubOrgEventResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReceiveGithubOrgEventResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GithubSetupCallbackResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -47479,6 +50542,116 @@ func (r ReceiveGitPushResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ReceiveGitPushResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HumanChallengeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ChallengeOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HumanChallengeResponse) GetJSON200() *ChallengeOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r HumanChallengeResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r HumanChallengeResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r HumanChallengeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HumanChallengeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HumanChallengeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HumanChallengeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HumanVerifyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VerifyOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HumanVerifyResponse) GetJSON200() *VerifyOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r HumanVerifyResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r HumanVerifyResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r HumanVerifyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HumanVerifyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HumanVerifyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HumanVerifyResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -50613,6 +53786,171 @@ func (r ListUsageRecordsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListUsageRecordsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetStorageBreakdownResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *StorageBreakdownOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetStorageBreakdownResponse) GetJSON200() *StorageBreakdownOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r GetStorageBreakdownResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r GetStorageBreakdownResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r GetStorageBreakdownResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetStorageBreakdownResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetStorageBreakdownResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetStorageBreakdownResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListCommunityTemplatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]CommunityTemplateOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListCommunityTemplatesResponse) GetJSON200() *[]CommunityTemplateOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListCommunityTemplatesResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListCommunityTemplatesResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListCommunityTemplatesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListCommunityTemplatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListCommunityTemplatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListCommunityTemplatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SubmitCommunityTemplateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *CommunityTemplateDetail
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r SubmitCommunityTemplateResponse) GetJSON201() *CommunityTemplateDetail {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r SubmitCommunityTemplateResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r SubmitCommunityTemplateResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r SubmitCommunityTemplateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SubmitCommunityTemplateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SubmitCommunityTemplateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SubmitCommunityTemplateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -54406,6 +57744,274 @@ func (r MarkExpectedResponse) ContentType() string {
 	return ""
 }
 
+type MonthlyReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SentryReportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MonthlyReportResponse) GetJSON200() *SentryReportOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r MonthlyReportResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r MonthlyReportResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r MonthlyReportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MonthlyReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MonthlyReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MonthlyReportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListRulesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]CustomRuleOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListRulesResponse) GetJSON200() *[]CustomRuleOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListRulesResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListRulesResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListRulesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListRulesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListRulesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListRulesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AddRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *CustomRuleOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r AddRuleResponse) GetJSON201() *CustomRuleOut {
+	return r.JSON201
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r AddRuleResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r AddRuleResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r AddRuleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddRuleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r DeleteRuleResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r DeleteRuleResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteRuleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteRuleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PressUnderAttackResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UnderAttackOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PressUnderAttackResponse) GetJSON200() *UnderAttackOut {
+	return r.JSON200
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r PressUnderAttackResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r PressUnderAttackResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r PressUnderAttackResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PressUnderAttackResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PressUnderAttackResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PressUnderAttackResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListServersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -57473,6 +61079,61 @@ func (r FinishImportResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r FinishImportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StartUploadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ImportOut
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorEnvelope
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorEnvelope
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r StartUploadResponse) GetJSON202() *ImportOut {
+	return r.JSON202
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r StartUploadResponse) GetJSON4XX() *ErrorEnvelope {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r StartUploadResponse) GetJSON5XX() *ErrorEnvelope {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r StartUploadResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StartUploadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StartUploadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StartUploadResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -60853,7 +64514,7 @@ func (c *ClientWithResponses) CreateTranscriptionWithBodyWithResponse(ctx contex
 // CreateChatCompletionWithBodyWithResponse Create Chat Completion
 //
 // OpenAI-compatible chat completions. Set `model` to a catalogue id such as
-// openai/gpt-4.1-mini. With `stream: true` the reply is server-sent events
+// openai/gpt-6-luna. With `stream: true` the reply is server-sent events
 // ending in `data: [DONE]`, and the last chunk before it carries usage. The
 // response headers X-Dekka-Provider and X-Dekka-Model say what answered.
 //
@@ -60871,7 +64532,7 @@ func (c *ClientWithResponses) CreateChatCompletionWithBodyWithResponse(ctx conte
 // CreateChatCompletionWithResponse Create Chat Completion
 //
 // OpenAI-compatible chat completions. Set `model` to a catalogue id such as
-// openai/gpt-4.1-mini. With `stream: true` the reply is server-sent events
+// openai/gpt-6-luna. With `stream: true` the reply is server-sent events
 // ending in `data: [DONE]`, and the last chunk before it carries usage. The
 // response headers X-Dekka-Provider and X-Dekka-Model say what answered.
 //
@@ -60926,8 +64587,8 @@ func (c *ClientWithResponses) CreateImageWithResponse(ctx context.Context, body 
 //
 // OpenAI's model list: the available models this key's project may use,
 // then the organization's private inference endpoints as private/<slug>,
-// owned by `private`. Those are waitlisted and get a simulated reply
-// outside production.
+// owned by `private`. Those are on a waitlist, so a request to one answers
+// 503 endpoint_unavailable.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -61417,9 +65078,9 @@ func (c *ClientWithResponses) ValidateBlueprintWithResponse(ctx context.Context,
 
 // ListAiModelsWithResponse List Ai Models
 //
-// Every model in the catalogue at the providers' list prices in US
-// dollars, which are a snapshot to check before launch. Both providers
-// process requests in the United States, outside Ghana.
+// Every model in the catalogue at its provider's list prices in US
+// dollars. Each model's processing_region says where its provider processes
+// requests, all outside Ghana.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -61503,7 +65164,8 @@ func (c *ClientWithResponses) ServerCatalogWithResponse(ctx context.Context, req
 
 // ListTemplatesWithResponse List Templates
 //
-// Templates that can be planned into an environment, featured ones first. Public.
+// Templates that can be planned into an environment: Dekka's own and the community templates Dekka has
+// approved, which have `source` community and a `contributor`. Featured ones come first. Public.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -61745,6 +65407,136 @@ func (c *ClientWithResponses) DenyCliLoginWithResponse(ctx context.Context, user
 		return nil, err
 	}
 	return ParseDenyCliLoginResponse(rsp)
+}
+
+// CheckTemplateWithBodyWithResponse Check Template
+//
+// Checks a dekka.yaml against everything a community template must meet, without submitting it: the
+// blueprint validator, version 2 with a name and metadata, images with a fixed tag or digest, public images and
+// repositories, and secrets taken from inputs or generated. Each error has a path and a code, and a valid file
+// comes back with a preview of what it creates.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/community-templates/check (the `CheckTemplate` operationId).
+func (c *ClientWithResponses) CheckTemplateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CheckTemplateResponse, error) {
+	rsp, err := c.CheckTemplateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCheckTemplateResponse(rsp)
+}
+
+// CheckTemplateWithResponse Check Template
+//
+// Checks a dekka.yaml against everything a community template must meet, without submitting it: the
+// blueprint validator, version 2 with a name and metadata, images with a fixed tag or digest, public images and
+// repositories, and secrets taken from inputs or generated. Each error has a path and a code, and a valid file
+// comes back with a preview of what it creates.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/community-templates/check (the `CheckTemplate` operationId).
+func (c *ClientWithResponses) CheckTemplateWithResponse(ctx context.Context, body CheckTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*CheckTemplateResponse, error) {
+	rsp, err := c.CheckTemplate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCheckTemplateResponse(rsp)
+}
+
+// GetCommunityTemplateWithResponse Get Community Template
+//
+// One of your organisation's templates with every version and what the reviewer wrote.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/community-templates/{template_id} (the `GetCommunityTemplate` operationId).
+func (c *ClientWithResponses) GetCommunityTemplateWithResponse(ctx context.Context, templateId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetCommunityTemplateResponse, error) {
+	rsp, err := c.GetCommunityTemplate(ctx, templateId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCommunityTemplateResponse(rsp)
+}
+
+// UpdateCommunityTemplateWithBodyWithResponse Update Community Template
+//
+// Changes the name the template page credits, or links your post about it on the community blog. Both show
+// on the template page at once. A link anywhere but the community blog answers 422 invalid_blog_url.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/community-templates/{template_id} (the `UpdateCommunityTemplate` operationId).
+func (c *ClientWithResponses) UpdateCommunityTemplateWithBodyWithResponse(ctx context.Context, templateId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCommunityTemplateResponse, error) {
+	rsp, err := c.UpdateCommunityTemplateWithBody(ctx, templateId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateCommunityTemplateResponse(rsp)
+}
+
+// UpdateCommunityTemplateWithResponse Update Community Template
+//
+// Changes the name the template page credits, or links your post about it on the community blog. Both show
+// on the template page at once. A link anywhere but the community blog answers 422 invalid_blog_url.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/community-templates/{template_id} (the `UpdateCommunityTemplate` operationId).
+func (c *ClientWithResponses) UpdateCommunityTemplateWithResponse(ctx context.Context, templateId openapi_types.UUID, body UpdateCommunityTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCommunityTemplateResponse, error) {
+	rsp, err := c.UpdateCommunityTemplate(ctx, templateId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateCommunityTemplateResponse(rsp)
+}
+
+// SubmitCommunityTemplateVersionWithBodyWithResponse Submit Community Template Version
+//
+// Sends a new version of the template for review, with the same checks as a first submission. The live
+// version stays in the library until this one is approved, and a version still waiting is withdrawn.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/community-templates/{template_id}/versions (the `SubmitCommunityTemplateVersion` operationId).
+func (c *ClientWithResponses) SubmitCommunityTemplateVersionWithBodyWithResponse(ctx context.Context, templateId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitCommunityTemplateVersionResponse, error) {
+	rsp, err := c.SubmitCommunityTemplateVersionWithBody(ctx, templateId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubmitCommunityTemplateVersionResponse(rsp)
+}
+
+// SubmitCommunityTemplateVersionWithResponse Submit Community Template Version
+//
+// Sends a new version of the template for review, with the same checks as a first submission. The live
+// version stays in the library until this one is approved, and a version still waiting is withdrawn.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/community-templates/{template_id}/versions (the `SubmitCommunityTemplateVersion` operationId).
+func (c *ClientWithResponses) SubmitCommunityTemplateVersionWithResponse(ctx context.Context, templateId openapi_types.UUID, body SubmitCommunityTemplateVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitCommunityTemplateVersionResponse, error) {
+	rsp, err := c.SubmitCommunityTemplateVersion(ctx, templateId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubmitCommunityTemplateVersionResponse(rsp)
+}
+
+// WithdrawCommunityTemplateVersionWithResponse Withdraw Community Template Version
+//
+// Takes back a version that is waiting for review, which frees one of the organisation's open submissions.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/community-templates/{template_id}/versions/{version_id}/withdraw (the `WithdrawCommunityTemplateVersion` operationId).
+func (c *ClientWithResponses) WithdrawCommunityTemplateVersionWithResponse(ctx context.Context, templateId openapi_types.UUID, versionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*WithdrawCommunityTemplateVersionResponse, error) {
+	rsp, err := c.WithdrawCommunityTemplateVersion(ctx, templateId, versionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseWithdrawCommunityTemplateVersionResponse(rsp)
 }
 
 // TranslateComposeWithBodyWithResponse Translate Compose
@@ -62481,6 +66273,24 @@ func (c *ClientWithResponses) ReadImportWithResponse(ctx context.Context, enviro
 	return ParseReadImportResponse(rsp)
 }
 
+// ExportEnvironmentWithResponse Export Environment
+//
+// Writes the environment as a dekka.yaml version 2 draft to start a community template from: its resources,
+// specs, volumes, connections and variables. A secret's value is never exported. Each secret becomes an input
+// or a value Dekka generates, and `notes` lists those, the plain values to review and anything left out. The
+// draft's metadata is left for you to fill in, so it won't pass the check until you do.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/environments/{environment_id}/template-export (the `ExportEnvironment` operationId).
+func (c *ClientWithResponses) ExportEnvironmentWithResponse(ctx context.Context, environmentId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ExportEnvironmentResponse, error) {
+	rsp, err := c.ExportEnvironment(ctx, environmentId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportEnvironmentResponse(rsp)
+}
+
 // PlanTemplateWithBodyWithResponse Plan Template
 //
 // Plans a template into the environment as a changeset (source template)
@@ -62762,6 +66572,22 @@ func (c *ClientWithResponses) DetectGithubSettingsWithResponse(ctx context.Conte
 	return ParseDetectGithubSettingsResponse(rsp)
 }
 
+// ReceiveGithubOrgEventWithResponse Receive Github Org Event
+//
+// The dekka-cloud organisation's webhook, which tells Dekka Sentry about pushes, keys and members
+// (app/domains/sentry/control.py). Verified with X-Hub-Signature-256 against its own secret.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/github/org-events (the `ReceiveGithubOrgEvent` operationId).
+func (c *ClientWithResponses) ReceiveGithubOrgEventWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ReceiveGithubOrgEventResponse, error) {
+	rsp, err := c.ReceiveGithubOrgEvent(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReceiveGithubOrgEventResponse(rsp)
+}
+
 // GithubSetupCallbackWithResponse Github Setup Callback
 //
 // GitHub App installation callback (the app's Setup URL).
@@ -62850,6 +66676,70 @@ func (c *ClientWithResponses) ReceiveGitPushWithResponse(ctx context.Context, re
 		return nil, err
 	}
 	return ParseReceiveGitPushResponse(rsp)
+}
+
+// HumanChallengeWithBodyWithResponse Human Challenge
+//
+// A proof-of-work challenge for a form on the website, bound to the visitor's network for 20 minutes.
+// Scripts and agents use the API with a key instead, and never need one.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/human/challenge (the `HumanChallenge` operationId).
+func (c *ClientWithResponses) HumanChallengeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HumanChallengeResponse, error) {
+	rsp, err := c.HumanChallengeWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHumanChallengeResponse(rsp)
+}
+
+// HumanChallengeWithResponse Human Challenge
+//
+// A proof-of-work challenge for a form on the website, bound to the visitor's network for 20 minutes.
+// Scripts and agents use the API with a key instead, and never need one.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/human/challenge (the `HumanChallenge` operationId).
+func (c *ClientWithResponses) HumanChallengeWithResponse(ctx context.Context, body HumanChallengeJSONRequestBody, reqEditors ...RequestEditorFn) (*HumanChallengeResponse, error) {
+	rsp, err := c.HumanChallenge(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHumanChallengeResponse(rsp)
+}
+
+// HumanVerifyWithBodyWithResponse Human Verify
+//
+// Judges the browser from its solution and what the page saw. A human verdict carries a pass for 30 minutes,
+// which the website's forms need. A bot verdict names the API and the MCP server, where automation belongs.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/human/verify (the `HumanVerify` operationId).
+func (c *ClientWithResponses) HumanVerifyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HumanVerifyResponse, error) {
+	rsp, err := c.HumanVerifyWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHumanVerifyResponse(rsp)
+}
+
+// HumanVerifyWithResponse Human Verify
+//
+// Judges the browser from its solution and what the page saw. A human verdict carries a pass for 30 minutes,
+// which the website's forms need. A bot verdict names the API and the MCP server, where automation belongs.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/human/verify (the `HumanVerify` operationId).
+func (c *ClientWithResponses) HumanVerifyWithResponse(ctx context.Context, body HumanVerifyJSONRequestBody, reqEditors ...RequestEditorFn) (*HumanVerifyResponse, error) {
+	rsp, err := c.HumanVerify(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHumanVerifyResponse(rsp)
 }
 
 // TranslateImportWithBodyWithResponse Translate Import
@@ -63389,7 +67279,7 @@ func (c *ClientWithResponses) GetAiMetricsWithResponse(ctx context.Context, orgI
 
 // ListProviderKeysWithResponse List Provider Keys
 //
-// The org's own OpenAI and Anthropic keys, newest first, revoked ones included.
+// The organisation's own provider keys, newest first, revoked ones included.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -63405,8 +67295,8 @@ func (c *ClientWithResponses) ListProviderKeysWithResponse(ctx context.Context, 
 // CreateProviderKeyWithBodyWithResponse Create Provider Key
 //
 // Stores the key encrypted and replaces the provider's current key, if
-// any. OpenAI keys start with sk- and Anthropic keys with sk-ant-. Only the
-// last four characters are shown again.
+// any. A key with the wrong prefix for its provider answers 422
+// invalid_provider_key. Only the last four characters are shown again.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -63422,8 +67312,8 @@ func (c *ClientWithResponses) CreateProviderKeyWithBodyWithResponse(ctx context.
 // CreateProviderKeyWithResponse Create Provider Key
 //
 // Stores the key encrypted and replaces the provider's current key, if
-// any. OpenAI keys start with sk- and Anthropic keys with sk-ant-. Only the
-// last four characters are shown again.
+// any. A key with the wrong prefix for its provider answers 422
+// invalid_provider_key. Only the last four characters are shown again.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -64061,6 +67951,72 @@ func (c *ClientWithResponses) ListUsageRecordsWithResponse(ctx context.Context, 
 	return ParseListUsageRecordsResponse(rsp)
 }
 
+// GetStorageBreakdownWithResponse Get Storage Breakdown
+//
+// The databases and buckets that use the plan's PostgreSQL storage and object storage, largest first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/orgs/{org_id}/billing/usage/storage (the `GetStorageBreakdown` operationId).
+func (c *ClientWithResponses) GetStorageBreakdownWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetStorageBreakdownResponse, error) {
+	rsp, err := c.GetStorageBreakdown(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetStorageBreakdownResponse(rsp)
+}
+
+// ListCommunityTemplatesWithResponse List Community Templates
+//
+// The templates the organisation has submitted, most recently changed first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/orgs/{org_id}/community-templates (the `ListCommunityTemplates` operationId).
+func (c *ClientWithResponses) ListCommunityTemplatesWithResponse(ctx context.Context, orgId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListCommunityTemplatesResponse, error) {
+	rsp, err := c.ListCommunityTemplates(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListCommunityTemplatesResponse(rsp)
+}
+
+// SubmitCommunityTemplateWithBodyWithResponse Submit Community Template
+//
+// Submits a new template for review under the id in `slug`. It runs the same checks as
+// POST /v1/community-templates/check and answers 422 invalid_template with every error when one fails. An id the
+// library already has answers 409 template_id_taken, and an organisation with three submissions waiting answers
+// 409 submission_limit. Dekka's staff are told at once, and you get an email when it is reviewed.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/community-templates (the `SubmitCommunityTemplate` operationId).
+func (c *ClientWithResponses) SubmitCommunityTemplateWithBodyWithResponse(ctx context.Context, orgId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitCommunityTemplateResponse, error) {
+	rsp, err := c.SubmitCommunityTemplateWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubmitCommunityTemplateResponse(rsp)
+}
+
+// SubmitCommunityTemplateWithResponse Submit Community Template
+//
+// Submits a new template for review under the id in `slug`. It runs the same checks as
+// POST /v1/community-templates/check and answers 422 invalid_template with every error when one fails. An id the
+// library already has answers 409 template_id_taken, and an organisation with three submissions waiting answers
+// 409 submission_limit. Dekka's staff are told at once, and you get an email when it is reviewed.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/orgs/{org_id}/community-templates (the `SubmitCommunityTemplate` operationId).
+func (c *ClientWithResponses) SubmitCommunityTemplateWithResponse(ctx context.Context, orgId openapi_types.UUID, body SubmitCommunityTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitCommunityTemplateResponse, error) {
+	rsp, err := c.SubmitCommunityTemplate(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubmitCommunityTemplateResponse(rsp)
+}
+
 // KeepOrgWithResponse Keep Org
 //
 // Keeps an organization that was set to be deleted, and starts again what the request stopped.
@@ -64223,9 +68179,9 @@ func (c *ClientWithResponses) ListInferenceEndpointsWithResponse(ctx context.Con
 // CreateInferenceEndpointWithBodyWithResponse Create Inference Endpoint
 //
 // Create a private inference endpoint for an open-weights model. It is
-// waitlisted at once, because no GPU capacity is available yet. Outside
-// production the AI gateway answers `private/<name>` with a simulated
-// reply, so an app can be built against it now.
+// waitlisted at once, because no GPU capacity is available yet, and until it
+// runs the AI gateway answers `private/<name>` with 503
+// endpoint_unavailable.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -64241,9 +68197,9 @@ func (c *ClientWithResponses) CreateInferenceEndpointWithBodyWithResponse(ctx co
 // CreateInferenceEndpointWithResponse Create Inference Endpoint
 //
 // Create a private inference endpoint for an open-weights model. It is
-// waitlisted at once, because no GPU capacity is available yet. Outside
-// production the AI gateway answers `private/<name>` with a simulated
-// reply, so an app can be built against it now.
+// waitlisted at once, because no GPU capacity is available yet, and until it
+// runs the AI gateway answers `private/<name>` with 503
+// endpoint_unavailable.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -64730,7 +68686,7 @@ func (c *ClientWithResponses) UpdateProjectWithResponse(ctx context.Context, pro
 // GetAiPolicyWithResponse Get Ai Policy
 //
 // The project's routing rules. A project that never saved any allows every
-// available model from both providers, with no fallback and no cap.
+// available model from every provider, with no fallback and no cap.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -65481,6 +69437,104 @@ func (c *ClientWithResponses) MarkExpectedWithResponse(ctx context.Context, proj
 	return ParseMarkExpectedResponse(rsp)
 }
 
+// MonthlyReportWithResponse Monthly Report
+//
+// The month's evidence report: when Sentry watched the project, what it read, the findings first seen
+// that month with when each was raised, told and settled, and any lockdowns. Findings recorded in shadow
+// mode, when nobody was told, are left out.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{project_id}/sentry/report (the `MonthlyReport` operationId).
+func (c *ClientWithResponses) MonthlyReportWithResponse(ctx context.Context, projectId openapi_types.UUID, params *MonthlyReportParams, reqEditors ...RequestEditorFn) (*MonthlyReportResponse, error) {
+	rsp, err := c.MonthlyReport(ctx, projectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMonthlyReportResponse(rsp)
+}
+
+// ListRulesWithResponse List Rules
+//
+// The project's own rules, oldest first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{project_id}/sentry/rules (the `ListRules` operationId).
+func (c *ClientWithResponses) ListRulesWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListRulesResponse, error) {
+	rsp, err := c.ListRules(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListRulesResponse(rsp)
+}
+
+// AddRuleWithBodyWithResponse Add Rule
+//
+// Adds a rule of the project's own: when one source sends `count` requests matching the path and the
+// method within `window_seconds`, Sentry raises a finding at `severity` on the app that answered. A project
+// can have 20, and they need a plan that includes Dekka Sentry.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/sentry/rules (the `AddRule` operationId).
+func (c *ClientWithResponses) AddRuleWithBodyWithResponse(ctx context.Context, projectId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddRuleResponse, error) {
+	rsp, err := c.AddRuleWithBody(ctx, projectId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddRuleResponse(rsp)
+}
+
+// AddRuleWithResponse Add Rule
+//
+// Adds a rule of the project's own: when one source sends `count` requests matching the path and the
+// method within `window_seconds`, Sentry raises a finding at `severity` on the app that answered. A project
+// can have 20, and they need a plan that includes Dekka Sentry.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/sentry/rules (the `AddRule` operationId).
+func (c *ClientWithResponses) AddRuleWithResponse(ctx context.Context, projectId openapi_types.UUID, body AddRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*AddRuleResponse, error) {
+	rsp, err := c.AddRule(ctx, projectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddRuleResponse(rsp)
+}
+
+// DeleteRuleWithResponse Delete Rule
+//
+// Deletes one of the project's own rules. Findings it already raised stay.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/projects/{project_id}/sentry/rules/{rule_id} (the `DeleteRule` operationId).
+func (c *ClientWithResponses) DeleteRuleWithResponse(ctx context.Context, projectId openapi_types.UUID, ruleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteRuleResponse, error) {
+	rsp, err := c.DeleteRule(ctx, projectId, ruleId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteRuleResponse(rsp)
+}
+
+// PressUnderAttackWithResponse Press Under Attack
+//
+// Says the project is under attack. Dekka's on-call engineer is paged and a support request opens with
+// the project's open findings, where Dekka answers. Pressing it again within 30 minutes pages nobody twice.
+// It needs a paid plan and a person signed in to the dashboard.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/projects/{project_id}/sentry/under-attack (the `PressUnderAttack` operationId).
+func (c *ClientWithResponses) PressUnderAttackWithResponse(ctx context.Context, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PressUnderAttackResponse, error) {
+	rsp, err := c.PressUnderAttack(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePressUnderAttackResponse(rsp)
+}
+
 // ListServersWithResponse List Servers
 //
 // Returns a wrapper object for the known response body format(s).
@@ -65532,7 +69586,8 @@ func (c *ClientWithResponses) CreateServerWithResponse(ctx context.Context, proj
 
 // ListProjectTokensWithResponse List Project Tokens
 //
-// Tokens that reach only this project, newest first, revoked ones included.
+// Tokens that reach only this project, newest first, revoked ones included. A gateway key logged against
+// the project reaches no management route, so it stays on the AI Gateway page and is left out here.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -66016,7 +70071,9 @@ func (c *ClientWithResponses) RevokeBucketKeyWithResponse(ctx context.Context, r
 // A link that reads (`GET`) or writes (`PUT`) one object until it
 // expires, with no other credential. Anyone who has the link can use it, so
 // give it the shortest life that does the job. A link to read an object
-// that is not there is still made, and answers 404 when opened.
+// that is not there is still made, and answers 404 when opened. On a plan
+// without overage, a link to upload is refused with 403
+// entitlement_exceeded once buckets hold the object storage it includes.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66034,7 +70091,9 @@ func (c *ClientWithResponses) CreateBucketLinkWithBodyWithResponse(ctx context.C
 // A link that reads (`GET`) or writes (`PUT`) one object until it
 // expires, with no other credential. Anyone who has the link can use it, so
 // give it the shortest life that does the job. A link to read an object
-// that is not there is still made, and answers 404 when opened.
+// that is not there is still made, and answers 404 when opened. On a plan
+// without overage, a link to upload is refused with 403
+// entitlement_exceeded once buckets hold the object storage it includes.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66577,6 +70636,10 @@ func (c *ClientWithResponses) GetImportWithResponse(ctx context.Context, resourc
 // its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
 // when the old database doesn't allow replication. The old database keeps working throughout.
 //
+// With source upload, Dekka restores a dump file instead. The answer carries a link to PUT the file to, and
+// POST .../import/{import_id}/start restores it in one transaction, so a file that fails leaves the database as
+// it was.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/resources/{resource_id}/import (the `StartImport` operationId).
@@ -66593,6 +70656,10 @@ func (c *ClientWithResponses) StartImportWithBodyWithResponse(ctx context.Contex
 // Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies
 // its schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump
 // when the old database doesn't allow replication. The old database keeps working throughout.
+//
+// With source upload, Dekka restores a dump file instead. The answer carries a link to PUT the file to, and
+// POST .../import/{import_id}/start restores it in one transaction, so a file that fails leaves the database as
+// it was.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -66635,6 +70702,21 @@ func (c *ClientWithResponses) FinishImportWithResponse(ctx context.Context, reso
 		return nil, err
 	}
 	return ParseFinishImportResponse(rsp)
+}
+
+// StartUploadWithResponse Start Upload
+//
+// Restores an uploaded dump file into this database, once the upload has finished.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/{resource_id}/import/{import_id}/start (the `StartUpload` operationId).
+func (c *ClientWithResponses) StartUploadWithResponse(ctx context.Context, resourceId openapi_types.UUID, importId openapi_types.UUID, reqEditors ...RequestEditorFn) (*StartUploadResponse, error) {
+	rsp, err := c.StartUpload(ctx, resourceId, importId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStartUploadResponse(rsp)
 }
 
 // GetResourceLogsWithResponse Get Resource Logs
@@ -69593,6 +73675,206 @@ func ParseDenyCliLoginResponse(rsp *http.Response) (*DenyCliLoginResponse, error
 	return response, nil
 }
 
+// ParseCheckTemplateResponse parses an HTTP response from a CheckTemplateWithResponse call
+func ParseCheckTemplateResponse(rsp *http.Response) (*CheckTemplateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CheckTemplateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TemplateCheckOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCommunityTemplateResponse parses an HTTP response from a GetCommunityTemplateWithResponse call
+func ParseGetCommunityTemplateResponse(rsp *http.Response) (*GetCommunityTemplateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCommunityTemplateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommunityTemplateDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateCommunityTemplateResponse parses an HTTP response from a UpdateCommunityTemplateWithResponse call
+func ParseUpdateCommunityTemplateResponse(rsp *http.Response) (*UpdateCommunityTemplateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateCommunityTemplateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommunityTemplateDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSubmitCommunityTemplateVersionResponse parses an HTTP response from a SubmitCommunityTemplateVersionWithResponse call
+func ParseSubmitCommunityTemplateVersionResponse(rsp *http.Response) (*SubmitCommunityTemplateVersionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubmitCommunityTemplateVersionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CommunityTemplateDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseWithdrawCommunityTemplateVersionResponse parses an HTTP response from a WithdrawCommunityTemplateVersionWithResponse call
+func ParseWithdrawCommunityTemplateVersionResponse(rsp *http.Response) (*WithdrawCommunityTemplateVersionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &WithdrawCommunityTemplateVersionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommunityTemplateDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseTranslateComposeResponse parses an HTTP response from a TranslateComposeWithResponse call
 func ParseTranslateComposeResponse(rsp *http.Response) (*TranslateComposeResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -70742,6 +75024,46 @@ func ParseReadImportResponse(rsp *http.Response) (*ReadImportResponse, error) {
 	return response, nil
 }
 
+// ParseExportEnvironmentResponse parses an HTTP response from a ExportEnvironmentWithResponse call
+func ParseExportEnvironmentResponse(rsp *http.Response) (*ExportEnvironmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportEnvironmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TemplateExportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePlanTemplateResponse parses an HTTP response from a PlanTemplateWithResponse call
 func ParsePlanTemplateResponse(rsp *http.Response) (*PlanTemplateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -71258,6 +75580,42 @@ func ParseDetectGithubSettingsResponse(rsp *http.Response) (*DetectGithubSetting
 	return response, nil
 }
 
+// ParseReceiveGithubOrgEventResponse parses an HTTP response from a ReceiveGithubOrgEventWithResponse call
+func ParseReceiveGithubOrgEventResponse(rsp *http.Response) (*ReceiveGithubOrgEventResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReceiveGithubOrgEventResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGithubSetupCallbackResponse parses an HTTP response from a GithubSetupCallbackWithResponse call
 func ParseGithubSetupCallbackResponse(rsp *http.Response) (*GithubSetupCallbackResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -71462,6 +75820,86 @@ func ParseReceiveGitPushResponse(rsp *http.Response) (*ReceiveGitPushResponse, e
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest WebhookResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHumanChallengeResponse parses an HTTP response from a HumanChallengeWithResponse call
+func ParseHumanChallengeResponse(rsp *http.Response) (*HumanChallengeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HumanChallengeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChallengeOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHumanVerifyResponse parses an HTTP response from a HumanVerifyWithResponse call
+func ParseHumanVerifyResponse(rsp *http.Response) (*HumanVerifyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HumanVerifyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VerifyOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -73742,6 +78180,126 @@ func ParseListUsageRecordsResponse(rsp *http.Response) (*ListUsageRecordsRespons
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetStorageBreakdownResponse parses an HTTP response from a GetStorageBreakdownWithResponse call
+func ParseGetStorageBreakdownResponse(rsp *http.Response) (*GetStorageBreakdownResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetStorageBreakdownResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest StorageBreakdownOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListCommunityTemplatesResponse parses an HTTP response from a ListCommunityTemplatesWithResponse call
+func ParseListCommunityTemplatesResponse(rsp *http.Response) (*ListCommunityTemplatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListCommunityTemplatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []CommunityTemplateOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSubmitCommunityTemplateResponse parses an HTTP response from a SubmitCommunityTemplateWithResponse call
+func ParseSubmitCommunityTemplateResponse(rsp *http.Response) (*SubmitCommunityTemplateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubmitCommunityTemplateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CommunityTemplateDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
 		var dest ErrorEnvelope
@@ -76523,6 +81081,202 @@ func ParseMarkExpectedResponse(rsp *http.Response) (*MarkExpectedResponse, error
 	return response, nil
 }
 
+// ParseMonthlyReportResponse parses an HTTP response from a MonthlyReportWithResponse call
+func ParseMonthlyReportResponse(rsp *http.Response) (*MonthlyReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MonthlyReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SentryReportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListRulesResponse parses an HTTP response from a ListRulesWithResponse call
+func ParseListRulesResponse(rsp *http.Response) (*ListRulesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListRulesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []CustomRuleOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAddRuleResponse parses an HTTP response from a AddRuleWithResponse call
+func ParseAddRuleResponse(rsp *http.Response) (*AddRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CustomRuleOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteRuleResponse parses an HTTP response from a DeleteRuleWithResponse call
+func ParseDeleteRuleResponse(rsp *http.Response) (*DeleteRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePressUnderAttackResponse parses an HTTP response from a PressUnderAttackWithResponse call
+func ParsePressUnderAttackResponse(rsp *http.Response) (*PressUnderAttackResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PressUnderAttackResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UnderAttackOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListServersResponse parses an HTTP response from a ListServersWithResponse call
 func ParseListServersResponse(rsp *http.Response) (*ListServersResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -78731,6 +83485,46 @@ func ParseFinishImportResponse(rsp *http.Response) (*FinishImportResponse, error
 	}
 
 	response := &FinishImportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ImportOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStartUploadResponse parses an HTTP response from a StartUploadWithResponse call
+func ParseStartUploadResponse(rsp *http.Response) (*StartUploadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartUploadResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
