@@ -146,7 +146,7 @@
           "auth"
         ],
         "summary": "Start Email Sign In",
-        "description": "Emails a link to `WEB_URL/magic?token=\u2026`, with `&next=\u2026` when `next` is a\npath on this site. For an existing account the link signs in; otherwise it\ncreates the account (with `name`, if given) when opened. The response is always 202 `{\"sent\": true}`, so it does not\nreveal whether an account exists.",
+        "description": "Emails a link to `WEB_URL/magic?token=…`, with `&next=…` when `next` is a\npath on this site. For an existing account the link signs in; otherwise it\ncreates the account (with `name`, if given) when opened. The response is always 202 `{\"sent\": true}`, so it does not\nreveal whether an account exists.",
         "operationId": "start_email_sign_in",
         "requestBody": {
           "content": {
@@ -1543,7 +1543,7 @@
           "team"
         ],
         "summary": "Create Org Invitation",
-        "description": "Emails a link to WEB_URL/invite?token=\u2026 that works once for seven days.\nOnly owners may invite owners (403 owner_required). Refused with 409\nalready_member or invitation_exists, and with 403 entitlement_exceeded\n(team_members) when members plus open invitations would pass the plan.",
+        "description": "Emails a link to WEB_URL/invite?token=… that works once for seven days.\nOnly owners may invite owners (403 owner_required). Refused with 409\nalready_member or invitation_exists, and with 403 entitlement_exceeded\n(team_members) when members plus open invitations would pass the plan.",
         "operationId": "create_org_invitation",
         "parameters": [
           {
@@ -2053,7 +2053,7 @@
           "api-keys"
         ],
         "summary": "List Project Tokens",
-        "description": "Tokens that reach only this project, newest first, revoked ones included.",
+        "description": "Tokens that reach only this project, newest first, revoked ones included. A gateway key logged against\nthe project reaches no management route, so it stays on the AI Gateway page and is left out here.",
         "operationId": "list_project_tokens",
         "parameters": [
           {
@@ -2736,6 +2736,110 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AnnouncementOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/human/challenge": {
+      "post": {
+        "tags": [
+          "human check"
+        ],
+        "summary": "Human Challenge",
+        "description": "A proof-of-work challenge for a form on the website, bound to the visitor's network for 20 minutes.\nScripts and agents use the API with a key instead, and never need one.",
+        "operationId": "human_challenge",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChallengeOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/human/verify": {
+      "post": {
+        "tags": [
+          "human check"
+        ],
+        "summary": "Human Verify",
+        "description": "Judges the browser from its solution and what the page saw. A human verdict carries a pass for 30 minutes,\nwhich the website's forms need. A bot verdict names the API and the MCP server, where automation belongs.",
+        "operationId": "human_verify",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyOut"
                 }
               }
             }
@@ -4327,6 +4431,310 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/sentry/under-attack": {
+      "post": {
+        "tags": [
+          "sentry"
+        ],
+        "summary": "Press Under Attack",
+        "description": "Says the project is under attack. Dekka's on-call engineer is paged and a support request opens with\nthe project's open findings, where Dekka answers. Pressing it again within 30 minutes pages nobody twice.\nIt needs a paid plan and a person signed in to the dashboard.",
+        "operationId": "press_under_attack",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnderAttackOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/sentry/report": {
+      "get": {
+        "tags": [
+          "sentry"
+        ],
+        "summary": "Monthly Report",
+        "description": "The month's evidence report: when Sentry watched the project, what it read, the findings first seen\nthat month with when each was raised, told and settled, and any lockdowns. Findings recorded in shadow\nmode, when nobody was told, are left out.",
+        "operationId": "monthly_report",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "As 2026-12. This month if left out.",
+              "title": "Month"
+            },
+            "description": "As 2026-12. This month if left out."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SentryReportOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/sentry/rules": {
+      "get": {
+        "tags": [
+          "sentry"
+        ],
+        "summary": "List Rules",
+        "description": "The project's own rules, oldest first.",
+        "operationId": "list_rules",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CustomRuleOut"
+                  },
+                  "title": "Response List Rules"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "sentry"
+        ],
+        "summary": "Add Rule",
+        "description": "Adds a rule of the project's own: when one source sends `count` requests matching the path and the\nmethod within `window_seconds`, Sentry raises a finding at `severity` on the app that answered. A project\ncan have 20, and they need a plan that includes Dekka Sentry.",
+        "operationId": "add_rule",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomRuleIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomRuleOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/sentry/rules/{rule_id}": {
+      "delete": {
+        "tags": [
+          "sentry"
+        ],
+        "summary": "Delete Rule",
+        "description": "Deletes one of the project's own rules. Findings it already raised stay.",
+        "operationId": "delete_rule",
+        "parameters": [
+          {
+            "name": "rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Rule Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
           },
           "4XX": {
             "description": "Client error",
@@ -7239,7 +7647,7 @@
           "blueprints"
         ],
         "summary": "List Templates",
-        "description": "Templates that can be planned into an environment, featured ones first. Public.",
+        "description": "Templates that can be planned into an environment: Dekka's own and the community templates Dekka has\napproved, which have `source` community and a `contributor`. Featured ones come first. Public.",
         "operationId": "list_templates",
         "parameters": [
           {
@@ -7897,13 +8305,483 @@
         }
       }
     },
+    "/v1/community-templates/check": {
+      "post": {
+        "tags": [
+          "community templates"
+        ],
+        "summary": "Check Template",
+        "description": "Checks a dekka.yaml against everything a community template must meet, without submitting it: the\nblueprint validator, version 2 with a name and metadata, images with a fixed tag or digest, public images and\nrepositories, and secrets taken from inputs or generated. Each error has a path and a code, and a valid file\ncomes back with a preview of what it creates.",
+        "operationId": "check_template",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateContentIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateCheckOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/environments/{environment_id}/template-export": {
+      "post": {
+        "tags": [
+          "community templates"
+        ],
+        "summary": "Export Environment",
+        "description": "Writes the environment as a dekka.yaml version 2 draft to start a community template from: its resources,\nspecs, volumes, connections and variables. A secret's value is never exported. Each secret becomes an input\nor a value Dekka generates, and `notes` lists those, the plain values to review and anything left out. The\ndraft's metadata is left for you to fill in, so it won't pass the check until you do.",
+        "operationId": "export_environment",
+        "parameters": [
+          {
+            "name": "environment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Environment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateExportOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/orgs/{org_id}/community-templates": {
+      "get": {
+        "tags": [
+          "community templates"
+        ],
+        "summary": "List Community Templates",
+        "description": "The templates the organisation has submitted, most recently changed first.",
+        "operationId": "list_community_templates",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Org Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CommunityTemplateOut"
+                  },
+                  "title": "Response List Community Templates"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "community templates"
+        ],
+        "summary": "Submit Community Template",
+        "description": "Submits a new template for review under the id in `slug`. It runs the same checks as\nPOST /v1/community-templates/check and answers 422 invalid_template with every error when one fails. An id the\nlibrary already has answers 409 template_id_taken, and an organisation with three submissions waiting answers\n409 submission_limit. Dekka's staff are told at once, and you get an email when it is reviewed.",
+        "operationId": "submit_community_template",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Org Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitTemplateIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityTemplateDetail"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/community-templates/{template_id}": {
+      "get": {
+        "tags": [
+          "community templates"
+        ],
+        "summary": "Get Community Template",
+        "description": "One of your organisation's templates with every version and what the reviewer wrote.",
+        "operationId": "get_community_template",
+        "parameters": [
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Template Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityTemplateDetail"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "community templates"
+        ],
+        "summary": "Update Community Template",
+        "description": "Changes the name the template page credits, or links your post about it on the community blog. Both show\non the template page at once. A link anywhere but the community blog answers 422 invalid_blog_url.",
+        "operationId": "update_community_template",
+        "parameters": [
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Template Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTemplateIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityTemplateDetail"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/community-templates/{template_id}/versions": {
+      "post": {
+        "tags": [
+          "community templates"
+        ],
+        "summary": "Submit Community Template Version",
+        "description": "Sends a new version of the template for review, with the same checks as a first submission. The live\nversion stays in the library until this one is approved, and a version still waiting is withdrawn.",
+        "operationId": "submit_community_template_version",
+        "parameters": [
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Template Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateContentIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityTemplateDetail"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/community-templates/{template_id}/versions/{version_id}/withdraw": {
+      "post": {
+        "tags": [
+          "community templates"
+        ],
+        "summary": "Withdraw Community Template Version",
+        "description": "Takes back a version that is waiting for review, which frees one of the organisation's open submissions.",
+        "operationId": "withdraw_community_template_version",
+        "parameters": [
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Template Id"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Version Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityTemplateDetail"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/resources/{resource_id}/import": {
       "post": {
         "tags": [
           "imports"
         ],
         "summary": "Start Import",
-        "description": "Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies\nits schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump\nwhen the old database doesn't allow replication. The old database keeps working throughout.",
+        "description": "Starts copying another platform's Postgres database into this one. Dekka checks the old database, copies\nits schema, then copies its data and keeps it up to date by logical replication, or copies it once by a dump\nwhen the old database doesn't allow replication. The old database keeps working throughout.\n\nWith source upload, Dekka restores a dump file instead. The answer carries a link to PUT the file to, and\nPOST .../import/{import_id}/start restores it in one transaction, so a file that fails leaves the database as\nit was.",
         "operationId": "start_import",
         "parameters": [
           {
@@ -7994,6 +8872,70 @@
                     }
                   ],
                   "title": "Response Get Import"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/resources/{resource_id}/import/{import_id}/start": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Start Upload",
+        "description": "Restores an uploaded dump file into this database, once the upload has finished.",
+        "operationId": "start_upload",
+        "parameters": [
+          {
+            "name": "resource_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resource Id"
+            }
+          },
+          {
+            "name": "import_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Import Id"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportOut"
                 }
               }
             }
@@ -10861,7 +11803,7 @@
           "gpu"
         ],
         "summary": "Create Inference Endpoint",
-        "description": "Create a private inference endpoint for an open-weights model. It is\nwaitlisted at once, because no GPU capacity is available yet. Outside\nproduction the AI gateway answers `private/<name>` with a simulated\nreply, so an app can be built against it now.",
+        "description": "Create a private inference endpoint for an open-weights model. It is\nwaitlisted at once, because no GPU capacity is available yet, and until it\nruns the AI gateway answers `private/<name>` with 503\nendpoint_unavailable.",
         "operationId": "create_inference_endpoint",
         "parameters": [
           {
@@ -12440,7 +13382,7 @@
           "object storage"
         ],
         "summary": "Create Bucket Link",
-        "description": "A link that reads (`GET`) or writes (`PUT`) one object until it\nexpires, with no other credential. Anyone who has the link can use it, so\ngive it the shortest life that does the job. A link to read an object\nthat is not there is still made, and answers 404 when opened.",
+        "description": "A link that reads (`GET`) or writes (`PUT`) one object until it\nexpires, with no other credential. Anyone who has the link can use it, so\ngive it the shortest life that does the job. A link to read an object\nthat is not there is still made, and answers 404 when opened. On a plan\nwithout overage, a link to upload is refused with 403\nentitlement_exceeded once buckets hold the object storage it includes.",
         "operationId": "create_bucket_link",
         "parameters": [
           {
@@ -14892,6 +15834,41 @@
         }
       }
     },
+    "/v1/github/org-events": {
+      "post": {
+        "tags": [
+          "github"
+        ],
+        "summary": "Receive Github Org Event",
+        "description": "The dekka-cloud organisation's webhook, which tells Dekka Sentry about pushes, keys and members\n(app/domains/sentry/control.py). Verified with X-Hub-Signature-256 against its own secret.",
+        "operationId": "receive_github_org_event",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/dev/github/simulate-push": {
       "post": {
         "tags": [
@@ -17158,6 +18135,60 @@
         }
       }
     },
+    "/v1/orgs/{org_id}/billing/usage/storage": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Get Storage Breakdown",
+        "description": "The databases and buckets that use the plan's PostgreSQL storage and object storage, largest first.",
+        "operationId": "get_storage_breakdown",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Org Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorageBreakdownOut"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/orgs/{org_id}/billing/usage/records": {
       "get": {
         "tags": [
@@ -18078,7 +19109,7 @@
           "ai"
         ],
         "summary": "List Ai Models",
-        "description": "Every model in the catalogue at the providers' list prices in US\ndollars, which are a snapshot to check before launch. Both providers\nprocess requests in the United States, outside Ghana.",
+        "description": "Every model in the catalogue at its provider's list prices in US\ndollars. Each model's processing_region says where its provider processes\nrequests, all outside Ghana.",
         "operationId": "list_ai_models",
         "responses": {
           "200": {
@@ -18124,7 +19155,7 @@
           "ai"
         ],
         "summary": "List Provider Keys",
-        "description": "The org's own OpenAI and Anthropic keys, newest first, revoked ones included.",
+        "description": "The organisation's own provider keys, newest first, revoked ones included.",
         "operationId": "list_provider_keys",
         "parameters": [
           {
@@ -18180,7 +19211,7 @@
           "ai"
         ],
         "summary": "Create Provider Key",
-        "description": "Stores the key encrypted and replaces the provider's current key, if\nany. OpenAI keys start with sk- and Anthropic keys with sk-ant-. Only the\nlast four characters are shown again.",
+        "description": "Stores the key encrypted and replaces the provider's current key, if\nany. A key with the wrong prefix for its provider answers 422\ninvalid_provider_key. Only the last four characters are shown again.",
         "operationId": "create_provider_key",
         "parameters": [
           {
@@ -18290,7 +19321,7 @@
           "ai"
         ],
         "summary": "Get Ai Policy",
-        "description": "The project's routing rules. A project that never saved any allows every\navailable model from both providers, with no fallback and no cap.",
+        "description": "The project's routing rules. A project that never saved any allows every\navailable model from every provider, with no fallback and no cap.",
         "operationId": "get_ai_policy",
         "parameters": [
           {
@@ -18823,7 +19854,7 @@
           "ai-gateway"
         ],
         "summary": "List Gateway Models",
-        "description": "OpenAI's model list: the available models this key's project may use,\nthen the organization's private inference endpoints as private/<slug>,\nowned by `private`. Those are waitlisted and get a simulated reply\noutside production.",
+        "description": "OpenAI's model list: the available models this key's project may use,\nthen the organization's private inference endpoints as private/<slug>,\nowned by `private`. Those are on a waitlist, so a request to one answers\n503 endpoint_unavailable.",
         "operationId": "list_gateway_models",
         "responses": {
           "200": {
@@ -18865,7 +19896,7 @@
           "ai-gateway"
         ],
         "summary": "Create Chat Completion",
-        "description": "OpenAI-compatible chat completions. Set `model` to a catalogue id such as\nopenai/gpt-4.1-mini. With `stream: true` the reply is server-sent events\nending in `data: [DONE]`, and the last chunk before it carries usage. The\nresponse headers X-Dekka-Provider and X-Dekka-Model say what answered.",
+        "description": "OpenAI-compatible chat completions. Set `model` to a catalogue id such as\nopenai/gpt-6-luna. With `stream: true` the reply is server-sent events\nending in `data: [DONE]`, and the last chunk before it carries usage. The\nresponse headers X-Dekka-Provider and X-Dekka-Model say what answered.",
         "operationId": "create_chat_completion",
         "requestBody": {
           "content": {
@@ -23176,6 +24207,61 @@
         ],
         "title": "CertificateStatus"
       },
+      "ChallengeIn": {
+        "properties": {
+          "retry": {
+            "type": "boolean",
+            "title": "Retry",
+            "description": "A second check after an unsure verdict, with harder work",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "ChallengeIn"
+      },
+      "ChallengeOut": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "report",
+              "enforce"
+            ],
+            "title": "Mode",
+            "description": "off means the website's forms need no check"
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Challenge",
+            "description": "Find a nonce whose SHA-256 of `challenge:nonce` …"
+          },
+          "bits": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bits",
+            "description": "… starts with this many zero bits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "ChallengeOut"
+      },
       "ChangeAction": {
         "type": "string",
         "enum": [
@@ -23918,6 +25004,205 @@
           "device_code"
         ],
         "title": "CollectCliLoginRequest"
+      },
+      "CommunityTemplateDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug",
+            "description": "The id the catalogue lists it under"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The name in its latest version"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organization Id"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "blog_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blog Url"
+          },
+          "featured": {
+            "type": "boolean",
+            "title": "Featured"
+          },
+          "live": {
+            "type": "boolean",
+            "title": "Live",
+            "description": "Whether a version is in the library now"
+          },
+          "unpublished": {
+            "type": "boolean",
+            "title": "Unpublished",
+            "description": "Whether Dekka took it out of the library"
+          },
+          "latest_status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "changes_requested",
+              "approved",
+              "rejected",
+              "withdrawn",
+              "replaced"
+            ],
+            "title": "Latest Status",
+            "description": "The status of the newest version submitted"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateVersionOut"
+            },
+            "type": "array",
+            "title": "Versions",
+            "description": "Newest first"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content",
+            "description": "The newest version's dekka.yaml"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "organization_id",
+          "display_name",
+          "blog_url",
+          "featured",
+          "live",
+          "unpublished",
+          "latest_status",
+          "created_at",
+          "updated_at",
+          "versions",
+          "content"
+        ],
+        "title": "CommunityTemplateDetail"
+      },
+      "CommunityTemplateOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug",
+            "description": "The id the catalogue lists it under"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The name in its latest version"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organization Id"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "blog_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blog Url"
+          },
+          "featured": {
+            "type": "boolean",
+            "title": "Featured"
+          },
+          "live": {
+            "type": "boolean",
+            "title": "Live",
+            "description": "Whether a version is in the library now"
+          },
+          "unpublished": {
+            "type": "boolean",
+            "title": "Unpublished",
+            "description": "Whether Dekka took it out of the library"
+          },
+          "latest_status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "changes_requested",
+              "approved",
+              "rejected",
+              "withdrawn",
+              "replaced"
+            ],
+            "title": "Latest Status",
+            "description": "The status of the newest version submitted"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "organization_id",
+          "display_name",
+          "blog_url",
+          "featured",
+          "live",
+          "unpublished",
+          "latest_status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "CommunityTemplateOut"
       },
       "ComposeFileTranslation": {
         "properties": {
@@ -25350,6 +26635,25 @@
             "type": "boolean",
             "title": "Enabled",
             "default": true
+          },
+          "format": {
+            "$ref": "#/components/schemas/WebhookFormat",
+            "description": "`dekka` sends signed JSON. `slack` posts a one-line message to a channel's incoming webhook, and `buzz` posts `{\"text\": ...}` to a Buzz workflow's webhook trigger.",
+            "default": "dekka"
+          },
+          "secret": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "minLength": 8
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secret",
+            "description": "For `buzz` only, and required there: the secret Buzz showed for the workflow's webhook trigger. It is sent as `x-webhook-secret` and never shown again."
           }
         },
         "type": "object",
@@ -25585,6 +26889,152 @@
           "csrf_token"
         ],
         "title": "CsrfResponse"
+      },
+      "CustomRuleIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Name",
+            "description": "What the finding is called, as in Too many orders."
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^/",
+            "title": "Path",
+            "description": "The path to count, starting with /. A * stands for any run of characters, as in /api/orders/*."
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "ANY",
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE",
+              "HEAD",
+              "OPTIONS"
+            ],
+            "title": "Method",
+            "default": "ANY"
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 2.0,
+            "title": "Count",
+            "description": "How many matching requests from one source raise the finding."
+          },
+          "window_seconds": {
+            "type": "integer",
+            "maximum": 3600.0,
+            "minimum": 60.0,
+            "title": "Window Seconds",
+            "description": "Within how long, from one minute to an hour."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "notice",
+              "warning",
+              "serious"
+            ],
+            "title": "Severity",
+            "description": "A serious finding emails and alerts at once, as Sentry's own do.",
+            "default": "warning"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "path",
+          "count",
+          "window_seconds"
+        ],
+        "title": "CustomRuleIn"
+      },
+      "CustomRuleOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Name",
+            "description": "What the finding is called, as in Too many orders."
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^/",
+            "title": "Path",
+            "description": "The path to count, starting with /. A * stands for any run of characters, as in /api/orders/*."
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "ANY",
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE",
+              "HEAD",
+              "OPTIONS"
+            ],
+            "title": "Method",
+            "default": "ANY"
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 2.0,
+            "title": "Count",
+            "description": "How many matching requests from one source raise the finding."
+          },
+          "window_seconds": {
+            "type": "integer",
+            "maximum": 3600.0,
+            "minimum": 60.0,
+            "title": "Window Seconds",
+            "description": "Within how long, from one minute to an hour."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "notice",
+              "warning",
+              "serious"
+            ],
+            "title": "Severity",
+            "description": "A serious finding emails and alerts at once, as Sentry's own do.",
+            "default": "warning"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "path",
+          "count",
+          "window_seconds",
+          "id",
+          "created_at"
+        ],
+        "title": "CustomRuleOut"
       },
       "DailyCount": {
         "properties": {
@@ -26917,6 +28367,19 @@
             ],
             "title": "Website",
             "description": "Honeypot. Leave empty; real people never see this field."
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source",
+            "description": "Where the applicant came from, from the utm_source of the link they followed. A value that isn't a short slug of letters, digits and dashes is dropped rather than refused."
           }
         },
         "type": "object",
@@ -27234,6 +28697,18 @@
             ],
             "title": "Sentry",
             "description": "Whether a project can turn Dekka Sentry on. A plan version that says nothing includes it when the plan is paid for, so subscriptions that began before Sentry have it too."
+          },
+          "postgres_tiers": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Postgres Tiers",
+            "description": "Whether a database can be put on a PostgreSQL tier, which is billed on its own and takes nothing from postgres_mib. A plan version that says nothing allows it when the plan is paid for."
           },
           "team_members": {
             "anyOf": [
@@ -28835,11 +30310,12 @@
           "source": {
             "type": "string",
             "title": "Source",
-            "description": "Where the data comes from, without the password"
+            "description": "Where the data comes from, without the password, or the uploaded file's name"
           },
           "phase": {
             "type": "string",
             "enum": [
+              "uploading",
               "starting",
               "checking",
               "copying",
@@ -28858,7 +30334,8 @@
                 "type": "string",
                 "enum": [
                   "replication",
-                  "dump"
+                  "dump",
+                  "upload"
                 ]
               },
               {
@@ -28927,6 +30404,17 @@
             "type": "boolean",
             "title": "Ready To Switch",
             "description": "Whether the copy has caught up enough to switch over"
+          },
+          "upload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UploadLink"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where to PUT the dump file, only in the answer that starts an upload"
           },
           "created_at": {
             "type": "string",
@@ -29051,10 +30539,27 @@
       },
       "ImportStart": {
         "properties": {
-          "source_url": {
+          "source": {
             "type": "string",
-            "maxLength": 2000,
-            "minLength": 12,
+            "enum": [
+              "connection",
+              "upload"
+            ],
+            "title": "Source",
+            "description": "connection copies from another database's connection string. upload restores a dump file: the answer carries a link to send it to, and POST .../import/{import_id}/start restores it once it is there.",
+            "default": "connection"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 12
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Source Url",
             "description": "The old database's connection string, such as postgres://user:password@host:5432/db. Dekka holds it only until the import ends and never shows it again."
           },
@@ -29071,6 +30576,32 @@
             "title": "Publication",
             "description": "A publication you made on the old database. Left out, Dekka makes one for all tables."
           },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filename",
+            "description": "For an upload, the dump file's name: a .dump made by pg_dump -Fc, or a .sql file, either of them gzipped"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes",
+            "description": "For an upload, the file's size in bytes"
+          },
           "confirm": {
             "type": "string",
             "title": "Confirm",
@@ -29079,7 +30610,6 @@
         },
         "type": "object",
         "required": [
-          "source_url",
           "confirm"
         ],
         "title": "ImportStart"
@@ -31068,7 +32598,8 @@
           "veil_nano_hours",
           "veil_deep_hours",
           "veil_nano_scans",
-          "veil_deep_scans"
+          "veil_deep_scans",
+          "postgres_hours"
         ],
         "title": "Meter"
       },
@@ -33166,6 +34697,7 @@
                 "pg_stat_statements",
                 "pg_trgm",
                 "pgcrypto",
+                "postgis",
                 "unaccent",
                 "uuid-ossp",
                 "vector"
@@ -33174,7 +34706,7 @@
             "type": "array",
             "maxItems": 32,
             "title": "Extensions",
-            "description": "Extensions Dekka installs in the database. Taking one off the list drops it, which the database refuses while something still uses it. Turning pg_stat_statements on or off restarts the database"
+            "description": "Extensions Dekka installs in the database. Taking one off the list drops it, which the database refuses while something still uses it. Turning pg_stat_statements on or off restarts the database, and so does turning postgis on for the first time"
           }
         },
         "additionalProperties": false,
@@ -34809,6 +36341,96 @@
         ],
         "title": "RepoOut"
       },
+      "ReportFinding": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "expected",
+              "closed"
+            ],
+            "title": "Status"
+          },
+          "first_seen": {
+            "type": "string",
+            "format": "date-time",
+            "title": "First Seen"
+          },
+          "alerted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alerted At",
+            "description": "When people were told, for a serious finding."
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At",
+            "description": "When it was marked expected or closed."
+          },
+          "settled_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "member",
+                  "sentry"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settled By",
+            "description": "Who settled it: a member, or Sentry itself after a day with nothing new."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "severity",
+          "service",
+          "status",
+          "first_seen",
+          "alerted_at",
+          "resolved_at",
+          "settled_by"
+        ],
+        "title": "ReportFinding"
+      },
       "ReportIn": {
         "properties": {
           "version": {
@@ -34898,6 +36520,59 @@
         ],
         "title": "ReportItem"
       },
+      "ReportLockdown": {
+        "properties": {
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "lifted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lifted At"
+          },
+          "by_dekka": {
+            "type": "boolean",
+            "title": "By Dekka",
+            "description": "True when Dekka's team started it."
+          }
+        },
+        "type": "object",
+        "required": [
+          "started_at",
+          "lifted_at",
+          "by_dekka"
+        ],
+        "title": "ReportLockdown"
+      },
+      "ReportPeriod": {
+        "properties": {
+          "started": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started"
+          },
+          "ended": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ended"
+          }
+        },
+        "type": "object",
+        "required": [
+          "started",
+          "ended"
+        ],
+        "title": "ReportPeriod"
+      },
       "ReportSection": {
         "properties": {
           "title": {
@@ -34934,6 +36609,24 @@
           "title"
         ],
         "title": "ReportSection"
+      },
+      "ReportService": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "kind"
+        ],
+        "title": "ReportService"
       },
       "ReportTable": {
         "properties": {
@@ -35858,6 +37551,125 @@
         ],
         "title": "SentryOut"
       },
+      "SentryReportOut": {
+        "properties": {
+          "project": {
+            "type": "string",
+            "title": "Project"
+          },
+          "organization": {
+            "type": "string",
+            "title": "Organization"
+          },
+          "month": {
+            "type": "string",
+            "title": "Month",
+            "description": "The month the report covers, as 2026-12."
+          },
+          "starts": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts"
+          },
+          "ends": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends",
+            "description": "The end of the month, or now for the current month."
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "watched": {
+            "items": {
+              "$ref": "#/components/schemas/ReportPeriod"
+            },
+            "type": "array",
+            "title": "Watched",
+            "description": "When Dekka Sentry was on during the month."
+          },
+          "watched_share": {
+            "type": "number",
+            "title": "Watched Share",
+            "description": "The share of the month Sentry was on, from 0 to 1."
+          },
+          "services": {
+            "items": {
+              "$ref": "#/components/schemas/ReportService"
+            },
+            "type": "array",
+            "title": "Services",
+            "description": "The services Sentry read during the month."
+          },
+          "custom_rules": {
+            "type": "integer",
+            "title": "Custom Rules"
+          },
+          "findings_by_level": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Findings By Level"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/ReportFinding"
+            },
+            "type": "array",
+            "title": "Findings",
+            "description": "Findings first seen during the month, oldest first."
+          },
+          "median_hours_to_resolve": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Median Hours To Resolve",
+            "description": "For each level, the median hours from first seen to a member marking it expected or closed."
+          },
+          "open_at_end": {
+            "type": "integer",
+            "title": "Open At End",
+            "description": "Findings from the month still open at its end."
+          },
+          "lockdowns": {
+            "items": {
+              "$ref": "#/components/schemas/ReportLockdown"
+            },
+            "type": "array",
+            "title": "Lockdowns"
+          }
+        },
+        "type": "object",
+        "required": [
+          "project",
+          "organization",
+          "month",
+          "starts",
+          "ends",
+          "generated_at",
+          "watched",
+          "watched_share",
+          "services",
+          "custom_rules",
+          "findings_by_level",
+          "findings",
+          "median_hours_to_resolve",
+          "open_at_end",
+          "lockdowns"
+        ],
+        "title": "SentryReportOut"
+      },
       "ServerBilling": {
         "properties": {
           "monthly_price_minor": {
@@ -35969,6 +37781,12 @@
             "type": "boolean",
             "title": "Capacity Known",
             "description": "Whether the engine's capacity report was available. When it was not, no size is available."
+          },
+          "new_servers_paused": {
+            "type": "boolean",
+            "title": "New Servers Paused",
+            "description": "True while new servers are paused because capacity is full. Creating one answers 409 servers_paused, and the servers that exist keep working.",
+            "default": false
           }
         },
         "type": "object",
@@ -36450,7 +38268,7 @@
               "auto"
             ],
             "title": "Strategy",
-            "description": "railpack detects the language and builds without a Dockerfile; dockerfile builds the repository's Dockerfile; static builds, then serves the publish directory; buildpacks builds with Cloud Native Buildpacks. auto is accepted and stored as railpack.",
+            "description": "railpack detects the language and builds without a Dockerfile; dockerfile builds the repository's Dockerfile; static builds, then serves the publish directory. buildpacks is refused for new specs, and one stored before still reads. auto is accepted and stored as railpack.",
             "default": "railpack"
           },
           "dockerfile_path": {
@@ -36547,7 +38365,7 @@
               "paketobuildpacks/ubuntu-noble-builder"
             ],
             "title": "Buildpacks Builder",
-            "description": "buildpacks: the builder image that picks and runs the buildpacks",
+            "description": "Read from older specs only, since the buildpacks builder is not available",
             "default": "heroku/builder:24"
           },
           "watch_paths": {
@@ -36665,6 +38483,7 @@
               "always"
             ],
             "title": "Restart Policy",
+            "description": "Accepted for older specs and has no effect. A web service or worker that exits is started again, waiting longer after each crash, and a failed cron run waits for its next scheduled time.",
             "default": "on_failure"
           },
           "restart_max_retries": {
@@ -36672,7 +38491,7 @@
             "maximum": 100.0,
             "minimum": 0.0,
             "title": "Restart Max Retries",
-            "description": "Used with on_failure",
+            "description": "Accepted for older specs, no effect",
             "default": 10
           },
           "cron_schedule": {
@@ -36691,8 +38510,14 @@
           "sleep_when_idle": {
             "type": "boolean",
             "title": "Sleep When Idle",
-            "description": "Stop the service when it has no traffic",
+            "description": "Accepted for older specs and has no effect, so the service keeps running",
             "default": false
+          },
+          "autoscale": {
+            "type": "boolean",
+            "title": "Autoscale",
+            "description": "Dekka grows the service's memory and vCPU when it needs more and shrinks them after a quiet week, within the plan's limits per service and never below the size it started at. Set false to keep the size given here.",
+            "default": true
           }
         },
         "additionalProperties": false,
@@ -36914,6 +38739,99 @@
           "method"
         ],
         "title": "SignInIn"
+      },
+      "Signals": {
+        "properties": {
+          "webdriver": {
+            "type": "boolean",
+            "title": "Webdriver",
+            "default": false
+          },
+          "automation_hooks": {
+            "type": "boolean",
+            "title": "Automation Hooks",
+            "description": "Globals that automation tools leave on the page",
+            "default": false
+          },
+          "brands_disagree": {
+            "type": "boolean",
+            "title": "Brands Disagree",
+            "description": "navigator.userAgentData's brands contradict the UA",
+            "default": false
+          },
+          "no_languages": {
+            "type": "boolean",
+            "title": "No Languages",
+            "default": false
+          },
+          "zero_window": {
+            "type": "boolean",
+            "title": "Zero Window",
+            "description": "The window or the screen has no size",
+            "default": false
+          },
+          "software_graphics": {
+            "type": "boolean",
+            "title": "Software Graphics",
+            "description": "WebGL draws with SwiftShader or llvmpipe",
+            "default": false
+          },
+          "pointer": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Pointer",
+            "description": "Pointer, mouse and touch presses seen",
+            "default": 0
+          },
+          "keys": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Keys",
+            "description": "Key presses seen",
+            "default": 0
+          },
+          "inputs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Inputs",
+            "description": "Typed changes to fields, as input events",
+            "default": 0
+          },
+          "pastes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Pastes",
+            "default": 0
+          },
+          "clicks": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Clicks",
+            "default": 0
+          },
+          "ms_on_page": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Ms On Page",
+            "default": 0
+          },
+          "filled": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Filled",
+            "description": "Fields of the form that hold a value",
+            "default": 0
+          },
+          "interacted_since_check": {
+            "type": "boolean",
+            "title": "Interacted Since Check",
+            "description": "A real press or key after the last unsure verdict, on a retry",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "Signals",
+        "description": "What the page saw of the browser and of the person before the form was sent. Each is a plain fact the\nserver turns into a named reason; none holds anything the person typed."
       },
       "SimulatePullRequestRequest": {
         "properties": {
@@ -37685,6 +39603,139 @@
         ],
         "title": "StorageBand"
       },
+      "StorageBreakdownOut": {
+        "properties": {
+          "postgres": {
+            "items": {
+              "$ref": "#/components/schemas/StoredOut"
+            },
+            "type": "array",
+            "title": "Postgres"
+          },
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/StoredOut"
+            },
+            "type": "array",
+            "title": "Buckets"
+          },
+          "buckets_measured_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buckets Measured At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "postgres",
+          "buckets",
+          "buckets_measured_at"
+        ],
+        "title": "StorageBreakdownOut",
+        "description": "What uses the plan's PostgreSQL storage and object storage, largest first. PostgreSQL counts the size\neach database was given; object storage is what each bucket held at the last hourly reading."
+      },
+      "StoredOut": {
+        "properties": {
+          "resource_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Null for storage the engine reported without a bucket"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          },
+          "project_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Name"
+          },
+          "environment_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Slug"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted",
+            "description": "The bucket is gone and still counts until the next hourly reading"
+          },
+          "mib": {
+            "type": "integer",
+            "title": "Mib"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resource_id",
+          "name",
+          "project_id",
+          "project_name",
+          "environment_slug",
+          "status",
+          "deleted",
+          "mib"
+        ],
+        "title": "StoredOut",
+        "description": "One database or bucket and the storage it takes from the plan."
+      },
       "StreamOptions": {
         "properties": {
           "include_usage": {
@@ -37750,6 +39801,42 @@
           "message"
         ],
         "title": "SubdomainAvailabilityOut"
+      },
+      "SubmitTemplateIn": {
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 200000,
+            "title": "Content",
+            "description": "The template's dekka.yaml, version 2"
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])$",
+            "title": "Slug",
+            "description": "The template's id in the library and its address, such as pocketbase for /templates/pocketbase"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name",
+            "description": "The name the template page credits. Left out, it is your name."
+          }
+        },
+        "type": "object",
+        "required": [
+          "content",
+          "slug"
+        ],
+        "title": "SubmitTemplateIn"
       },
       "SubscriptionOut": {
         "properties": {
@@ -37845,6 +39932,19 @@
             "description": "True when Dekka has lifted this plan's limits for testing",
             "default": false
           },
+          "caps_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Caps Start",
+            "description": "When outbound traffic and object storage start to stop at the allowance, for a period that began before those limits existed; null once they apply"
+          },
           "override_ends_at": {
             "anyOf": [
               {
@@ -37896,6 +39996,19 @@
             ],
             "title": "Data Deleted At",
             "description": "When a locked organization's data was deleted"
+          },
+          "held_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Held At",
+            "description": "When a new trial was held for a check by Dekka's team. Until it is released nothing can be created, started or deployed (403 trial_held)."
           },
           "upgrade_requested_plan": {
             "anyOf": [
@@ -38060,6 +40173,114 @@
         ],
         "title": "TcpProxyOut"
       },
+      "TemplateCheckOut": {
+        "properties": {
+          "valid": {
+            "type": "boolean",
+            "title": "Valid",
+            "description": "Whether the file can be submitted"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateIssue"
+            },
+            "type": "array",
+            "title": "Errors",
+            "description": "Every reason it can't be submitted yet"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateIssue"
+            },
+            "type": "array",
+            "title": "Notes",
+            "description": "What Dekka changes or ignores, such as metadata.featured"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TemplatePreview"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What it creates, when the file is valid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "valid",
+          "errors",
+          "notes",
+          "preview"
+        ],
+        "title": "TemplateCheckOut"
+      },
+      "TemplateContentIn": {
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 200000,
+            "title": "Content",
+            "description": "The template's dekka.yaml, version 2"
+          }
+        },
+        "type": "object",
+        "required": [
+          "content"
+        ],
+        "title": "TemplateContentIn"
+      },
+      "TemplateContributor": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The name the contributor chose to be credited by"
+          },
+          "blog_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blog Url",
+            "description": "Their post about the template on the community blog"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "TemplateContributor"
+      },
+      "TemplateExportOut": {
+        "properties": {
+          "content": {
+            "type": "string",
+            "title": "Content",
+            "description": "A dekka.yaml version 2 draft of the environment"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateIssue"
+            },
+            "type": "array",
+            "title": "Notes",
+            "description": "What to check before submitting: secrets turned into inputs or generated values, plain values to review, sources converted and anything left out"
+          }
+        },
+        "type": "object",
+        "required": [
+          "content",
+          "notes"
+        ],
+        "title": "TemplateExportOut"
+      },
       "TemplateInputOut": {
         "properties": {
           "key": {
@@ -38120,6 +40341,31 @@
           "label"
         ],
         "title": "TemplateInputOut"
+      },
+      "TemplateIssue": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path",
+            "description": "Dotted path into the file, such as resources.0.spec.source.image, or line 12"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "What kind of problem it is; the contributing-templates docs explain each code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "code",
+          "message"
+        ],
+        "title": "TemplateIssue"
       },
       "TemplateMetadataOut": {
         "properties": {
@@ -38248,6 +40494,27 @@
             ],
             "title": "Description"
           },
+          "source": {
+            "type": "string",
+            "enum": [
+              "official",
+              "community"
+            ],
+            "title": "Source",
+            "description": "official templates come from Dekka; community templates are contributed by customers and reviewed by Dekka before they are listed",
+            "default": "official"
+          },
+          "contributor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TemplateContributor"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who contributed a community template"
+          },
           "metadata": {
             "anyOf": [
               {
@@ -38300,6 +40567,81 @@
           "content"
         ],
         "title": "TemplateOut"
+      },
+      "TemplatePreview": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TemplateMetadataOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inputs": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateInputOut"
+            },
+            "type": "array",
+            "title": "Inputs",
+            "default": []
+          },
+          "generated_secrets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Generated Secrets",
+            "default": []
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateResourceOut"
+            },
+            "type": "array",
+            "title": "Resources"
+          },
+          "connections": {
+            "items": {
+              "$ref": "#/components/schemas/BlueprintConnectionOut"
+            },
+            "type": "array",
+            "title": "Connections",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "resources"
+        ],
+        "title": "TemplatePreview",
+        "description": "What the template creates when someone deploys it."
       },
       "TemplateResourceOut": {
         "properties": {
@@ -38373,6 +40715,27 @@
             ],
             "title": "Description"
           },
+          "source": {
+            "type": "string",
+            "enum": [
+              "official",
+              "community"
+            ],
+            "title": "Source",
+            "description": "official templates come from Dekka; community templates are contributed by customers and reviewed by Dekka before they are listed",
+            "default": "official"
+          },
+          "contributor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TemplateContributor"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who contributed a community template"
+          },
           "metadata": {
             "anyOf": [
               {
@@ -38415,6 +40778,81 @@
           "resources"
         ],
         "title": "TemplateSummary"
+      },
+      "TemplateVersionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "changes_requested",
+              "approved",
+              "rejected",
+              "withdrawn",
+              "replaced"
+            ],
+            "title": "Status"
+          },
+          "live": {
+            "type": "boolean",
+            "title": "Live",
+            "description": "Whether this is the version people deploy now"
+          },
+          "review_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Note",
+            "description": "What the reviewer wrote when rejecting or asking for changes"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "reviewed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "name",
+          "status",
+          "live",
+          "review_note",
+          "created_at",
+          "reviewed_at"
+        ],
+        "title": "TemplateVersionOut"
       },
       "TermsStatus": {
         "properties": {
@@ -38498,7 +40936,7 @@
           "amount_minor": {
             "type": "integer",
             "title": "Amount Minor",
-            "description": "What to add, in pesewas: from GH\u20b550 to GH\u20b55,000"
+            "description": "What to add, in pesewas: from GH₵50 to GH₵5,000"
           },
           "next": {
             "anyOf": [
@@ -38688,6 +41126,33 @@
           "p99_ms"
         ],
         "title": "TrafficTotals"
+      },
+      "UnderAttackOut": {
+        "properties": {
+          "paged_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Paged At",
+            "description": "When Dekka's on-call engineer was paged."
+          },
+          "request": {
+            "type": "integer",
+            "title": "Request",
+            "description": "The number of the support request that was opened, where Dekka answers."
+          },
+          "repeated": {
+            "type": "boolean",
+            "title": "Repeated",
+            "description": "True when someone pressed it in the last 30 minutes, so this press paged nobody again."
+          }
+        },
+        "type": "object",
+        "required": [
+          "paged_at",
+          "request",
+          "repeated"
+        ],
+        "title": "UnderAttackOut"
       },
       "UnreadOut": {
         "properties": {
@@ -38885,6 +41350,38 @@
         "type": "object",
         "title": "UpdateResourceRequest"
       },
+      "UpdateTemplateIn": {
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "blog_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blog Url",
+            "description": "Your post about the template on the community blog, at https://dekka.cloud/blog/community/…; an empty string removes it"
+          }
+        },
+        "type": "object",
+        "title": "UpdateTemplateIn"
+      },
       "UpdateVeilRequest": {
         "properties": {
           "size": {
@@ -39028,6 +41525,30 @@
               }
             ],
             "title": "Enabled"
+          },
+          "format": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WebhookFormat"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secret": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "minLength": 8
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secret",
+            "description": "For `buzz` only: a new secret from the workflow."
           }
         },
         "type": "object",
@@ -39117,6 +41638,12 @@
           "queues": {
             "type": "integer",
             "title": "Queues",
+            "default": 0
+          },
+          "egress_gb": {
+            "type": "number",
+            "title": "Egress Gb",
+            "description": "Outbound traffic this billing period, in GB",
             "default": 0
           }
         },
@@ -39537,6 +42064,139 @@
           "currency"
         ],
         "title": "VeilPriceOut"
+      },
+      "VerifyIn": {
+        "properties": {
+          "form": {
+            "type": "string",
+            "enum": [
+              "sign_in",
+              "sign_up",
+              "early_access",
+              "contact",
+              "support"
+            ],
+            "title": "Form"
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Challenge"
+          },
+          "nonce": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nonce"
+          },
+          "retry": {
+            "type": "boolean",
+            "title": "Retry",
+            "default": false
+          },
+          "signals": {
+            "$ref": "#/components/schemas/Signals"
+          }
+        },
+        "type": "object",
+        "required": [
+          "form"
+        ],
+        "title": "VerifyIn"
+      },
+      "VerifyOut": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "report",
+              "enforce"
+            ],
+            "title": "Mode"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "human",
+              "unsure",
+              "bot"
+            ],
+            "title": "Verdict"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token",
+            "description": "The pass, also set as a cookie. Send it as X-Dekka-Human."
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "api_docs": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Api Docs"
+          },
+          "mcp_docs": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mcp Docs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "verdict",
+          "reasons"
+        ],
+        "title": "VerifyOut"
       },
       "Viewport": {
         "properties": {
@@ -39980,6 +42640,9 @@
             "type": "boolean",
             "title": "Enabled"
           },
+          "format": {
+            "$ref": "#/components/schemas/WebhookFormat"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -40004,6 +42667,7 @@
           "events",
           "description",
           "enabled",
+          "format",
           "created_at",
           "updated_at",
           "secret"
@@ -40020,6 +42684,16 @@
           "sentry.finding"
         ],
         "title": "WebhookEvent"
+      },
+      "WebhookFormat": {
+        "type": "string",
+        "enum": [
+          "dekka",
+          "slack",
+          "buzz"
+        ],
+        "title": "WebhookFormat",
+        "description": "How a delivery's body is written. Slack and Buzz take a message to post in a channel, so the event\nis written as one line of text for them, and every other receiver gets Dekka's signed JSON."
       },
       "WebhookOut": {
         "properties": {
@@ -40059,6 +42733,9 @@
             "type": "boolean",
             "title": "Enabled"
           },
+          "format": {
+            "$ref": "#/components/schemas/WebhookFormat"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -40078,6 +42755,7 @@
           "events",
           "description",
           "enabled",
+          "format",
           "created_at",
           "updated_at"
         ],
@@ -40561,7 +43239,7 @@
       "bearer": {
         "type": "http",
         "scheme": "bearer",
-        "description": "An API key from Settings \u2192 API keys, which starts with dk_, or a project token."
+        "description": "An API key from Settings → API keys, which starts with dk_, or a project token."
       }
     }
   },
@@ -40571,4 +43249,3 @@
     }
   ]
 }
-
