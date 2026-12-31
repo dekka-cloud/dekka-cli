@@ -523,7 +523,7 @@ func (a *App) serversRebuildCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := a.check(yes, fmt.Sprintf("Rebuild %s in %s from %s? Its disk and everything on it is wiped; snapshots stay.",
+			if err := a.check(yes, fmt.Sprintf("Rebuild %s in %s from %s? This deletes its disk, everything on it and its snapshots, and can't be undone.",
 				v.Name, v.where(), image), "rebuild cancelled"); err != nil {
 				return err
 			}
