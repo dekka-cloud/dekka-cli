@@ -34,6 +34,19 @@ None of these proves anything alone, but readers notice them, and two or three t
 
 Perfect smoothness is a sign as well. Plain human habits like "there is", "in order to" or "very" are fine now and then, and the voice should stay the same across a piece, as one person would write it.
 
+## Interface text
+
+Buttons, dialogs, toasts, errors, empty states, CLI output, API error messages and MCP tool descriptions have one job, which is to let someone predict what happens next. A shorter version that changes that prediction is worse, so the rules above about cutting words stop at the facts a person needs to decide.
+
+- Read the code behind the words first. Follow the handler to the API and check what really happens before writing a label, and if a fact can't be confirmed, ask rather than guess. Never invent a policy, deadline, refund, retry or undo.
+- Name the action and its target on the button ("Delete server", "Revoke key"), so that two choices are told apart by their verbs, never by "OK" and "Cancel".
+- Keep the facts that change a decision at the point of choice and cut the rest. Those are scope (which service, how many, the whole organisation or one project), access (who gains which rights, for how long), commitment (what is charged, what is deleted, whether it can be undone and until when) and state (queued, running or done).
+- An error says what failed, what survived if that's known, and the next step the product really offers, such as signing in again, asking an owner or topping up credit.
+- Tell first use apart from no matches and from a failure, because each needs a different next step.
+- Leave good copy alone, and keep test ids, accessible names, placeholders and plural forms intact when editing.
+
+These rules follow Riley Hennigh's better-microcopy skill (github.com/rileycx/better-microcopy, 0BSD).
+
 ## Commits and pull requests
 
 - A commit's first line says what changed, in plain words. Its body explains why, in a short paragraph or two of flowing sentences.

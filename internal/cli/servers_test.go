@@ -153,6 +153,22 @@ func TestRebuildConfirmsWithTheServersName(t *testing.T) {
 	}
 }
 
+func TestRebuildSaysItDeletesTheSnapshots(t *testing.T) {
+	f := newFakeAPI(t).withServer("running")
+	h := newHarness(t, f)
+	h.terminal = true
+	h.input("n\n")
+	if code := h.run("servers", "rebuild", "web-1", "--image", "kvm-debian-12"); code == 0 {
+		t.Fatal("expected the rebuild to be cancelled")
+	}
+	contains(t, h.err.String(), "Rebuild web-1 in shop (production) from kvm-debian-12?", "its snapshots", "can't be undone", "rebuild cancelled")
+	for _, c := range f.calls() {
+		if c[:4] == "POST" {
+			t.Fatalf("sent %s after being told no", c)
+		}
+	}
+}
+
 func TestAddingAnSSHKeyRefusesAPrivateKey(t *testing.T) {
 	f := newFakeAPI(t).withServer("running")
 	h := newHarness(t, f)
